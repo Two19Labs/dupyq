@@ -1,0 +1,258 @@
+[
+  {
+    "kind": "subject", "code": "2922062301", "name": "Introduction to Business Analytics", "slug": "bms-introduction-to-business-analytics",
+    "category": "DSC", "semester": 3, "scheme": "UGCF-2022",
+    "syllabus_url": "https://academicaffairs.du.ac.in/syllabus/ug/Bachelor%20of%20Management%20Studies/DSC/SEM%203.pdf",
+    "programmes": [{ "slug": "bms", "semester": 3 }],
+    "units": [
+      { "number": 1, "title": "Introduction to Business Analytics and Descriptive Analytics", "description": "Role of analytics in decision making; descriptive, predictive and prescriptive analytics; big data, web and social media analytics; ML overview; descriptive analysis in statistical software.",
+        "topics": ["Types of analytics", "Data-driven decision making", "Big data analytics", "Web and social media analytics", "Overview of machine learning", "Descriptive statistics in R/Python"] },
+      { "number": 2, "title": "Predictive Analytics 1", "description": "Simple and multiple linear regression; parameter estimation, R-square, significance tests, residual analysis, confidence/prediction intervals, categorical variables, multicollinearity/VIF, outliers, autocorrelation, variable selection.",
+        "topics": ["Simple linear regression", "R-square and model validation", "Confidence and prediction intervals", "Multiple linear regression", "Categorical/dummy variables", "Multicollinearity and VIF", "Residual and outlier analysis", "Autocorrelation", "Variable selection"] },
+      { "number": 3, "title": "Predictive Analytics 2", "description": "Logistic and multinomial regression; Omnibus, Wald, Hosmer-Lemeshow tests, pseudo R-square; classification table, sensitivity, specificity, accuracy paradox, precision, F-score, Gini, ROC, AUC, optimal cutoff.",
+        "topics": ["Logistic regression", "Multinomial regression", "Wald and Omnibus tests", "Hosmer-Lemeshow test and pseudo R-square", "Classification table metrics", "Accuracy paradox", "ROC curve and AUC", "Gini coefficient", "Optimal cutoff probability"] },
+      { "number": 4, "title": "Machine Learning Models", "description": "Decision trees (CHAID, Bonferroni correction, CART, Gini impurity, entropy, cost-based splitting), ensemble methods, random forest; clustering (distance measures, optimal clusters, K-means, hierarchical clustering).",
+        "topics": ["Decision trees and CART", "CHAID and Bonferroni correction", "Gini impurity and entropy", "Ensemble methods and Random Forest", "Distance and dissimilarity measures", "K-means clustering", "Hierarchical clustering", "Optimal number of clusters"] }
+    ]
+  },
+  {
+    "kind": "subject", "code": "2922062302", "name": "Macroeconomics", "slug": "bms-macroeconomics",
+    "category": "DSC", "semester": 3, "scheme": "UGCF-2022",
+    "syllabus_url": "https://academicaffairs.du.ac.in/syllabus/ug/Bachelor%20of%20Management%20Studies/DSC/SEM%203.pdf",
+    "programmes": [{ "slug": "bms", "semester": 3 }],
+    "units": [
+      { "number": 1, "title": "Ancient Indian Economy and Kautilya's Arthashastra", "description": "Ancient Indian economy and wealth as per Vedic philosophy; Kautilya's financial management, economic governance, welfare state and good governance; relevance of Arthashastra in modern India.",
+        "topics": ["Vedic philosophy of wealth", "Kautilya's economic governance", "Financial management in Arthashastra", "Welfare state and good governance", "Relevance of Arthashastra today"] },
+      { "number": 2, "title": "Classical Theory, Keynesian Model and IS-LM Framework", "description": "Classical theory of income, employment, Quantity Theory of Money (Cambridge), interest rate; Simple Keynesian model, multiplier; IS-LM model, slopes, equilibrium, monetary and fiscal policy effectiveness.",
+        "topics": ["Classical theory of income and employment", "Quantity Theory of Money (Cambridge)", "Classical theory of interest rate", "Simple Keynesian model and multiplier", "IS-LM curves and equilibrium", "Monetary and fiscal policy in IS-LM", "Slopes and policy effectiveness"] },
+      { "number": 3, "title": "Inflation and Phillips Curve", "description": "Meaning of inflation; demand-pull and cost-push factors; natural rate theory; monetarist view of monetary policy, output and inflation; short-run and long-run Phillips curve.",
+        "topics": ["Meaning and causes of inflation", "Demand-side and supply-side inflation", "Natural rate of unemployment", "Monetarist view of output and inflation", "Short-run Phillips curve", "Long-run Phillips curve"] },
+      { "number": 4, "title": "Open Economy Macroeconomics and Mundell-Fleming Model", "description": "Balance of Payments (BOP) account; foreign exchange market and exchange rates; Mundell-Fleming model under fixed and flexible exchange rates with perfect and imperfect capital mobility.",
+        "topics": ["Balance of Payments (BOP)", "Foreign exchange market and exchange rates", "Mundell-Fleming model", "Fixed vs flexible exchange rates", "Perfect vs imperfect capital mobility", "Open economy monetary and fiscal policy"] }
+    ]
+  },
+  {
+    "kind": "subject", "code": "2922062303", "name": "Organisational Behaviour", "slug": "bms-organisational-behaviour",
+    "category": "DSC", "semester": 3, "scheme": "UGCF-2022",
+    "syllabus_url": "https://academicaffairs.du.ac.in/syllabus/ug/Bachelor%20of%20Management%20Studies/DSC/SEM%203.pdf",
+    "programmes": [{ "slug": "bms", "semester": 3 }],
+    "units": [
+      { "number": 1, "title": "Core Concepts in OB in Managing Individual Behaviour", "description": "Foundations and importance of OB; perception, attribution theory, perceptual errors; personality theories; learning theories, reinforcement and schedules of reinforcement.",
+        "topics": ["Foundations and importance of OB", "Perception and perceptual errors", "Attribution theory", "Personality theories and determinants", "Learning theories", "Reinforcement and schedules"] },
+      { "number": 2, "title": "Motivation at Work, Interpersonal Relations and Change Management", "description": "Content (Maslow, McClelland, Herzberg) and process (Expectancy, Equity) motivation theories; Transactional Analysis, Johari Window; organisational change, resistance and Kurt Lewin's model.",
+        "topics": ["Maslow, McClelland and Herzberg theories", "Expectancy and Equity theories", "Transactional Analysis", "Johari Window", "Organisational change and resistance", "Kurt Lewin's change model"] },
+      { "number": 3, "title": "Leadership and Group Processes", "description": "Trait, behavioural (Ohio, Michigan, Managerial Grid), contingency (Fiedler, Hersey-Blanchard), charismatic, transactional and transformational leadership; groups, stages of development, cohesiveness, groupthink, groupshift.",
+        "topics": ["Trait and behavioural leadership", "Managerial Grid", "Fiedler and Situational leadership", "Transformational and charismatic leadership", "Stages of group development", "Group cohesiveness, groupthink and groupshift"] },
+      { "number": 4, "title": "Managing Conflict and Enhancing Wellbeing", "description": "Organisational power, sources and tactics; organisational politics; conflict sources, types, stages and management; emotions, emotional intelligence, work stress and stress management.",
+        "topics": ["Sources of power and power tactics", "Organisational politics", "Conflict types, stages and management", "Emotional intelligence at work", "Work stress and management"] }
+    ]
+  },
+  {
+    "kind": "subject", "code": "2924000017", "name": "Finance for Non-Finance Executives", "slug": "bms-finance-for-non-finance-executives",
+    "category": "GE", "semester": 3, "scheme": "UGCF-2022",
+    "syllabus_url": "https://academicaffairs.du.ac.in/syllabus/ug/Bachelor%20of%20Management%20Studies/GE/GE3.pdf",
+    "programmes": [{ "slug": "bms", "semester": 3 }],
+    "units": [
+      { "number": 1, "title": "Introduction to Finance", "description": "Concept, importance and objectives of financial management; financial decisions and risk-return trade-off; time value of money (compounding and discounting); types of risks and returns; sources of finance.",
+        "topics": ["Objectives of financial management", "Risk-return trade-off", "Time value of money", "Compounding and discounting", "Types of risks and returns", "Sources of finance"] },
+      { "number": 2, "title": "Investment Decisions", "description": "Capital budgeting concept, importance, process and project types; evaluation techniques: Payback Period, Discounted Payback, NPV, Profitability Index, IRR and technique selection.",
+        "topics": ["Capital budgeting process", "Payback and Discounted Payback Period", "Net Present Value (NPV)", "Profitability Index", "Internal Rate of Return (IRR)", "Comparison of capital budgeting techniques"] },
+      { "number": 3, "title": "Financing Decisions", "description": "Cost of debt, preference, equity and WACC; operating, financial and combined leverage; capital structure factors and theories (Net Income, Net Operating Income, Traditional approach).",
+        "topics": ["Cost of debt, preference and equity", "Weighted Average Cost of Capital (WACC)", "Operating, financial and combined leverage", "Capital structure factors", "NI, NOI and Traditional approaches"] },
+      { "number": 4, "title": "Dividend Decisions and Working Capital Management", "description": "Dividend relevance (Walter's and Gordon's models); types of dividends, dividend policy determinants; working capital concept, need, types and factors affecting requirements.",
+        "topics": ["Walter's and Gordon's dividend models", "Types of dividends and dividend policy", "Factors determining dividend policy", "Concept and need for working capital", "Types and determinants of working capital"] }
+    ]
+  },
+  {
+    "kind": "subject", "code": "2924000018", "name": "Wealth Management", "slug": "bms-wealth-management",
+    "category": "GE", "semester": 3, "scheme": "UGCF-2022",
+    "syllabus_url": "https://academicaffairs.du.ac.in/syllabus/ug/Bachelor%20of%20Management%20Studies/GE/GE4.pdf",
+    "programmes": [{ "slug": "bms", "semester": 3 }],
+    "units": [
+      { "number": 1, "title": "Basics of Wealth Management and Investments", "description": "Wealth management process and components; financial vs real investment; investment vs speculation; risk-return trade-off; securities market overview; direct vs indirect and active vs passive investing.",
+        "topics": ["Wealth management process", "Financial vs real investment", "Investment vs speculation", "Securities market and investment avenues", "Direct vs indirect investing", "Active vs passive investing"] },
+      { "number": 2, "title": "Risk – Return Analysis", "description": "Absolute, average, expected, holding period, effective annualised, portfolio and risk-adjusted return; systematic vs unsystematic risk calculations; impact of taxes and inflation (post-tax and real returns).",
+        "topics": ["Measures of return", "Holding period and annualised return", "Systematic vs unsystematic risk", "Total risk calculation", "Post-tax and real returns", "Impact of taxes and inflation"] },
+      { "number": 3, "title": "Security Analysis", "description": "Fundamental analysis (EIC framework: economic, industry, company analysis); technical analysis (tenets, charts, indicators, limitations); Efficient Market Hypothesis (EMH); fundamental vs technical analysis.",
+        "topics": ["Fundamental analysis (EIC framework)", "Technical analysis charts and indicators", "Efficient Market Hypothesis (EMH)", "Fundamental vs technical analysis", "Limitations of technical analysis"] },
+      { "number": 4, "title": "Portfolio Management & Estate Planning", "description": "Individual portfolio objectives and constraints; asset allocation pyramid and life cycle approach; passive (index funds, SIP) vs active management; portfolio risk and return; estate planning fundamentals and documents.",
+        "topics": ["Portfolio objectives and constraints", "Asset allocation pyramid and life cycle", "Passive vs active portfolio management", "Portfolio risk and return", "Estate planning fundamentals and documents"] }
+    ]
+  },
+  {
+    "kind": "subject", "code": "2924002010", "name": "Fundamentals of Marketing Management", "slug": "bms-fundamentals-of-marketing-management",
+    "category": "GE", "semester": 3, "scheme": "UGCF-2022",
+    "syllabus_url": "https://academicaffairs.du.ac.in/syllabus/ug/Bachelor%20of%20Management%20Studies/GE/GE5.pdf",
+    "programmes": [{ "slug": "bms", "semester": 3 }],
+    "units": [
+      { "number": 1, "title": "Introduction and Marketing Environment", "description": "Nature, scope, evolution and core concepts of marketing; company orientations (production to holistic); Indian marketing environment (demographic, economic, political, legal, socio-cultural, tech); BCG matrix.",
+        "topics": ["Scope and evolution of marketing", "Company orientations", "Indian marketing environment", "BCG portfolio matrix"] },
+      { "number": 2, "title": "Segmentation, Targeting and Positioning and Product Decisions", "description": "Levels and bases of consumer market segmentation, targeting and positioning (STP); Product Life Cycle (PLC) strategies; product classification, product line and mix, branding, packaging and labelling.",
+        "topics": ["Market segmentation, targeting and positioning", "Product Life Cycle (PLC)", "Product classification, line and mix", "Branding decisions", "Packaging and labelling"] },
+      { "number": 3, "title": "Pricing, Promotion and Marketing Channel Decisions", "description": "Pricing determinants, methods and adaptation; promotion mix factors and tools (advertising, sales promotion, PR, personal selling); channel functions, levels, wholesalers and retailers.",
+        "topics": ["Pricing determinants and methods", "Promotion mix and tools", "Advertising, sales promotion, PR and personal selling", "Marketing channel functions and levels", "Wholesalers and retailers"] },
+      { "number": 4, "title": "Marketing of Services", "description": "Unique characteristics of services (intangibility, inseparability, variability, perishability) and marketing strategies for service firms using the 7Ps framework.",
+        "topics": ["Characteristics of services", "7Ps of services marketing", "Service marketing strategies"] }
+    ]
+  },
+  {
+    "kind": "subject", "code": "2924000019", "name": "Dynamics of Start Ups", "slug": "bms-dynamics-of-start-ups",
+    "category": "GE", "semester": 3, "scheme": "UGCF-2022",
+    "syllabus_url": "https://academicaffairs.du.ac.in/syllabus/ug/Bachelor%20of%20Management%20Studies/GE/GE6.pdf",
+    "programmes": [{ "slug": "bms", "semester": 3 }],
+    "units": [
+      { "number": 1, "title": "Entrepreneurship Journey", "description": "Meaning and types of entrepreneurs; making of an entrepreneur; role of innovation and creative thinking in start-ups; start-up opportunities and challenges in India.",
+        "topics": ["Meaning and types of entrepreneurs", "Innovation and creativity in start-ups", "Start-up opportunities in India", "Challenges in starting start-ups"] },
+      { "number": 2, "title": "Business Setup", "description": "Opportunity identification and evaluation; forms of business ownership; idea generation techniques (SCAMPER, brainstorming, mind mapping, storyboarding, role playing); entry strategies (new product, franchising, acquisition).",
+        "topics": ["Opportunity identification and evaluation", "Forms of business ownership", "Idea generation techniques (SCAMPER, brainstorming)", "Entry strategies: franchising and acquisition"] },
+      { "number": 3, "title": "Feasibility and Resource Mobilisation", "description": "Marketing, technical, financial, industry and socio-economic feasibility analysis; resource mobilization types and process; sources of financing for start-ups.",
+        "topics": ["Marketing and technical feasibility", "Financial and socio-economic feasibility", "Industry and competition analysis", "Resource mobilization process", "Sources of start-up financing"] },
+      { "number": 4, "title": "Scaling-up of Business and Entrepreneurship Ecosystem", "description": "Scaling ventures and managing growth; harvesting and exit strategies; reasons for venture failures; entrepreneurial ecosystem, business incubators, government grants and subsidies in India.",
+        "topics": ["Scaling ventures and managing growth", "Harvesting and exit strategies", "Reasons for new venture failures", "Business incubators and ecosystem", "Government initiatives, grants and subsidies"] }
+    ]
+  },
+  {
+    "kind": "subject", "code": "2923062001", "name": "Retail Management", "slug": "bms-retail-management",
+    "category": "DSE", "semester": 3, "scheme": "UGCF-2022",
+    "syllabus_url": "https://academicaffairs.du.ac.in/syllabus/ug/Bachelor%20of%20Management%20Studies/DSE/MARKETING%20DSE1.pdf",
+    "programmes": [{ "slug": "bms", "semester": 3 }],
+    "units": [
+      { "number": 1, "title": "Introduction to Retailing and Retail Formats", "description": "Definition, characteristics and emerging trends in retailing; evolution of Indian retail industry; retail formats by ownership, store-based strategy mix, web and non-store retailing.",
+        "topics": ["Characteristics and trends in retailing", "Evolution of Indian retail", "Retail institutions by ownership", "Store-based strategy mix", "Non-store and web retailing"] },
+      { "number": 2, "title": "Choosing a Store Location and Store Planning", "description": "Trading-area analysis and characteristics; site selection, types of locations and evaluation; store design and layout, retail image mix, retail and floor space management.",
+        "topics": ["Trading-area analysis", "Site selection and location types", "Store design and layout", "Retail image mix", "Floor space management"] },
+      { "number": 3, "title": "Retail Marketing", "description": "Retail marketing mix, advertising and sales promotion, store positioning, CRM; retail merchandising, buying organisation formats, merchandise plans, shrinkage, markup and markdown.",
+        "topics": ["Retail marketing mix", "Store positioning and CRM", "Buying organisation formats", "Merchandise planning", "Shrinkage, markup and markdown"] },
+      { "number": 4, "title": "Merchandise Pricing and Retail Operations", "description": "Merchandise pricing objectives, external factors, strategies and types; retail store operations, store administration, store manager responsibilities, inventory, customer service, maintenance and security.",
+        "topics": ["Merchandise pricing strategies", "External factors in retail pricing", "Store operations and administration", "Store manager responsibilities", "Retail inventory, maintenance and security"] }
+    ]
+  },
+  {
+    "kind": "subject", "code": "2923062002", "name": "Marketing of Services", "slug": "bms-marketing-of-services",
+    "category": "DSE", "semester": 3, "scheme": "UGCF-2022",
+    "syllabus_url": "https://academicaffairs.du.ac.in/syllabus/ug/Bachelor%20of%20Management%20Studies/DSE/MARKETING%20DSE2.pdf",
+    "programmes": [{ "slug": "bms", "semester": 3 }],
+    "units": [
+      { "number": 1, "title": "Introduction to Services Marketing", "description": "Defining a service, increasing importance, nature and intangibility; distinguishing features of services; managing services, service product and global service industry.",
+        "topics": ["Nature and intangibility of services", "Distinguishing features of services", "Service product", "Global service industry"] },
+      { "number": 2, "title": "Relevance of Services", "description": "Emergence of the service economy; outsourcing and services; services sector in the Indian economy (players, centres, boom factors, relevance); classification of tangible and intangible services.",
+        "topics": ["Emergence of service economy", "Outsourcing and services", "Indian services sector boom", "Classification of services"] },
+      { "number": 3, "title": "Differentiating Services", "description": "7Ps (service, promotion, price, place, people, physical evidence, process); positioning and service differentiation; internal vs external services; service training, hiring and employee motivation.",
+        "topics": ["7Ps of services marketing", "Service positioning and differentiation", "Internal vs external services", "Employee training and motivation in services"] },
+      { "number": 4, "title": "Quality and Strategies", "description": "Service quality benchmarking (SERVQUAL, TUV, ISO); service encounter and blueprinting; managing demand and customer relationships; pricing, distribution and promotion; gig economy, near-shoring and reshoring.",
+        "topics": ["Service quality and SERVQUAL", "Service blueprinting and encounter", "Customer value proposition and CRM", "Managing service demand", "Pricing and distribution of services", "Gig economy, near-shoring and reshoring"] }
+    ]
+  },
+  {
+    "kind": "subject", "code": "2923062003", "name": "E-Commerce", "slug": "bms-e-commerce",
+    "category": "DSE", "semester": 3, "scheme": "UGCF-2022",
+    "syllabus_url": "https://academicaffairs.du.ac.in/syllabus/ug/Bachelor%20of%20Management%20Studies/DSE/MARKETING%20DSE3.pdf",
+    "programmes": [{ "slug": "bms", "semester": 3 }],
+    "units": [
+      { "number": 1, "title": "Introduction to E-Commerce: Business Models and Concepts", "description": "Meaning, history and transition of e-commerce in India; IT Act 2000; B2B, B2C, C2C, C2B, G2C models; traditional vs e-retailing; e-services and matchmaking services.",
+        "topics": ["Transition of e-commerce in India", "IT Act 2000", "E-commerce business models (B2B, B2C, C2C, G2C)", "Traditional vs e-retailing", "E-services and matchmaking"] },
+      { "number": 2, "title": "Enabling Technologies for E-Commerce", "description": "Networks, communication switching, Internet protocol suite, IPv6; search engines, software agents; ISPs and ISP policy in India; e-payment systems; information selling and e-entertainment.",
+        "topics": ["Internet protocol suite and IPv6", "Search engines and software agents", "ISP policy in India", "E-payment systems", "Information selling and e-entertainment"] },
+      { "number": 3, "title": "Basic Techniques for E-Commerce", "description": "Web hosting (types, VPS, domain, DNS, bandwidth, control panels); B2C website design and strategies; SEO (crawling, PageRank, hyperlink anatomy, keyword research, site structure).",
+        "topics": ["Web hosting, VPS, domain and DNS", "B2C website design and strategy", "Search Engine Optimization (SEO)", "Crawling, PageRank and keyword research"] },
+      { "number": 4, "title": "E-Marketing", "description": "Traditional vs e-marketing; browsing behaviour model; permission, affiliate, viral, social media and content marketing; m-commerce; e-commerce security risks, legal and ethical issues.",
+        "topics": ["Traditional vs e-marketing", "Browsing behaviour model", "Affiliate, viral and permission marketing", "Social media and content marketing", "M-commerce", "E-commerce security, legal and ethical issues"] }
+    ]
+  },
+  {
+    "kind": "subject", "code": "2923062005", "name": "Project Appraisal, Financing and Control", "slug": "bms-project-appraisal-financing-and-control",
+    "category": "DSE", "semester": 3, "scheme": "UGCF-2022",
+    "syllabus_url": "https://academicaffairs.du.ac.in/syllabus/ug/Bachelor%20of%20Management%20Studies/DSE/FINANCE%20DSE1.pdf",
+    "programmes": [{ "slug": "bms", "semester": 3 }],
+    "units": [
+      { "number": 1, "title": "Introduction to Projects and their Appraisal", "description": "Project definition, identification, life cycle, stakeholder analysis and feasibility study; types of project appraisal (market/demand, technical, financial, economic, managerial, social).",
+        "topics": ["Project life cycle and identification", "Project stakeholder analysis", "Feasibility study", "Market and technical appraisal", "Financial, economic and social appraisal"] },
+      { "number": 2, "title": "Financial Appraisal", "description": "Components of project cost; non-discounting methods (Payback, ARR) and discounting methods (NPV, Profitability Index, IRR, MIRR); comparative analysis of evaluation techniques.",
+        "topics": ["Components of project cost", "Payback Period and ARR", "Net Present Value (NPV) and PI", "IRR and MIRR", "Comparison of evaluation techniques"] },
+      { "number": 3, "title": "Project Risk Analysis and Project Financing", "description": "Risk measures; sensitivity, scenario, break-even, simulation and decision tree analysis; financing sources (internal accruals, equity, preference, debentures, term loans, VC, private equity, loan syndication).",
+        "topics": ["Sensitivity and scenario analysis", "Break-even and simulation analysis", "Decision tree analysis", "Sources of project financing", "Venture capital vs private equity", "Loan syndication"] },
+      { "number": 4, "title": "Social Appraisal and Aspects of Project Management", "description": "Social Cost Benefit Analysis (UNIDO and Little-Mirrlees approaches); EIA and SIA; PERT and CPM network techniques (theory); pre-requisites for project implementation; project report.",
+        "topics": ["Social Cost Benefit Analysis (SCBA)", "UNIDO and Little-Mirrlees approaches", "EIA and SIA of projects", "PERT and CPM (theory)", "Project implementation and report"] }
+    ]
+  },
+  {
+    "kind": "subject", "code": "2923062006", "name": "Insurance", "slug": "bms-insurance",
+    "category": "DSE", "semester": 3, "scheme": "UGCF-2022",
+    "syllabus_url": "https://academicaffairs.du.ac.in/syllabus/ug/Bachelor%20of%20Management%20Studies/DSE/FINANCE%20DSE2.pdf",
+    "programmes": [{ "slug": "bms", "semester": 3 }],
+    "units": [
+      { "number": 1, "title": "Insurance and Risk", "description": "Risk, chance of loss, peril, hazard, classification of risks; insurance definition, characteristics, Law of Large Numbers, ideally insurable risk, benefits/costs to society; life vs general insurance.",
+        "topics": ["Risk, peril and hazard", "Classification of risks", "Law of Large Numbers", "Ideally insurable risk", "Life vs general insurance"] },
+      { "number": 2, "title": "Insurance Principles & Risk Management", "description": "Risk management objectives, process, techniques and Enterprise Risk Management; legal principles (indemnity, insurable interest, subrogation, utmost good faith); requirements of an insurance contract.",
+        "topics": ["Risk management process and techniques", "Enterprise Risk Management (ERM)", "Principle of indemnity", "Insurable interest and subrogation", "Principle of utmost good faith"] },
+      { "number": 3, "title": "Insurance Company Operations", "description": "Legal characteristics and components of insurance contracts; underwriting policy and sources; claims settlement process; endorsements, riders and deductibles; insurance legislation and IRDA framework.",
+        "topics": ["Components of insurance contracts", "Underwriting policy and principles", "Claims settlement process", "Endorsements, riders and deductibles", "IRDA and regulatory framework"] },
+      { "number": 4, "title": "Important Aspects of Insurance Business Management", "description": "Facultative and treaty reinsurance, loss sharing numericals, catastrophe bonds; insurance investments; rate making methods (judgement, class, merit); coinsurance, pro-rata liability, equal shares, primary/excess.",
+        "topics": ["Facultative and treaty reinsurance", "Reinsurance loss sharing numericals", "Catastrophe bonds and securitization", "Rate making methods", "Coinsurance and pro-rata liability"] }
+    ]
+  },
+  {
+    "kind": "subject", "code": "2923062007", "name": "Financial Planning", "slug": "bms-financial-planning",
+    "category": "DSE", "semester": 3, "scheme": "UGCF-2022",
+    "syllabus_url": "https://academicaffairs.du.ac.in/syllabus/ug/Bachelor%20of%20Management%20Studies/DSE/FINANCE%20DSE3.pdf",
+    "programmes": [{ "slug": "bms", "semester": 3 }],
+    "units": [
+      { "number": 1, "title": "Basics of Personal Finance and Tax Planning", "description": "Personal financial planning process, life cycle, goals and misconceptions; personal tax planning objectives, individual tax structure in India, deductions, income shifting, tax-free/deferred income.",
+        "topics": ["Personal financial planning process", "Financial planning life cycle", "Individual tax structure in India", "Tax planning strategies and deductions"] },
+      { "number": 2, "title": "Managing Insurance Need", "description": "Life insurance need evaluation and policy types (term, whole, universal, variable, group); health insurance coverage, medical expense plans and provisions; property insurance principles and coinsurance.",
+        "topics": ["Evaluating life insurance need", "Types of life insurance policies", "Health insurance planning", "Property insurance and coinsurance"] },
+      { "number": 3, "title": "Managing Investments", "description": "Investment objectives, risk-return trade-off, asset allocation; equity investing and valuation measures; bond investing, ratings and bond vs stock; mutual funds and ETFs selection and evaluation.",
+        "topics": ["Asset allocation and portfolio building", "Investing in equity stocks", "Investing in bonds and bond ratings", "Mutual funds and ETFs"] },
+      { "number": 4, "title": "Investing in Real Estate and Retirement Planning", "description": "Real estate investment considerations and modes (raw land, commercial, residential, REITs); retirement planning pitfalls, estimating income needs and sources of retirement income.",
+        "topics": ["Modes of real estate investment", "REITs", "Retirement planning process and pitfalls", "Estimating retirement income needs"] }
+    ]
+  },
+  {
+    "kind": "subject", "code": "2923062008", "name": "Global Marketing", "slug": "bms-global-marketing",
+    "category": "DSE", "semester": 3, "scheme": "UGCF-2022",
+    "syllabus_url": "https://academicaffairs.du.ac.in/syllabus/ug/Bachelor%20of%20Management%20Studies/DSE/GBM%20DSE1.pdf",
+    "programmes": [{ "slug": "bms", "semester": 3 }],
+    "units": [
+      { "number": 1, "title": "Introduction", "description": "Reasons behind international expansion; types of MNCs; expatriates and inpatriates; stages of international exposure; global marketing and using social media tools.",
+        "topics": ["Reasons for international expansion", "Types of MNCs", "Expatriates and inpatriates", "Stages of international exposure", "Social media in global marketing"] },
+      { "number": 2, "title": "International Variables", "description": "National-level variables, regional trading blocs, geographic distance; cultural variables and impact on business; PESTEL, Porter's Diamond Model; positioning; protectionism.",
+        "topics": ["Regional trading blocs", "Cultural variables in international business", "PESTEL analysis", "Porter's Diamond Model", "Protectionism and trade impact"] },
+      { "number": 3, "title": "International Expansion", "description": "Porter's Five Forces, Ghemawat's CAGE framework; demographics and segmentation; assessing market potential; developed, developing and post-communist markets; export packaging/labelling.",
+        "topics": ["Porter's Five Forces", "Ghemawat's CAGE framework", "Market potential assessment", "Entering emerging markets", "Export labelling and packaging"] },
+      { "number": 4, "title": "International Business", "description": "Strategic alliances; global product development, supply chain, international sales and advertising; international pricing (full-cost vs variable, skimming vs penetration); ITPO, export assistance, payment methods, marine/cargo insurance.",
+        "topics": ["Strategic alliances", "International pricing strategies", "Global supply chain and logistics", "Export assistance and ITPO", "International payment methods", "Marine and cargo insurance"] }
+    ]
+  },
+  {
+    "kind": "subject", "code": "2923062009", "name": "Geopolitics and International Trade", "slug": "bms-geopolitics-and-international-trade",
+    "category": "DSE", "semester": 3, "scheme": "UGCF-2022",
+    "syllabus_url": "https://academicaffairs.du.ac.in/syllabus/ug/Bachelor%20of%20Management%20Studies/DSE/GBM%20DSE2.pdf",
+    "programmes": [{ "slug": "bms", "semester": 3 }],
+    "units": [
+      { "number": 1, "title": "Introducing Geopolitics", "description": "Geopolitical theories of land (Mackinder), sea (Mahan) and air (de Seversky); geopolitical codes and agency; international political economy; network geopolitics; measuring geopolitical risk.",
+        "topics": ["Mackinder, Mahan and de Seversky theories", "Geopolitical codes and agency", "International political economy", "Network geopolitics", "Measuring geopolitical risk"] },
+      { "number": 2, "title": "Geopolitics and International Economic Cooperation", "description": "New world order; IMF and WTO as geopolitical tools; free trade agreements and criticism; economic diplomacy; globalisation and inequality; IMF compliance, defiance and capital market impact.",
+        "topics": ["IMF and WTO in geopolitics", "Free trade agreements and criticism", "Economic diplomacy", "Globalisation and inequality", "IMF dependency trap"] },
+      { "number": 3, "title": "India & South Asia", "description": "Regional trade integration in South Asia; Fall of Kabul, Iran and Chabahar port; Look East Policy and Indo-Pacific; India's trade ties with UAE, USA, Saudi Arabia and China.",
+        "topics": ["South Asian regional trade integration", "Chabahar port and Central Asia", "Look East Policy and Indo-Pacific", "India's trade ties (UAE, USA, Saudi Arabia)", "India-China bilateral trade"] },
+      { "number": 4, "title": "Geopolitics of Trade Routes", "description": "Ancient and New Silk Roads (BRI); Maritime Silk Road and Indo-Pacific; China's Arctic Policy and Polar Silk Road; geostrategic importance of the South China Sea.",
+        "topics": ["Ancient and New Silk Roads", "Belt and Road Initiative (BRI)", "Maritime and Polar Silk Roads", "South China Sea geostrategy"] }
+    ]
+  },
+  {
+    "kind": "subject", "code": "2923062010", "name": "International Trade and Documentation", "slug": "bms-international-trade-and-documentation",
+    "category": "DSE", "semester": 3, "scheme": "UGCF-2022",
+    "syllabus_url": "https://academicaffairs.du.ac.in/syllabus/ug/Bachelor%20of%20Management%20Studies/DSE/GBM%20DSE3.pdf",
+    "programmes": [{ "slug": "bms", "semester": 3 }],
+    "units": [
+      { "number": 1, "title": "Introduction to International Trade", "description": "Absolute and comparative advantage, Heckscher-Ohlin theory, terms of trade, trade in services; tariffs, quotas, dumping, anti-dumping/countervailing duties, technical standards, non-tariff barriers.",
+        "topics": ["Absolute and comparative advantage", "Heckscher-Ohlin theory", "Terms of trade", "Tariffs, quotas and non-tariff measures", "Dumping and anti-dumping duties"] },
+      { "number": 2, "title": "India's Foreign Trade", "description": "Composition and direction of India's foreign trade; Foreign Trade Policy; export promotion infrastructure; deemed exports, rupee convertibility, countertrade, joint ventures abroad, Balance of Payments.",
+        "topics": ["Composition and direction of India's trade", "India's Foreign Trade Policy", "Deemed exports and countertrade", "Rupee convertibility", "Balance of Payments"] },
+      { "number": 3, "title": "Export Assistance in India", "description": "ECGC, duty drawback, duty exemption schemes, tax concessions, MAI/MDA, 100% EOUs, SEZs, Export Promotion Councils, VKGUY, Focus Market Schemes, Advance Authorisation scheme.",
+        "topics": ["ECGC and export credit", "Duty drawback and exemption schemes", "EOUs and SEZs", "Export Promotion Councils", "Advance Authorisation and Focus Market schemes"] },
+      { "number": 4, "title": "International Documentation", "description": "Processing export orders, payment methods, negotiation of export bills, pre/post-shipment credit, bank guarantees, export documents; import procurement, financing, customs clearance; IT in international business.",
+        "topics": ["Processing export orders and documents", "Export payment methods and credit", "Import procurement and customs clearance", "IT in international business"] }
+    ]
+  }
+]
