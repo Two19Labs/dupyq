@@ -8,6 +8,6 @@ Status is live in the DB (published / review). dupyq lists duplicate scans of th
 | BMS | 1 | Fundamentals of Management | 3 | 3 (#5064 seed, #2067, #3004) | |
 | BMS | 1 | Fundamentals of Organisational Behaviour | 7 | 7 (#3530, #1244, #2394, #5343, #5076, #4691, #12881) | long textbook cases stored as summaries (filter blocks verbatim) |
 | BMS | 1 | Management Wisdom from India | 5 | 5 (#4690, #13409, #9243, #12297, #6513) | |
-| BMS | 1 | Statistics for Business Decisions | 8 | 0 | next |
+| BMS | 1 | Statistics for Business Decisions | 8 | 6 (NEP #5176, #2098, #3034; CBCS 2020 Set A, 2020 Cherish set, 2021 Set B) | 2 files were duplicate scans |
 
 Everything else in inventory/dupyq.tsv: not started. Order: BMS 3 → 5 → 7, then BBA FIA, B.Com (H), BA Eco (H).
