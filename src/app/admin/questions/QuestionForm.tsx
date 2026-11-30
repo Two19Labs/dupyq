@@ -107,6 +107,11 @@ export function QuestionForm({ question, topicIds = [], courses, papers, units, 
           <input className="input" value={v.choice_note ?? ""} onChange={(e) => set("choice_note", e.target.value)} placeholder="Attempt any three of (a)–(d)" />
         </div>
 
+        <div className="rounded-xl border border-dashed border-line p-4 opacity-70">
+          <p className="label">Solution</p>
+          <p className="text-xs text-ink-soft">Coming soon. You&apos;ll write the model answer here, and students will see a &ldquo;Show solution&rdquo; toggle once it&apos;s published.</p>
+        </div>
+
         {unitTopics.length > 0 && (
           <div>
             <label className="label">Topics</label>

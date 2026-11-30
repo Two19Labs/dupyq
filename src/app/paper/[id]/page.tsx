@@ -7,7 +7,7 @@ import { QuestionCard } from "@/components/QuestionCard";
 import { supabaseConfigured } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 import { getSession } from "@/lib/auth";
-import { getMarks } from "@/lib/data";
+import { getMarks, getSolutions } from "@/lib/data";
 import type { Course, ExamPaper, Question, Unit } from "@/lib/types";
 import { paperLabel } from "@/lib/utils";
 
@@ -29,6 +29,7 @@ export default async function PaperPage({ params }: { params: Promise<{ id: stri
   const questions = (qs ?? []) as Question[];
   const unitById = new Map(((units ?? []) as Unit[]).map((u) => [u.id, u]));
   const marks = user ? await getMarks(user.id, questions.map((q) => q.id)) : new Map();
+  const solutions = await getSolutions(questions.map((q) => q.id));
 
   return (
     <>
@@ -51,7 +52,7 @@ export default async function PaperPage({ params }: { params: Promise<{ id: stri
           {questions.map((q) => (
             <div key={q.id} id={q.id} className="scroll-mt-24">
               <QuestionCard q={q} unit={q.unit_id ? unitById.get(q.unit_id) : undefined}
-                marks={[...(marks.get(q.id) ?? [])]} loggedIn={!!user} showPaperLink={false} />
+                marks={[...(marks.get(q.id) ?? [])]} loggedIn={!!user} showPaperLink={false} solution={solutions.get(q.id) ?? null} />
             </div>
           ))}
           {!questions.length && <p className="card p-8 text-center text-ink-soft">This paper is still being tagged.</p>}

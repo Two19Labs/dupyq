@@ -24,12 +24,16 @@ export default async function Dashboard() {
   if (!user) redirect("/login?next=/dashboard");
   const sb = await createClient();
 
-  const [{ data: markData }, { data: filterData }] = await Promise.all([
+  const [{ data: markData }, { data: filterData }, { data: reportData }] = await Promise.all([
     sb.from("user_question_marks")
       .select("mark, created_at, questions(id, question_number, body, exam_paper_id, courses(*))")
       .eq("user_id", user.id).order("created_at", { ascending: false }),
     sb.from("saved_filters").select("id, name, query, courses(slug, name)").eq("user_id", user.id).order("created_at", { ascending: false }),
+    sb.from("question_reports").select("id, reason, status, resolution_note, created_at, questions(question_number, body, courses(name))")
+      .eq("reporter_id", user.id).order("created_at", { ascending: false }).limit(10),
   ]);
+  const myReports = (reportData ?? []) as unknown as { id: string; reason: string; status: string; resolution_note: string | null; created_at: string;
+    questions: { question_number: string | null; body: string; courses: { name: string } | null } | null }[];
   const marks = ((markData ?? []) as unknown as MarkRow[]).filter((m) => m.questions);
   const filters = (filterData ?? []) as unknown as { id: string; name: string; query: string; courses: { slug: string; name: string } }[];
 
@@ -129,6 +133,25 @@ export default async function Dashboard() {
             </div>
           </section>
         </div>
+        {myReports.length > 0 && (
+          <section className="mt-10">
+            <p className="tag mb-4">Questions you reported</p>
+            <div className="space-y-2">
+              {myReports.map((r) => (
+                <div key={r.id} className="flex items-start justify-between gap-4 rounded-xl border border-line bg-card p-3">
+                  <div className="min-w-0">
+                    <p className="meta">{r.questions?.courses?.name}{r.questions?.question_number && ` · Q${r.questions.question_number}`}</p>
+                    <p className="mt-1 line-clamp-1 text-sm">{r.questions?.body}</p>
+                    {r.resolution_note && <p className="mt-1 text-xs text-ink-soft">Team note: {r.resolution_note}</p>}
+                  </div>
+                  <span className={`shrink-0 rounded-pill px-2.5 py-0.5 font-mono text-[10px] uppercase ${r.status === "resolved" ? "bg-blue text-white" : r.status === "open" ? "bg-amber-500 text-white" : "bg-line text-ink"}`}>
+                    {r.status === "resolved" ? "Fixed" : r.status === "open" ? "Being checked" : "Closed"}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
       </main>
       <SiteFooter />
     </>

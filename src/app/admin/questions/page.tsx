@@ -5,7 +5,7 @@ import { loadTaxonomy } from "./load";
 import { STATUSES, type Question } from "@/lib/types";
 import { paperLabel, paperSortKey, typeLabel } from "@/lib/utils";
 
-type SP = { course?: string; paper?: string; unit?: string; status?: string; q?: string };
+type SP = { course?: string; paper?: string; unit?: string; status?: string; q?: string; reported?: string };
 
 export default async function QuestionsAdmin({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams;
@@ -19,6 +19,10 @@ export default async function QuestionsAdmin({ searchParams }: { searchParams: P
   else if (sp.unit) query = query.eq("unit_id", sp.unit);
   if (sp.status) query = query.eq("status", sp.status);
   if (sp.q) query = query.ilike("body", `%${sp.q}%`);
+  const { data: openReports } = await sb.from("question_reports").select("question_id").eq("status", "open");
+  const reportCount = new Map<string, number>();
+  for (const r of (openReports ?? []) as { question_id: string }[]) reportCount.set(r.question_id, (reportCount.get(r.question_id) ?? 0) + 1);
+  if (sp.reported) query = query.in("id", [...reportCount.keys(), "00000000-0000-0000-0000-000000000000"]);
   const { data } = await query;
   const questions = (data ?? []) as Question[];
 
@@ -39,6 +43,7 @@ export default async function QuestionsAdmin({ searchParams }: { searchParams: P
       id: q.id, number: q.question_number, body: q.body,
       subject: courseById.get(q.course_id)?.name ?? "", paper: p ? paperLabel(p) : "No paper",
       unit: u ? `Unit ${u.number}` : "None", marks: q.marks, type: typeLabel(q.question_type), status: q.status,
+      reports: reportCount.get(q.id) ?? 0,
     };
   });
 
@@ -76,6 +81,7 @@ export default async function QuestionsAdmin({ searchParams }: { searchParams: P
           <option value="">Any status</option>
           {STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
         </select>
+        <label className="chip cursor-pointer"><input type="checkbox" name="reported" value="1" defaultChecked={!!sp.reported} className="accent-red-600" /> Reported only</label>
         <button className="btn-primary btn-sm">Filter</button>
         <Link href="/admin/questions" className="btn-ghost btn-sm">Reset</Link>
       </form>

@@ -30,6 +30,25 @@ export async function toggleMark(questionId: string, mark: Mark, on: boolean) {
   return { ok: true as const };
 }
 
+const REPORT_REASONS = ["text_error", "wrong_tags", "missing_part", "formatting", "duplicate", "solution_incorrect", "other"] as const;
+export type ReportReason = (typeof REPORT_REASONS)[number];
+
+/** Anyone can report a question; the database snapshots the text, sets status and throttles. */
+export async function reportQuestion(input: { questionId: string; reason: ReportReason; details: string; website?: string }) {
+  if (input.website) return { ok: true as const }; // honeypot: bots fill hidden fields
+  if (!REPORT_REASONS.includes(input.reason)) return { ok: false as const, error: "Pick what's wrong." };
+  const details = input.details.trim().slice(0, 1000);
+  if (input.reason === "other" && details.length < 5) return { ok: false as const, error: "Tell us a little about the problem." };
+  const sb = await createClient();
+  const { error } = await sb.from("question_reports").insert({ question_id: input.questionId, reason: input.reason, details: details || null });
+  if (error) {
+    if (error.code === "23505") return { ok: false as const, error: "You've already reported this question. We're on it." };
+    return { ok: false as const, error: error.message.includes("Too many") ? "This question has a lot of reports already. We're on it." : "Couldn't send the report. Try again." };
+  }
+  revalidatePath("/admin", "layout");
+  return { ok: true as const };
+}
+
 export async function saveFilter(formData: FormData) {
   const { sb, user } = await userOrNull();
   if (!user) redirect("/login");

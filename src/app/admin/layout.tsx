@@ -3,6 +3,7 @@ import { Wordmark } from "@/components/Wordmark";
 import { SetupNotice } from "@/components/SetupNotice";
 import { supabaseConfigured } from "@/lib/supabase/env";
 import { requireStaff } from "@/lib/auth";
+import { createClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "CMS" };
@@ -10,6 +11,7 @@ export const metadata = { title: "CMS" };
 const NAV = [
   { href: "/admin", label: "Overview" },
   { href: "/admin/questions", label: "Questions" },
+  { href: "/admin/reports", label: "Reports" },
   { href: "/admin/papers", label: "Exam papers" },
   { href: "/admin/subjects", label: "Subjects & units" },
   { href: "/admin/colleges", label: "Colleges & courses" },
@@ -18,6 +20,8 @@ const NAV = [
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   if (!supabaseConfigured) return <SetupNotice />;
   const { profile } = await requireStaff();
+  const sb = await createClient();
+  const { count: openReports } = await sb.from("question_reports").select("id", { count: "exact", head: true }).eq("status", "open");
   return (
     <div className="flex min-h-screen">
       <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-line bg-card p-4 md:flex">
@@ -27,8 +31,11 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         </div>
         <nav className="mt-8 space-y-1">
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href} className="block rounded-lg px-3 py-2 text-sm font-medium text-ink-soft hover:bg-paper hover:text-ink">
+            <Link key={n.href} href={n.href} className="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-ink-soft hover:bg-paper hover:text-ink">
               {n.label}
+              {n.href === "/admin/reports" && !!openReports && (
+                <span className="rounded-pill bg-red-600 px-2 py-0.5 font-mono text-[10px] font-semibold text-white">{openReports}</span>
+              )}
             </Link>
           ))}
         </nav>

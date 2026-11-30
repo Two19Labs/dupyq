@@ -210,6 +210,48 @@ export async function deleteQuestion(f: FormData) {
   redirect(back);
 }
 
+// ---------------------------------------------------------------- reports
+async function staffId() {
+  const { user } = await requireStaff();
+  return user!.id;
+}
+
+/** Mark one report resolved or dismissed. */
+export async function closeReport(f: FormData) {
+  const sb = await db();
+  const uid = await staffId();
+  const status = s(f, "status") === "dismissed" ? "dismissed" : "resolved";
+  const { error } = await sb.from("question_reports").update({
+    status, resolution_note: s(f, "note"), resolved_by: uid, resolved_at: new Date().toISOString(),
+  }).eq("id", s(f, "id")!);
+  if (error) fail(error.message);
+  refreshAll();
+}
+
+/** Pull a reported question off the student site while it gets fixed. */
+export async function takeDownQuestion(f: FormData) {
+  const sb = await db();
+  const { error } = await sb.from("questions").update({ status: "review" }).eq("id", s(f, "question_id")!);
+  if (error) fail(error.message);
+  refreshAll();
+}
+
+/** After fixing: resolve every open report on the question and publish it again. */
+export async function resolveAllAndPublish(f: FormData) {
+  const sb = await db();
+  const uid = await staffId();
+  const qid = s(f, "question_id")!;
+  const { data: q } = await sb.from("questions").select("unit_id").eq("id", qid).single();
+  if (!q?.unit_id) fail("Tag a unit before publishing");
+  const { error: e1 } = await sb.from("question_reports").update({
+    status: "resolved", resolution_note: s(f, "note"), resolved_by: uid, resolved_at: new Date().toISOString(),
+  }).eq("question_id", qid).eq("status", "open");
+  if (e1) fail(e1.message);
+  const { error: e2 } = await sb.from("questions").update({ status: "published" }).eq("id", qid);
+  if (e2) fail(e2.message);
+  refreshAll();
+}
+
 export async function bulkQuestions(ids: string[], action: "delete" | "status" | "unit", value?: string) {
   const sb = await db();
   if (!ids.length) return { ok: false as const, error: "Select some questions" };

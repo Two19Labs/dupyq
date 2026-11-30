@@ -43,7 +43,7 @@ export function MarkButtons({ questionId, initial, loggedIn }: { questionId: str
   return (
     <div className="flex flex-wrap items-center gap-2">
       {LABELS.map(({ mark, label, on }) => (
-        <button key={mark} type="button" onClick={() => flip(mark)} disabled={pending}
+        <button key={mark} type="button" data-mark={mark} onClick={() => flip(mark)} disabled={pending}
           className={cn("chip", marks.has(mark) && (mark === "doubt" ? "border-amber-500 bg-amber-500 text-white hover:text-white" : "chip-on"))}>
           {marks.has(mark) ? on : label}
         </button>

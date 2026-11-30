@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 export default async function AdminHome() {
   const sb = await createClient();
   const head = { count: "exact" as const, head: true };
-  const [all, published, review, draft, untagged, papers, subjects] = await Promise.all([
+  const [all, published, review, draft, untagged, papers, subjects, reports] = await Promise.all([
     sb.from("questions").select("id", head),
     sb.from("questions").select("id", head).eq("status", "published"),
     sb.from("questions").select("id", head).eq("status", "review"),
@@ -12,8 +12,10 @@ export default async function AdminHome() {
     sb.from("questions").select("id", head).is("unit_id", null),
     sb.from("exam_papers").select("id", head),
     sb.from("courses").select("id", head),
+    sb.from("question_reports").select("id", head).eq("status", "open"),
   ]);
   const stats = [
+    { label: "Open reports", n: reports.count, href: "/admin/reports" },
     { label: "Questions", n: all.count, href: "/admin/questions" },
     { label: "Published", n: published.count, href: "/admin/questions?status=published" },
     { label: "In review", n: review.count, href: "/admin/questions?status=review" },

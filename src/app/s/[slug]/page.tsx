@@ -79,7 +79,7 @@ export default async function SubjectPage({ params }: { params: Promise<{ slug: 
             </div>
           </section>
 
-          <section>
+          <section id="years" className="scroll-mt-20">
             <p className="tag">Year-wise</p>
             <div className="mt-4 space-y-3">
               {sorted.map((p) => {
@@ -112,7 +112,7 @@ export default async function SubjectPage({ params }: { params: Promise<{ slug: 
         </div>
 
         {heatPapers.length > 0 && units.length > 0 && (
-          <section className="mt-12">
+          <section id="unit-map" className="mt-12 scroll-mt-20">
             <p className="tag">What gets asked</p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight2">Questions per unit, per paper</h2>
             <p className="mt-1 text-sm text-ink-soft">Darker means more questions. Tap a cell to practise it.</p>

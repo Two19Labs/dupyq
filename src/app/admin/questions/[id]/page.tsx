@@ -5,6 +5,7 @@ import { ConfirmButton } from "@/components/ConfirmButton";
 import { deleteQuestion } from "../../actions";
 import { QuestionForm } from "../QuestionForm";
 import { loadTaxonomy } from "../load";
+import { ReportsPanel } from "../ReportsPanel";
 import type { Question } from "@/lib/types";
 
 export default async function EditQuestion({ params }: { params: Promise<{ id: string }> }) {
@@ -30,6 +31,7 @@ export default async function EditQuestion({ params }: { params: Promise<{ id: s
         </form>
       </div>
       <div className="mt-6">
+        <ReportsPanel questionId={question.id} status={question.status} />
         <QuestionForm {...tax} question={question} topicIds={(qt ?? []).map((r: { topic_id: string }) => r.topic_id)} />
       </div>
     </>

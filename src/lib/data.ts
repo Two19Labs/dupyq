@@ -75,6 +75,16 @@ export async function getSubjectBundle(courseId: string) {
   };
 }
 
+/** Published solutions by question id (empty until solutions are switched on). */
+export async function getSolutions(questionIds: string[]) {
+  const map = new Map<string, string>();
+  if (!questionIds.length) return map;
+  const sb = await createClient();
+  const { data } = await sb.from("solutions").select("question_id, body").eq("status", "published").in("question_id", questionIds);
+  for (const r of (data ?? []) as { question_id: string; body: string }[]) map.set(r.question_id, r.body);
+  return map;
+}
+
 export async function getMarks(userId: string, questionIds: string[]) {
   const map = new Map<string, Set<Mark>>();
   if (!questionIds.length) return map;
