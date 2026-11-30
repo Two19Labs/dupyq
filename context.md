@@ -133,3 +133,10 @@
   - npm pulled TypeScript 7 by default; it's pinned to 5.
   - Python isn't installed.
   - Bash heredocs containing JSX with apostrophes broke once; prefer the Write tool for TSX.
+
+### 2026-11-30 — Vercel deploy live
+- First production deploy is live at https://paperwise-pearl.vercel.app (home, subject, practice, login/signup/forgot = 200; /admin and /dashboard 307 to /login). Auto-deploys on push to main.
+- paperwise.two19labs.in does NOT resolve yet: waiting on the user's GoDaddy CNAME `paperwise` -> `cde3eb513ebe9283.vercel-dns-017.com`.
+- Still pending on the user: Brevo SMTP password + Save (Supabase Auth > Emails), Google OAuth client + enable the Google provider, sign up so they can be made admin.
+- 2026-11-30 later: GoDaddy CNAME added; https://paperwise.two19labs.in is LIVE (200, HSTS, Vercel). Brevo SMTP saved in Supabase. All 5 branded auth templates applied (confirm, recovery, reauth, magic link [URL slug magic-link-or-otp], email change), applied by setting monaco model + subject input via JS. Email rate limit left at 30/h (Brevo 300/day is shared with OneStop).
+- Remaining: user signs up -> make admin via SQL; Google OAuth client + enable provider; full live E2E.
