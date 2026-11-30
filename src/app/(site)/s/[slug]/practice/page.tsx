@@ -11,9 +11,8 @@ export default async function OldPractice({ params, searchParams }: {
     const s = Array.isArray(v) ? v[0] : v;
     if (!s) continue;
     if (k === "q") p.set("i", s);                       // old focus index
-    else if (k === "view") { if (s !== "list") p.set("view", "practice"); }
+    else if (k === "view") { if (s === "list") p.set("view", "list"); }
     else p.set(k, s);
   }
-  if (!sp.view && sp.q) p.set("view", "practice");
   redirect(`/analyzer?${p}`);
 }

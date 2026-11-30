@@ -1,41 +1,31 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { QuestionCard } from "@/components/QuestionCard";
 import { KeyNav } from "@/components/KeyNav";
-import { PageHeader } from "@/components/shell/PageHeader";
+import { Markdown } from "@/components/Markdown";
+import { MarkButtons } from "@/components/MarkButtons";
+import { ReportButton } from "@/components/ReportButton";
+import { SolutionSlot } from "@/components/SolutionSlot";
 import { CopyLink } from "@/components/analyzer/CopyLink";
 import { SearchBox } from "@/components/analyzer/SearchBox";
-import { SortSelect } from "@/components/analyzer/SortSelect";
 import { createClient } from "@/lib/supabase/server";
 import { getSession } from "@/lib/auth";
 import { getCatalog, getMarks, getSolutions } from "@/lib/data";
 import { deleteFilter, saveFilter } from "@/app/actions";
-import { QUESTION_TYPES, type Course, type ExamPaper, type Mark, type Question, type Unit } from "@/lib/types";
-import { cn, listParam, paperLabel, paperSortKey, sortPapers } from "@/lib/utils";
+import { QUESTION_TYPES, type ExamPaper, type Mark, type Question, type Unit } from "@/lib/types";
+import { cn, listParam, paperLabel, paperSortKey, sortPapers, typeLabel } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Analyzer" };
 
 type SP = Record<string, string | string[] | undefined>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) || "";
+const FACETS = ["paper", "unit", "marks", "type", "mine"] as const;
 
-// Where-chain keys narrow the scope; facet keys filter inside it.
-const WHERE = ["college", "programme", "sem", "subject"] as const;
-const FACETS = ["year", "paper", "unit", "marks", "type", "mine"] as const;
-const PAGE = 30;
-
-const MINE = [
-  { value: "unpracticed", label: "Not practiced yet" },
-  { value: "practiced", label: "Practiced" },
-  { value: "doubt", label: "Doubts" },
-  { value: "bookmark", label: "Bookmarked" },
-];
-
-/** Build "?..." from the current params with changes applied (null removes). Always resets the practice index. */
-function href(sp: SP, changes: Record<string, string | null>) {
+/** "?..." from current params with changes (null removes). Resets the question index unless asked. */
+function href(sp: SP, changes: Record<string, string | null>, keepIndex = false) {
   const p = new URLSearchParams();
   for (const [k, v] of Object.entries(sp)) { const s = one(v); if (s) p.set(k, s); }
-  p.delete("i"); p.delete("limit");
+  if (!keepIndex) p.delete("i");
   for (const [k, v] of Object.entries(changes)) { if (v == null || v === "") p.delete(k); else p.set(k, v); }
   const s = p.toString();
   return s ? `?${s}` : "?";
@@ -45,373 +35,443 @@ function toggle(sp: SP, key: string, value: string) {
   const next = list.includes(value) ? list.filter((x) => x !== value) : [...list, value];
   return href(sp, { [key]: next.join(",") || null });
 }
+const shortPaper = (p: ExamPaper) =>
+  p.session === "Other" ? (p.label ?? String(p.year)) : `${p.session === "Nov-Dec" ? "Dec" : "May"} ${p.year}`;
 
 export default async function Analyzer({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams;
   const [{ tree }, { user }] = await Promise.all([getCatalog(), getSession()]);
   const sb = await createClient();
 
-  // ---------- Where: college → degree → semester → subject ----------
+  // ---------- Pick a subject: college → degree → semester → subject ----------
   const live = tree.filter((c) => c.college.is_live);
-  const fCollege = one(sp.college), fProg = one(sp.programme), fSem = Number(one(sp.sem)) || null, fSubject = one(sp.subject);
-  const colleges = live;
+  const fCollege = one(sp.college), fProg = one(sp.programme), fSem = Number(one(sp.sem)) || null;
   const progPool = (fCollege ? live.filter((c) => c.college.slug === fCollege) : live).flatMap((c) => c.programmes);
   const programmes = [...new Map(progPool.map((p) => [p.programme.slug, p])).values()];
   const progScope = fProg ? programmes.filter((p) => p.programme.slug === fProg) : programmes;
   const semesters = [...new Set(progScope.flatMap((p) => p.semesters))].sort((a, b) => a - b);
-  const subjectPool = new Map<string, { course: Course; questions: number; semester: number | null }>();
-  for (const p of progScope) for (const s of p.subjects) {
-    if (fSem && s.semester !== fSem) continue;
-    if (!subjectPool.has(s.course.id)) subjectPool.set(s.course.id, s);
-  }
-  const subjects = [...subjectPool.values()].filter((s) => s.questions > 0).sort((a, b) => a.course.name.localeCompare(b.course.name));
-  const subject = fSubject ? [...tree.flatMap((c) => c.programmes.flatMap((p) => p.subjects))].find((s) => s.course.slug === fSubject)?.course ?? null : null;
-  const scopeIds = subject ? [subject.id] : subjects.map((s) => s.course.id);
+  const subjectMap = new Map<string, (typeof progScope)[number]["subjects"][number] & { where: string }>();
+  for (const c of fCollege ? live.filter((x) => x.college.slug === fCollege) : live)
+    for (const p of c.programmes) {
+      if (fProg && p.programme.slug !== fProg) continue;
+      for (const s of p.subjects) {
+        if (fSem && s.semester !== fSem) continue;
+        if (!subjectMap.has(s.course.id)) subjectMap.set(s.course.id, { ...s, where: `${c.college.short_name} · ${p.programme.short_name ?? p.programme.name} · Sem ${s.semester ?? "?"}` });
+      }
+    }
+  const subjects = [...subjectMap.values()].sort((a, b) => b.questions - a.questions || a.course.name.localeCompare(b.course.name));
+  const allSubjects = tree.flatMap((c) => c.programmes.flatMap((p) => p.subjects));
+  const subject = allSubjects.find((s) => s.course.slug === one(sp.subject))?.course ?? null;
 
-  // ---------- Load everything in scope ----------
-  const [qRes, pRes, uRes] = scopeIds.length
+  // ---------- Load the subject ----------
+  const [qRes, pRes, uRes] = subject
     ? await Promise.all([
-      sb.from("questions").select("*").eq("status", "published").in("course_id", scopeIds),
-      sb.from("exam_papers").select("*").in("course_id", scopeIds),
-      sb.from("units").select("*").in("course_id", scopeIds).order("number"),
+      sb.from("questions").select("*").eq("status", "published").eq("course_id", subject.id),
+      sb.from("exam_papers").select("*").eq("course_id", subject.id),
+      sb.from("units").select("*").eq("course_id", subject.id).order("number"),
     ])
     : [{ data: [] }, { data: [] }, { data: [] }];
   const all = (qRes.data ?? []) as Question[];
-  const papers = (pRes.data ?? []) as ExamPaper[];
+  const papers = sortPapers(((pRes.data ?? []) as ExamPaper[]).filter((p) => all.some((q) => q.exam_paper_id === p.id)));
   const units = (uRes.data ?? []) as Unit[];
   const paperById = new Map(papers.map((p) => [p.id, p]));
   const unitById = new Map(units.map((u) => [u.id, u]));
-  const courseById = new Map([...tree.flatMap((c) => c.programmes.flatMap((p) => p.subjects.map((s) => [s.course.id, s.course] as const)))]);
 
-  // ---------- Facets ----------
-  const fYear = listParam(sp.year), fPaper = listParam(sp.paper), fUnit = listParam(sp.unit), fMarks = listParam(sp.marks),
-    fType = listParam(sp.type), fMine = listParam(sp.mine), search = one(sp.search).toLowerCase();
+  // ---------- Filters ----------
+  const fPaper = listParam(sp.paper), fUnit = listParam(sp.unit), fMarks = listParam(sp.marks), fType = listParam(sp.type),
+    fMine = listParam(sp.mine), search = one(sp.search).toLowerCase();
   const marksMap = user ? await getMarks(user.id, all.map((q) => q.id)) : new Map<string, Set<Mark>>();
-  const yearOf = (q: Question) => (q.exam_paper_id ? paperById.get(q.exam_paper_id)?.year : undefined);
+  const has = (q: Question, m: Mark) => marksMap.get(q.id)?.has(m) ?? false;
+  const MINE: Record<string, (q: Question) => boolean> = {
+    bookmarked: (q) => has(q, "bookmark"), "not-bookmarked": (q) => !has(q, "bookmark"),
+    practiced: (q) => has(q, "practiced"), unpracticed: (q) => !has(q, "practiced"), doubt: (q) => has(q, "doubt"),
+  };
   const tests: Record<string, (q: Question) => boolean> = {
-    year: (q) => !fYear.length || fYear.includes(String(yearOf(q))),
     paper: (q) => !fPaper.length || (!!q.exam_paper_id && fPaper.includes(q.exam_paper_id)),
     unit: (q) => !fUnit.length || (!!q.unit_id && fUnit.includes(String(unitById.get(q.unit_id)?.number))),
     marks: (q) => !fMarks.length || fMarks.includes(String(q.marks)),
     type: (q) => !fType.length || (!!q.question_type && fType.includes(q.question_type)),
-    mine: (q) => !user || !fMine.length || fMine.some((m) => {
-      const s = marksMap.get(q.id) ?? new Set<Mark>();
-      return m === "unpracticed" ? !s.has("practiced") : s.has(m as Mark);
-    }),
-    search: (q) => !search || q.body.toLowerCase().includes(search) || (q.choice_note ?? "").toLowerCase().includes(search),
+    mine: (q) => !user || !fMine.length || fMine.every((m) => MINE[m]?.(q) ?? true),
+    search: (q) => !search || `${q.body} ${q.choice_note ?? ""}`.toLowerCase().includes(search),
   };
   const passes = (q: Question, skip?: string) => Object.entries(tests).every(([k, t]) => k === skip || t(q));
-  const list = all.filter((q) => passes(q));
-  // Facet counts respect every other active filter (so the numbers are honest).
   const countFor = (key: string, fn: (q: Question) => boolean) => all.filter((q) => passes(q, key) && fn(q)).length;
-
-  const sort = one(sp.sort) || "newest";
   const pk = (q: Question) => (q.exam_paper_id ? paperSortKey(paperById.get(q.exam_paper_id)!) : 0);
-  list.sort((a, b) => {
-    if (sort === "marks") return (b.marks ?? 0) - (a.marks ?? 0) || pk(b) - pk(a);
-    if (sort === "oldest") return pk(a) - pk(b) || a.sort_order - b.sort_order;
-    if (sort === "unit") return (unitById.get(a.unit_id ?? "")?.number ?? 99) - (unitById.get(b.unit_id ?? "")?.number ?? 99) || pk(b) - pk(a);
-    return pk(b) - pk(a) || a.sort_order - b.sort_order;
-  });
+  const list = all.filter((q) => passes(q)).sort((a, b) => pk(b) - pk(a) || a.sort_order - b.sort_order);
 
-  // ---------- View ----------
-  const view = one(sp.view) === "practice" ? "practice" : "list";
   const total = list.length;
+  const asList = one(sp.view) === "list";
   const idx = Math.min(Math.max(1, Number(one(sp.i)) || 1), Math.max(1, total));
-  const limit = Math.max(PAGE, Number(one(sp.limit)) || PAGE);
-  const shown = view === "practice" ? list.slice(idx - 1, idx) : list.slice(0, limit);
+  const current = list[idx - 1];
+  const shown = asList ? list : current ? [current] : [];
   const solutions = await getSolutions(shown.map((q) => q.id));
-  const withI = (n: number) => { const p = new URLSearchParams(href(sp, {}).slice(1)); p.set("i", String(n)); return `?${p}`; };
-  const prevHref = view === "practice" && idx > 1 ? withI(idx - 1) : undefined;
-  const nextHref = view === "practice" && idx < total ? withI(idx + 1) : undefined;
+  const at = (n: number) => href(sp, { i: String(n) });
+  const prevHref = !asList && idx > 1 ? at(idx - 1) : undefined;
+  const nextHref = !asList && idx < total ? at(idx + 1) : undefined;
+  const activeFilters = FACETS.reduce((n, k) => n + listParam(sp[k]).length, 0) + (search ? 1 : 0);
 
-  // ---------- Insights on the current result ----------
-  const totalMarks = list.reduce((n, q) => n + (q.marks ?? 0), 0);
-  const byBucket = new Map<string, { label: string; marks: number; n: number; href: string }>();
-  for (const q of list) {
-    const u = q.unit_id ? unitById.get(q.unit_id) : undefined;
-    const key = subject ? (u ? `u${u.number}` : "none") : q.course_id;
-    const label = subject ? (u ? `Unit ${u.number} · ${u.title}` : "Not tagged") : courseById.get(q.course_id)?.name ?? "Subject";
-    const b = byBucket.get(key) ?? { label, marks: 0, n: 0,
-      href: subject ? (u ? href(sp, { unit: String(u.number) }) : "#") : href(sp, { subject: courseById.get(q.course_id)?.slug ?? null }) };
-    b.marks += q.marks ?? 0; b.n++; byBucket.set(key, b);
-  }
-  const buckets = [...byBucket.entries()].sort((a, b) => (subject ? a[0].localeCompare(b[0], undefined, { numeric: true }) : b[1].marks - a[1].marks)).slice(0, 8);
-  const maxBucket = Math.max(1, ...buckets.map(([, b]) => b.marks));
-  const typeMix = QUESTION_TYPES.map((t) => ({ ...t, n: list.filter((q) => q.question_type === t.value).length })).filter((t) => t.n);
-  const papersHit = new Set(list.map((q) => q.exam_paper_id).filter(Boolean)).size;
-
-  // ---------- Facet option lists ----------
-  const years = [...new Set(papers.map((p) => p.year))].sort((a, b) => b - a);
-  const subjectPapers = subject ? sortPapers(papers.filter((p) => all.some((q) => q.exam_paper_id === p.id))) : [];
-  const marksValues = [...new Set(all.map((q) => q.marks).filter((m): m is number => m != null))].sort((a, b) => a - b);
-  const types = QUESTION_TYPES.filter((t) => all.some((q) => q.question_type === t.value));
-  const activeFacets = FACETS.reduce((n, k) => n + listParam(sp[k]).length, 0) + (search ? 1 : 0);
+  // ---------- Unit distribution (drawer) ----------
+  const showDist = one(sp.dist) === "1";
+  const typeCols = QUESTION_TYPES.filter((t) => list.some((q) => q.question_type === t.value));
+  const distRows = [...units.map((u) => ({ key: u.id, label: `${u.number}. ${u.title}`, qs: list.filter((q) => q.unit_id === u.id), num: u.number })),
+    { key: "none", label: "Not tagged", qs: list.filter((q) => !q.unit_id), num: 99 }].filter((r) => r.qs.length || r.key !== "none");
+  const distSort = one(sp.dsort) === "marks" ? "marks" : one(sp.dsort) === "unit" ? "unit" : "qs";
+  const marksOf = (qs: Question[]) => qs.reduce((n, q) => n + (q.marks ?? 0), 0);
+  distRows.sort((a, b) => distSort === "unit" ? a.num - b.num : distSort === "marks" ? marksOf(b.qs) - marksOf(a.qs) : b.qs.length - a.qs.length);
 
   const savedFilters = user && subject
     ? ((await sb.from("saved_filters").select("id, name, query").eq("course_id", subject.id).order("created_at")).data ?? []) as { id: string; name: string; query: string }[]
     : [];
   const facetQuery = new URLSearchParams(FACETS.flatMap((k) => (one(sp[k]) ? [[k, one(sp[k])]] : []))).toString();
 
-  // ---------- Small UI pieces ----------
+  // ---------- UI bits ----------
+  const Box = ({ on }: { on: boolean }) => (
+    <span className={cn("flex h-4 w-4 shrink-0 items-center justify-center rounded border text-[10px] font-bold text-white", on ? "border-blue bg-blue" : "border-ink-faint/60 bg-card")}>{on && "✓"}</span>
+  );
   const Check = ({ k, v, label, n }: { k: string; v: string; label: string; n?: number }) => {
     const on = listParam(sp[k]).includes(v);
     return (
-      <Link scroll={false} href={toggle(sp, k, v)} className={cn("group flex items-center gap-2.5 rounded-md px-1.5 py-1 text-[13px]", n === 0 && !on && "opacity-45")}>
-        <span className={cn("flex h-4 w-4 shrink-0 items-center justify-center rounded border text-[10px] font-bold text-white", on ? "border-blue bg-blue" : "border-line bg-card group-hover:border-ink-faint")}>{on && "✓"}</span>
-        <span className={cn("min-w-0 flex-1 truncate", on ? "font-semibold text-ink" : "text-ink group-hover:text-ink")}>{label}</span>
-        {n != null && <span className="text-[11px] text-ink-soft">({n})</span>}
+      <Link scroll={false} href={toggle(sp, k, v)} className={cn("flex items-center gap-2.5 rounded-md px-1 py-1 text-[13px] hover:bg-hover", n === 0 && !on && "opacity-45")}>
+        <Box on={on} />
+        <span className={cn("min-w-0 flex-1 truncate", on && "font-semibold")}>{label}</span>
+        {n != null && <span className="text-[11px] text-ink-soft">{n}</span>}
       </Link>
     );
   };
-  const Radio = ({ k, v, label, n, clears = [] }: { k: string; v: string | null; label: string; n?: number; clears?: string[] }) => {
-    const on = v == null ? !one(sp[k]) : one(sp[k]) === v;
-    const ch: Record<string, string | null> = { [k]: v };
-    for (const c of clears) ch[c] = null;
-    ch.paper = null; ch.unit = null; // these belong to one subject
+  const Fold = ({ title, k, open, children }: { title: string; k?: string; open?: boolean; children: React.ReactNode }) => {
+    const n = k ? listParam(sp[k]).length : 0;
     return (
-      <Link scroll={false} href={href(sp, ch)} className="group flex items-center gap-2.5 rounded-md px-1.5 py-1 text-[13px]">
-        <span className={cn("flex h-4 w-4 shrink-0 items-center justify-center rounded-full border", on ? "border-blue" : "border-line bg-card group-hover:border-ink-faint")}>
-          {on && <span className="h-2 w-2 rounded-full bg-blue" />}
-        </span>
-        <span className={cn("min-w-0 flex-1 truncate", on ? "font-semibold" : "")}>{label}</span>
-        {n != null && <span className="text-[11px] text-ink-soft">({n})</span>}
-      </Link>
+      <details open={open ?? n > 0} className="group">
+        <summary className="flex cursor-pointer list-none items-center gap-2 py-2 text-[15px]">
+          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 -rotate-90 text-ink transition-transform group-open:rotate-0" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="m6 9 6 6 6-6" /></svg>
+          <span className="flex-1">{title}</span>
+          {n > 0 && k && <Link scroll={false} href={href(sp, { [k]: null })} className="text-[11px] font-semibold text-blue">Clear {n}</Link>}
+        </summary>
+        <div className="mb-2 ml-1 space-y-0.5 rounded-lg bg-paper p-2">{children}</div>
+      </details>
     );
   };
-  const Group = ({ title, clearKey, open = true, children }: { title: string; clearKey?: string; open?: boolean; children: React.ReactNode }) => (
-    <details open={open} className="group border-b border-line py-3 last:border-0">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-2">
-        <span className="flex items-center gap-1.5 text-sm font-bold">
-          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 -rotate-90 text-ink-soft transition-transform group-open:rotate-0" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="m6 9 6 6 6-6" /></svg>
-          {title}
-        </span>
-        {clearKey && (one(sp[clearKey])
-          ? <Link scroll={false} href={href(sp, { [clearKey]: null })} className="text-[11px] font-semibold text-blue">Clear</Link>
-          : <span className="text-[11px] font-semibold text-ink-soft">All</span>)}
-      </summary>
-      <div className="mt-2 space-y-0.5">{children}</div>
-    </details>
+  const Pick = ({ k, v, label, clears }: { k: string; v: string | null; label: string; clears: string[] }) => {
+    const on = v == null ? !one(sp[k]) : one(sp[k]) === v;
+    const ch: Record<string, string | null> = { [k]: v, paper: null, unit: null };
+    for (const c of clears) ch[c] = null;
+    return <Link scroll={false} href={href(sp, ch)} className={on ? "chip chip-on" : "chip"}>{label}</Link>;
+  };
+  const MineCheck = ({ v, label }: { v: string; label: string }) => (
+    <Check k="mine" v={v} label={label} n={user ? countFor("mine", MINE[v]) : undefined} />
+  );
+  const signUpHint = (
+    <p className="px-1 py-1 text-xs leading-5 text-ink-soft">
+      <Link href="/signup?next=/analyzer" className="font-semibold text-blue">Sign up free</Link> to track this. Everything else works without an account.
+    </p>
   );
 
-  const filters = (
-    <div className="px-4 pb-2">
-      <Group title="College">
-        <Radio k="college" v={null} label="All colleges" clears={["programme", "sem", "subject"]} />
-        {colleges.map((c) => <Radio key={c.college.id} k="college" v={c.college.slug} label={c.college.short_name ?? c.college.name} n={c.questions} clears={["programme", "sem", "subject"]} />)}
-      </Group>
-      <Group title="Degree">
-        <Radio k="programme" v={null} label="All degrees" clears={["sem", "subject"]} />
-        {programmes.map((p) => <Radio key={p.programme.id} k="programme" v={p.programme.slug} label={p.programme.short_name ?? p.programme.name} n={p.questions} clears={["sem", "subject"]} />)}
-      </Group>
-      <Group title="Semester">
-        <div className="flex flex-wrap gap-1.5 px-1.5 pt-1">
-          <Link scroll={false} href={href(sp, { sem: null, subject: null, paper: null, unit: null })} className={!fSem ? "chip chip-on" : "chip"}>All</Link>
-          {semesters.map((s) => <Link key={s} scroll={false} href={href(sp, { sem: String(s), subject: null, paper: null, unit: null })} className={fSem === s ? "chip chip-on" : "chip"}>{s}</Link>)}
-        </div>
-      </Group>
-      <Group title="Subject">
-        <Radio k="subject" v={null} label="All subjects" />
-        {subjects.map((s) => <Radio key={s.course.id} k="subject" v={s.course.slug} label={s.course.name} n={s.questions} />)}
-        {!subjects.length && <p className="px-1.5 text-xs text-ink-soft">No subjects with questions here yet.</p>}
-      </Group>
-
-      {subject ? (
-        <Group title="Year / paper" clearKey="paper">
-          {subjectPapers.map((p) => <Check key={p.id} k="paper" v={p.id} label={paperLabel(p) + (p.scheme !== "UGCF-2022" ? " (old)" : "")} n={countFor("paper", (q) => q.exam_paper_id === p.id)} />)}
-        </Group>
-      ) : (
-        <Group title="Year" clearKey="year">
-          {years.map((y) => <Check key={y} k="year" v={String(y)} label={String(y)} n={countFor("year", (q) => yearOf(q) === y)} />)}
-        </Group>
-      )}
-      {subject && units.length > 0 && (
-        <Group title="Unit" clearKey="unit">
-          {units.map((u) => <Check key={u.id} k="unit" v={String(u.number)} label={`${u.number}. ${u.title}`} n={countFor("unit", (q) => q.unit_id === u.id)} />)}
-        </Group>
-      )}
-      {marksValues.length > 0 && (
-        <Group title="Marks" clearKey="marks">
-          <div className="flex flex-wrap gap-1.5 px-1.5 pt-1">
-            {marksValues.map((m) => (
-              <Link key={m} scroll={false} href={toggle(sp, "marks", String(m))} className={listParam(sp.marks).includes(String(m)) ? "chip chip-on" : "chip"}>
-                {m} <span className="text-[10px] opacity-70">({countFor("marks", (q) => q.marks === m)})</span>
-              </Link>
-            ))}
-          </div>
-        </Group>
-      )}
-      <Group title="Question type" clearKey="type" open={false}>
-        {types.map((t) => <Check key={t.value} k="type" v={t.value} label={t.label} n={countFor("type", (q) => q.question_type === t.value)} />)}
-      </Group>
-      <Group title="My progress" clearKey="mine" open={!!user && !!one(sp.mine)}>
-        {user ? MINE.map((m) => <Check key={m.value} k="mine" v={m.value} label={m.label} />) : (
-          <p className="px-1.5 text-xs leading-5 text-ink-soft">
-            <Link href="/signup?next=/analyzer" className="font-semibold text-blue">Sign up free</Link> to filter by what you&apos;ve practiced, doubts and bookmarks.
-          </p>
-        )}
-      </Group>
-      {user && subject && (
-        <Group title="Saved filters" open={savedFilters.length > 0}>
-          {savedFilters.map((f) => (
-            <div key={f.id} className="flex items-center justify-between gap-2 px-1.5 py-1">
-              <Link href={`/analyzer?subject=${subject.slug}&${f.query}`} className="truncate text-[13px] font-semibold text-blue hover:underline">{f.name}</Link>
-              <form action={deleteFilter}>
-                <input type="hidden" name="id" value={f.id} />
-                <button className="text-xs text-ink-soft hover:text-red-600" aria-label={`Delete ${f.name}`}>✕</button>
-              </form>
-            </div>
-          ))}
-          {facetQuery ? (
-            <form action={saveFilter} className="flex gap-2 px-1.5 pt-1">
-              <input type="hidden" name="course_id" value={subject.id} /><input type="hidden" name="slug" value={subject.slug} />
-              <input type="hidden" name="query" value={facetQuery} />
-              <input name="name" placeholder="Name this filter" className="input py-1.5 text-xs" />
-              <button className="btn-primary btn-sm">Save</button>
-            </form>
-          ) : <p className="px-1.5 text-xs text-ink-soft">Pick some filters, then save them here.</p>}
-        </Group>
-      )}
-    </div>
-  );
-
-  const scopeLabel = subject?.name
-    ?? [fCollege && live.find((c) => c.college.slug === fCollege)?.college.short_name,
-      fProg && programmes.find((p) => p.programme.slug === fProg)?.programme.short_name,
-      fSem && `Sem ${fSem}`].filter(Boolean).join(" · ")
-    ?? "";
-
-  return (
-    <div className="mx-auto max-w-[1280px]">
-      <PageHeader title="Analyzer"
-        sub="Filter every question by college, degree, subject, year, unit and marks. See where the marks are, then practise."
-        actions={<CopyLink />} />
-
-      <div className="flex gap-6">
-        {/* Desktop filter panel */}
-        <aside className="hidden w-[270px] shrink-0 lg:block">
-          <div className="card sticky top-6 max-h-[calc(100vh-3rem)] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-line px-4 py-3">
-              <p className="font-bold">Filters</p>
-              {(activeFacets > 0 || WHERE.some((k) => one(sp[k]))) && <Link href="/analyzer" className="text-xs font-semibold text-blue">Reset all</Link>}
-            </div>
-            {filters}
-          </div>
-        </aside>
-
-        <div className="min-w-0 flex-1">
-          {/* Mobile filters */}
-          <details className="card mb-4 lg:hidden">
-            <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 font-bold">
-              Filters {activeFacets > 0 && <span className="pill-blue">{activeFacets} on</span>}
-              <span className="text-sm font-semibold text-blue">Show</span>
-            </summary>
-            <div className="border-t border-line">{filters}</div>
-          </details>
-
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <Suspense><SearchBox /></Suspense>
-            <Suspense><SortSelect /></Suspense>
-          </div>
-
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <p className="flex items-center gap-2 text-sm">
-              <span className="h-2 w-2 rounded-full bg-emerald-500" />
-              <b>{total}</b> question{total === 1 ? "" : "s"}
-              {scopeLabel && <span className="text-ink-soft">in {scopeLabel}</span>}
-              {activeFacets > 0 && <Link scroll={false} href={href(sp, Object.fromEntries([...FACETS, "search"].map((k) => [k, null])))} className="text-xs font-semibold text-blue">Clear filters</Link>}
-            </p>
-            <div className="seg">
-              <Link scroll={false} href={href(sp, { view: null })} className={view === "list" ? "on" : ""}>List</Link>
-              <Link scroll={false} href={href(sp, { view: "practice" })} className={view === "practice" ? "on" : ""}>Practice one by one</Link>
-            </div>
-          </div>
-
-          {/* Insights */}
-          {total > 0 && (
-            <div className="mt-4 grid gap-3 md:grid-cols-3">
-              <div className="card p-4 md:col-span-2">
-                <p className="text-xs font-bold text-ink-soft">{subject ? "Marks by unit" : "Marks by subject"} <span className="font-medium">· in these {total} questions</span></p>
-                <div className="mt-3 space-y-2">
-                  {buckets.map(([k, b]) => (
-                    <Link key={k} scroll={false} href={b.href} className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1">
-                      <span className="truncate text-[13px] group-hover:text-blue">{b.label}</span>
-                      <span className="text-[11px] text-ink-soft"><b className="text-ink">{b.marks}</b> marks · {b.n} Qs{totalMarks ? ` · ${Math.round((b.marks / totalMarks) * 100)}%` : ""}</span>
-                      <span className="col-span-2 h-1.5 overflow-hidden rounded-pill bg-hover"><span className="block h-full rounded-pill bg-blue" style={{ width: `${(b.marks / maxBucket) * 100}%` }} /></span>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-              <div className="card grid grid-cols-2 gap-3 p-4 md:grid-cols-1">
-                <div>
-                  <p className="text-xs font-bold text-ink-soft">Coverage</p>
-                  <p className="mt-1 text-sm"><b className="text-lg font-extrabold">{papersHit}</b> paper{papersHit === 1 ? "" : "s"} · <b className="text-lg font-extrabold">{totalMarks}</b> marks</p>
-                </div>
-                <div>
-                  <p className="text-xs font-bold text-ink-soft">Question types</p>
-                  <div className="mt-1.5 flex flex-wrap gap-1.5">
-                    {typeMix.map((t) => <span key={t.value} className="pill-grey">{t.label} · {t.n}</span>)}
-                  </div>
-                </div>
+  const left = (
+    <div className="space-y-4">
+      {/* Subject picker (Afterboards' exam switcher) */}
+      <div className="card p-5">
+        <p className="border-b border-line pb-3 text-[17px] font-bold">Subject</p>
+        <details open={!subject} className="group mt-3">
+          <summary className="flex cursor-pointer list-none items-center gap-2 text-[15px]">
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 -rotate-90 transition-transform group-open:rotate-0" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="m6 9 6 6 6-6" /></svg>
+            <span className="min-w-0 flex-1 truncate font-semibold">{subject ? subject.name : "Choose your subject"}</span>
+            {subject && <span className="text-[11px] font-semibold text-blue group-open:hidden">Change</span>}
+          </summary>
+          <div className="mt-3 space-y-3 rounded-lg bg-paper p-3">
+            <div>
+              <p className="mb-1.5 text-[11px] font-bold text-ink-soft">College</p>
+              <div className="flex flex-wrap gap-1.5">
+                <Pick k="college" v={null} label="All" clears={["programme", "sem", "subject"]} />
+                {live.map((c) => <Pick key={c.college.id} k="college" v={c.college.slug} label={c.college.short_name ?? c.college.name} clears={["programme", "sem", "subject"]} />)}
               </div>
             </div>
-          )}
+            <div>
+              <p className="mb-1.5 text-[11px] font-bold text-ink-soft">Degree</p>
+              <div className="flex flex-wrap gap-1.5">
+                <Pick k="programme" v={null} label="All" clears={["sem", "subject"]} />
+                {programmes.map((p) => <Pick key={p.programme.id} k="programme" v={p.programme.slug} label={p.programme.short_name ?? p.programme.name} clears={["sem", "subject"]} />)}
+              </div>
+            </div>
+            <div>
+              <p className="mb-1.5 text-[11px] font-bold text-ink-soft">Semester</p>
+              <div className="flex flex-wrap gap-1.5">
+                <Pick k="sem" v={null} label="All" clears={["subject"]} />
+                {semesters.map((s) => <Pick key={s} k="sem" v={String(s)} label={String(s)} clears={["subject"]} />)}
+              </div>
+            </div>
+            <div>
+              <p className="mb-1 text-[11px] font-bold text-ink-soft">Subject</p>
+              {subjects.map((s) => (
+                <Link key={s.course.id} scroll={false} href={href(sp, { subject: s.course.slug, paper: null, unit: null })}
+                  className={cn("flex items-center gap-2 rounded-md px-1 py-1 text-[13px] hover:bg-hover", !s.questions && "opacity-45", subject?.id === s.course.id && "font-semibold text-blue")}>
+                  <span className="min-w-0 flex-1 truncate">{s.course.name}</span>
+                  <span className="text-[11px] text-ink-soft">{s.questions}</span>
+                </Link>
+              ))}
+              {!subjects.length && <p className="text-xs text-ink-soft">No subjects here yet.</p>}
+            </div>
+          </div>
+        </details>
+      </div>
 
-          {/* Practice strip */}
-          {view === "practice" && total > 0 && (
-            <div className="mt-4 flex gap-1.5 overflow-x-auto pb-1">
-              {list.map((q, i) => {
-                const m = marksMap.get(q.id);
-                const cur = i + 1 === idx;
+      {subject && (<>
+        {/* Papers (Afterboards' "Exams" card) */}
+        <div className="card p-5">
+          <p className="border-b border-line pb-3 text-[17px] font-bold">Papers</p>
+          <div className="mt-3 rounded-lg bg-paper p-3">
+            <Link scroll={false} href={href(sp, { paper: null })}
+              className="flex items-center gap-2.5 border-b border-line pb-2.5 text-sm">
+              <Box on={!fPaper.length || fPaper.length === papers.length} /> Select all
+            </Link>
+            <div className="mt-2.5 grid grid-cols-2 gap-x-3 gap-y-1.5">
+              {papers.map((p) => {
+                const on = !fPaper.length || fPaper.includes(p.id);
+                // With "all" implied, ticking one paper means "only this one".
+                const next = !fPaper.length ? papers.filter((x) => x.id !== p.id).map((x) => x.id) : (on ? fPaper.filter((x) => x !== p.id) : [...fPaper, p.id]);
+                const value = next.length === papers.length || next.length === 0 ? null : next.join(",");
                 return (
-                  <Link key={q.id} scroll={false} href={withI(i + 1)}
-                    className={cn("flex h-8 min-w-8 shrink-0 items-center justify-center rounded-md border px-1.5 text-xs font-bold",
-                      cur ? "border-blue bg-blue text-white"
-                        : m?.has("doubt") ? "border-amber-300 bg-amber-50 text-amber-700"
-                        : m?.has("practiced") ? "border-emerald-300 bg-emerald-50 text-emerald-700"
-                        : "border-line bg-card text-ink-soft hover:border-ink-faint")}>{i + 1}</Link>
+                  <Link key={p.id} scroll={false} href={href(sp, { paper: value })} title={`${paperLabel(p)} · ${countFor("paper", (q) => q.exam_paper_id === p.id)} questions`}
+                    className="flex items-center gap-2 text-[13px]">
+                    <Box on={on} /> <span className="truncate">{shortPaper(p)}{p.scheme !== "UGCF-2022" && <span className="text-ink-faint"> old</span>}</span>
+                  </Link>
                 );
               })}
             </div>
-          )}
+            {!papers.length && <p className="text-xs text-ink-soft">Papers are being tagged.</p>}
+          </div>
+        </div>
 
-          <div className="mt-4 space-y-3">
-            {shown.map((q, i) => (
-              <QuestionCard key={q.id} q={q} index={view === "practice" ? idx : i + 1} large={view === "practice"}
-                subject={subject ? undefined : courseById.get(q.course_id)?.name}
-                paper={q.exam_paper_id ? paperById.get(q.exam_paper_id) : undefined}
-                unit={q.unit_id ? unitById.get(q.unit_id) : undefined}
-                marks={[...(marksMap.get(q.id) ?? [])]} loggedIn={!!user} solution={solutions.get(q.id) ?? null} />
-            ))}
-            {!total && (
-              <div className="card p-10 text-center">
-                <p className="text-lg font-extrabold">No questions match</p>
-                <p className="mt-1 text-sm text-ink-soft">Try removing a filter{search ? " or changing your search" : ""}.</p>
-                <Link href="/analyzer" className="btn-ghost btn-sm mt-4">Reset all filters</Link>
-              </div>
+        {/* Questions (Afterboards' filter folds) */}
+        <div className="card p-5">
+          <p className="mb-1 border-b border-line pb-3 text-[17px] font-bold">Questions</p>
+          <div className="pt-1">
+            {units.length > 0 && (
+              <Fold title="Units" k="unit">
+                {units.map((u) => <Check key={u.id} k="unit" v={String(u.number)} label={`${u.number}. ${u.title}`} n={countFor("unit", (q) => q.unit_id === u.id)} />)}
+              </Fold>
+            )}
+            <Fold title="Marks" k="marks">
+              {[...new Set(all.map((q) => q.marks).filter((m): m is number => m != null))].sort((a, b) => a - b)
+                .map((m) => <Check key={m} k="marks" v={String(m)} label={`${m} marks`} n={countFor("marks", (q) => q.marks === m)} />)}
+            </Fold>
+            <Fold title="Question type" k="type">
+              {QUESTION_TYPES.filter((t) => all.some((q) => q.question_type === t.value))
+                .map((t) => <Check key={t.value} k="type" v={t.value} label={t.label} n={countFor("type", (q) => q.question_type === t.value)} />)}
+            </Fold>
+            <Fold title="Bookmarks" open={user ? undefined : false}>
+              {user ? <><MineCheck v="bookmarked" label="Bookmarked" /><MineCheck v="not-bookmarked" label="Not bookmarked" /></> : signUpHint}
+            </Fold>
+            <Fold title="Attempt" open={user ? undefined : false}>
+              {user ? <><MineCheck v="unpracticed" label="Not practiced" /><MineCheck v="practiced" label="Practiced" /><MineCheck v="doubt" label="Doubts" /></> : signUpHint}
+            </Fold>
+            {user && (
+              <Fold title="Saved filters" open={false}>
+                {savedFilters.map((f) => (
+                  <div key={f.id} className="flex items-center justify-between gap-2 px-1 py-1">
+                    <Link href={`/analyzer?subject=${subject.slug}&${f.query}`} className="truncate text-[13px] font-semibold text-blue hover:underline">{f.name}</Link>
+                    <form action={deleteFilter}><input type="hidden" name="id" value={f.id} /><button className="text-xs text-ink-soft hover:text-red-600" aria-label={`Delete ${f.name}`}>✕</button></form>
+                  </div>
+                ))}
+                {facetQuery ? (
+                  <form action={saveFilter} className="flex gap-2 pt-1">
+                    <input type="hidden" name="course_id" value={subject.id} /><input type="hidden" name="slug" value={subject.slug} />
+                    <input type="hidden" name="query" value={facetQuery} />
+                    <input name="name" placeholder="Name this filter" className="input py-1.5 text-xs" />
+                    <button className="btn-primary btn-sm">Save</button>
+                  </form>
+                ) : <p className="px-1 text-xs text-ink-soft">Pick some filters, then save them here.</p>}
+              </Fold>
             )}
           </div>
-
-          {view === "list" && total > limit && (
-            <div className="mt-4 text-center">
-              <Link scroll={false} href={(() => { const p = new URLSearchParams(href(sp, {}).slice(1)); p.set("limit", String(limit + PAGE)); return `?${p}`; })()} className="btn-ghost">
-                Show more ({total - limit} left)
-              </Link>
-            </div>
+          {activeFilters > 0 && (
+            <Link scroll={false} href={href(sp, Object.fromEntries([...FACETS, "search"].map((k) => [k, null])))} className="btn-ghost btn-sm mt-3 w-full">Clear all filters</Link>
           )}
+        </div>
+      </>)}
+    </div>
+  );
 
-          {view === "practice" && total > 0 && (
-            <div className="mt-4 flex items-center justify-between">
-              {prevHref ? <Link scroll={false} href={prevHref} className="btn-ghost">← Previous</Link> : <span />}
-              <p className="hidden text-[11px] text-ink-soft sm:block">
-                <kbd className="rounded border border-line bg-card px-1">A</kbd>/<kbd className="rounded border border-line bg-card px-1">D</kbd> move · <kbd className="rounded border border-line bg-card px-1">P</kbd> practiced · <kbd className="rounded border border-line bg-card px-1">B</kbd> bookmark · <kbd className="rounded border border-line bg-card px-1">S</kbd> solution
-              </p>
-              {nextHref ? <Link scroll={false} href={nextHref} className="btn-primary">Next →</Link> : <span />}
-            </div>
-          )}
-          <KeyNav prevHref={prevHref} nextHref={nextHref} />
+  const q = current;
+  return (
+    <div className="mx-auto max-w-[1280px]">
+      {/* Header card */}
+      <div className="card mb-5 flex flex-wrap items-center justify-between gap-4 px-6 py-5">
+        <div className="min-w-0">
+          <h1 className="text-lg font-extrabold tracking-tight2">{subject ? `${subject.name} Past Year Papers` : "Analyzer"}</h1>
+          <p className="mt-1.5 hidden flex-wrap items-center gap-1.5 text-sm text-ink-faint sm:flex">
+            <svg viewBox="0 0 24 24" className="h-4 w-4 text-amber-500" fill="currentColor" aria-hidden><path d="M12 2 22 12 12 22 2 12z" /></svg> Press
+            <kbd className="rounded border border-line bg-paper px-1.5 font-mono text-[11px]">Arrow keys</kbd> or
+            <kbd className="rounded border border-line bg-paper px-1.5 font-mono text-[11px]">A</kbd> and
+            <kbd className="rounded border border-line bg-paper px-1.5 font-mono text-[11px]">D</kbd> to move,
+            <kbd className="rounded border border-line bg-paper px-1.5 font-mono text-[11px]">P</kbd> practiced,
+            <kbd className="rounded border border-line bg-paper px-1.5 font-mono text-[11px]">B</kbd> bookmark,
+            <kbd className="rounded border border-line bg-paper px-1.5 font-mono text-[11px]">S</kbd> solution.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {subject && <CopyLink />}
+          {subject && <Link href={`/s/${subject.slug}`} className="btn-soft btn-sm">View subject page →</Link>}
         </div>
       </div>
+
+      <div className="grid gap-5 lg:grid-cols-[300px_minmax(0,1fr)]">
+        {/* Filters: column on desktop, fold on phones */}
+        <aside className="hidden lg:block">{left}</aside>
+        <details className="card lg:hidden">
+          <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-3.5 font-bold">
+            <span className="min-w-0 truncate">{subject ? subject.name : "Choose your subject"}</span>
+            <span className="shrink-0 text-sm font-semibold text-blue">{activeFilters ? `Filters (${activeFilters})` : "Filters"}</span>
+          </summary>
+          <div className="border-t border-line p-3">{left}</div>
+        </details>
+
+        <section className="min-w-0">
+          {!subject ? (
+            <div className="card p-6">
+              <p className="text-[15px]">Choose a subject, then filter by paper, unit, marks and type!</p>
+              <div className="mt-5 grid gap-2 sm:grid-cols-2">
+                {subjects.filter((s) => s.questions).map((s) => (
+                  <Link key={s.course.id} href={href(sp, { subject: s.course.slug })} className="flex items-center justify-between gap-3 rounded-[10px] border border-line px-4 py-3 hover:border-ink-faint">
+                    <span className="min-w-0"><span className="block truncate text-sm font-bold">{s.course.name}</span><span className="block truncate text-xs text-ink-soft">{s.where}</span></span>
+                    <span className="pill-blue shrink-0">{s.questions} Qs</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ) : (<>
+            {/* Number strip + distribution */}
+            <div className="flex items-center gap-3">
+              <div className="flex min-w-0 flex-1 gap-2 overflow-x-auto pb-1">
+                {list.map((x, i) => {
+                  const cur = !asList && i + 1 === idx;
+                  return (
+                    <Link key={x.id} scroll={false} href={asList ? `#q${i + 1}` : at(i + 1)}
+                      className={cn("flex h-9 min-w-9 shrink-0 items-center justify-center rounded-lg px-2 text-sm font-semibold",
+                        cur ? "bg-ink text-white"
+                          : has(x, "doubt") ? "bg-amber-100 text-amber-800"
+                          : has(x, "practiced") ? "bg-emerald-100 text-emerald-800"
+                          : "bg-hover text-ink hover:bg-line")}>{i + 1}</Link>
+                  );
+                })}
+              </div>
+              <Link scroll={false} href={href(sp, { dist: "1" }, true)} className="btn-ghost btn-sm shrink-0">View unit distribution →</Link>
+            </div>
+
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+              <Suspense><div className="w-full sm:max-w-sm"><SearchBox /></div></Suspense>
+              <div className="flex items-center gap-3 text-sm">
+                <span className="text-ink-soft"><b className="text-ink">{total}</b> question{total === 1 ? "" : "s"}</span>
+                <div className="seg">
+                  <Link scroll={false} href={href(sp, { view: null })} className={!asList ? "on" : ""}>One by one</Link>
+                  <Link scroll={false} href={href(sp, { view: "list" })} className={asList ? "on" : ""}>All</Link>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-3 space-y-4">
+              {shown.map((x, i) => {
+                const paper = x.exam_paper_id ? paperById.get(x.exam_paper_id) : undefined;
+                const unit = x.unit_id ? unitById.get(x.unit_id) : undefined;
+                return (
+                  <article key={x.id} id={`q${asList ? i + 1 : idx}`} className="card scroll-mt-24 p-5 sm:p-6">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {paper && <span className="rounded-pill bg-fuchsia-50 px-2.5 py-1 text-xs font-semibold text-fuchsia-700">{paperLabel(paper)}{paper.scheme !== "UGCF-2022" ? " · old syllabus" : ""}</span>}
+                        <span className="rounded-pill bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue">{unit ? `Unit ${unit.number} > ${unit.title}` : "Unit not tagged"}</span>
+                        {x.marks != null && <span className="rounded-pill bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">{x.marks} marks</span>}
+                        <span className="rounded-pill bg-hover px-2.5 py-1 text-xs font-semibold text-ink-soft">{typeLabel(x.question_type)}</span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        {x.question_number && <span className="font-mono text-xs text-ink-soft">Q{x.question_number}</span>}
+                        <ReportButton questionId={x.id} hasSolution={!!solutions.get(x.id)} />
+                      </div>
+                    </div>
+                    <div className="mt-4 rounded-xl border border-line px-5 py-4">
+                      <Markdown className={asList ? undefined : "text-[18px]"}>{x.body}</Markdown>
+                      {x.choice_note && <p className="mt-3 text-sm italic text-ink-soft">{x.choice_note}</p>}
+                      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3">
+                        <MarkButtons questionId={x.id} initial={[...(marksMap.get(x.id) ?? [])]} loggedIn={!!user} />
+                        {paper && <Link href={`/paper/${paper.id}#${x.id}`} className="text-xs font-semibold text-blue hover:underline">Full paper →</Link>}
+                      </div>
+                    </div>
+                    <div className="mt-3"><SolutionSlot solution={solutions.get(x.id) ?? null} /></div>
+                  </article>
+                );
+              })}
+              {!total && (
+                <div className="card p-10 text-center">
+                  <p className="text-lg font-extrabold">No questions match</p>
+                  <p className="mt-1 text-sm text-ink-soft">Try removing a filter{search ? " or changing your search" : ""}.</p>
+                  <Link scroll={false} href={href(sp, Object.fromEntries([...FACETS, "search"].map((k) => [k, null])))} className="btn-ghost btn-sm mt-4">Clear filters</Link>
+                </div>
+              )}
+            </div>
+
+            {!asList && total > 0 && (
+              <div className="mt-4 flex items-center justify-between">
+                {prevHref ? <Link scroll={false} href={prevHref} className="btn-ghost">← Previous</Link> : <span />}
+                <span className="text-xs text-ink-soft">{idx} of {total}</span>
+                {nextHref ? <Link scroll={false} href={nextHref} className="btn-primary">Next →</Link> : <span />}
+              </div>
+            )}
+            <KeyNav prevHref={prevHref} nextHref={nextHref} />
+          </>)}
+        </section>
+      </div>
+
+      {/* Unit distribution drawer */}
+      {showDist && subject && (
+        <div className="fixed inset-0 z-50 flex justify-end">
+          <Link scroll={false} href={href(sp, { dist: null, dsort: null }, true)} aria-label="Close" className="absolute inset-0 bg-ink/30" />
+          <div className="relative flex h-full w-full max-w-[720px] flex-col overflow-y-auto bg-card shadow-2xl">
+            <div className="flex items-center justify-between border-b border-line px-6 py-4">
+              <p className="text-lg font-bold">Unit distribution</p>
+              <div className="flex items-center gap-3">
+                <div className="seg">
+                  {[["qs", "Most Qs"], ["marks", "Most marks"], ["unit", "Unit order"]].map(([v, l]) => (
+                    <Link key={v} scroll={false} href={href(sp, { dsort: v === "qs" ? null : v }, true)} className={distSort === v ? "on" : ""}>{l}</Link>
+                  ))}
+                </div>
+                <Link scroll={false} href={href(sp, { dist: null, dsort: null }, true)} aria-label="Close" className="text-xl leading-none text-ink-soft hover:text-ink">×</Link>
+              </div>
+            </div>
+            <div className="overflow-x-auto px-6 py-4">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="text-[11px] font-semibold uppercase tracking-wider text-ink-soft">
+                    <th className="py-2 pr-3 text-left">Unit</th>
+                    {typeCols.map((t) => <th key={t.value} className="px-1.5 py-2 text-center">{t.label}</th>)}
+                    <th className="px-1.5 py-2 text-center">Total</th>
+                    <th className="px-1.5 py-2 text-center">Marks</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {distRows.map((r) => (
+                    <tr key={r.key} className="border-t border-line">
+                      <td className="py-3 pr-3 font-semibold">
+                        {r.key === "none" ? r.label : <Link scroll={false} href={href(sp, { unit: String(r.num), dist: null, dsort: null })} className="hover:text-blue">{r.label}</Link>}
+                      </td>
+                      {typeCols.map((t) => {
+                        const n = r.qs.filter((x) => x.question_type === t.value).length;
+                        return <td key={t.value} className="px-1.5 py-3 text-center"><span className={cn("inline-flex h-9 min-w-[52px] items-center justify-center rounded-lg border border-line", !n && "text-ink-faint")}>{n || ""}</span></td>;
+                      })}
+                      <td className="px-1.5 py-3 text-center"><span className="inline-flex h-9 min-w-[52px] items-center justify-center rounded-lg border border-line font-bold">{r.qs.length}</span></td>
+                      <td className="px-1.5 py-3 text-center"><span className="inline-flex h-9 min-w-[52px] items-center justify-center rounded-lg bg-blue-50 font-bold text-blue">{marksOf(r.qs)}</span></td>
+                    </tr>
+                  ))}
+                  <tr className="border-t border-line bg-paper font-bold">
+                    <td className="py-3 pl-2 pr-3">Total</td>
+                    {typeCols.map((t) => <td key={t.value} className="px-1.5 py-3 text-center">{list.filter((x) => x.question_type === t.value).length}</td>)}
+                    <td className="px-1.5 py-3 text-center">{total}</td>
+                    <td className="px-1.5 py-3 text-center text-blue">{marksOf(list)}</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p className="mt-3 text-xs text-ink-soft">Counts reflect your current filters. Tap a unit to filter to it.</p>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
