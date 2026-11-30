@@ -10,7 +10,12 @@
     "typecheck": "tsc --noEmit",
     "db:link": "supabase link",
     "db:push": "supabase db push",
-    "db:seed": "supabase db push --include-seed"
+    "db:seed": "supabase db push --include-seed",
+    "crawl": "node scripts/crawl-dupyq.mjs",
+    "pdfs": "node scripts/download-pdfs.mjs",
+    "pdf:text": "node scripts/pdf/pdftext.mjs",
+    "pdf:render": "node scripts/pdf/render.mjs",
+    "content:sql": "node scripts/to-sql.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
@@ -27,11 +32,13 @@
     "server-only": "^0.0.1"
   },
   "devDependencies": {
+    "@napi-rs/canvas": "^0.1.65",
     "@tailwindcss/typography": "^0.5.20",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "autoprefixer": "^10.7.1",
+    "pdfjs-dist": "^4.10.38",
     "postcss": "^8.5.34",
     "supabase": "^3.4.0",
     "tailwindcss": "^3.4.19",
