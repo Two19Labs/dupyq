@@ -1,0 +1,68 @@
+DISCIPLINE SPECIFIC ELECTIVE – MARKETING (DSE-3)
+DSE 3: E COMMERCE
+Credit distribution, Eligibility and Pre-requisites of the Course
+Course title &
+Code
+Credits Credit distribution of the
+course
+Eligibility
+Criteria
+Pre-requisite of the
+course
+Lecture Tuto
+rial
+Practical/
+Practice
+E-Commerce
+(DSE 3)
+4 3 1 0 Class XII Basics of Marketing
+Learning Objectives
+● To understand how electronic commerce is affecting business enterprises, governments,
+consumers and people in general.
+● To understand the working of different types of e-commerce models
+● To understand the transition of e-commerce in India
+● To evaluate enabling technologies for e-commerce such as the internet, networks, search
+engines, software agents, and e-payment systems.
+Learning Outcomes
+On successful completion of the course the learner will be able to:
+● Understand traditional vs e-retailing and different models of e-retailing.
+● Evaluate enabling technologies for e-commerce such as the internet, networks, search
+engines, software agents, and e-payment systems.
+● Analyze website design, its role in B2C e-commerce, strategies, and goals.
+● Analyze the security risks associated with e-commerce and discuss legal and ethical issues.
+SYLLABUS OF DSE 3
+Unit 1: Introduction to E-Commerce: Business Models and Concepts (12 Hours) E-
+Commerce: Meaning and Concept of e-Commerce, Brief history; Transition of e-Commerce in
+India; Advantages and Disadvantages of e-Commerce; IT act, 2000. E-Commerce models: B2B,
+B2C, C2C, C2B, G2C; Traditional vs e-retailing, Models of e-retailing; e-Services: Categories of e-
+services, Web-enabled services, matchmaking services.
+Unit 2: Enabling Technologies for E-Commerce (9 Hours)
+Technology in e-Commerce, the internet today and future, Networks and internets:
+communication switching, Internet protocol suite, IPv6, Search engines, software agents, Internet
+service provider, ISP policy in India, e-payment systems. Information selling on the web, E-
+37
+--- page 1/2 ---
+entertainment
+Unit 3: Basic Techniques for E-Commerce (12 hours)
+Web Hosting: Webhost-types, VPS-Domain for a website, DNS Information. Webhost: Bandwidth
+Control Panels- Statistics- uptime-Ecommerce. Website Design: Introduction, Role of Website in
+B2C Ecommerce, Website strategies and Goals. Search Engine Optimization (SEO): Introduction,
+Importance of SEO, History of Search Engines, how search Engines Operate, Crawling Techniques.
+Basic types of Search Tools, How People use search engines and portals, Page rank, Anatomy of
+Hyperlink, Keywords and Queries, how to conduct Keyword Research, Why site structure is
+important.
+Unit 4: E-Marketing (12 Hours)
+Concept, traditional marketing vs e-marketing, Browsing behaviour model, advantages of e-
+marketing, e-marketing strategies: permission-marketing, affiliate marketing, viral marketing,
+social media marketing, content marketing, m-commerce, e-commerce security risks, legal and
+ethical issues.
+Essential/recommended Readings (latest editions of readings to be used)
+1. Laudon, Kenneth C.: E-Commerce: Business, Technology, Society, 4th Edition, Pearson.
+2. Joseph, S.J.: E-Commerce: an Indian perspective, Prentice-Hall of India.
+3. Awad, Elias, M.: Electronic Commerce, Prentice-Hall of India.
+4. Pandey, U.S. and Shukla, Saurabh: E-Commerce and Mobile commerce Technologies, S.
+Chand.
+Note: Examination scheme and mode shall be as prescribed by the Examination Branch,
+University of Delhi, from time to time.
+38
+--- page 2/2 ---

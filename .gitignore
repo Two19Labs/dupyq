@@ -13,3 +13,4 @@ content/raw-pdfs/
 # Supabase local
 supabase/.branches
 supabase/.temp
+content/syllabi/**/*.pdf
