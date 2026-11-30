@@ -1,0 +1,82 @@
+[
+  {
+    "kind": "subject", "code": "2922061101", "name": "Fundamentals of Management", "slug": "bms-fundamentals-of-management",
+    "category": "DSC", "semester": 1, "scheme": "UGCF-2022",
+    "syllabus_url": "https://academicaffairs.du.ac.in/syllabus/ug/Bachelor%20of%20Management%20Studies/DSC/SEM%201.pdf",
+    "programmes": [{ "slug": "bms", "semester": 1 }],
+    "units": [
+      { "number": 1, "title": "Introduction to Management", "description": "Nature, process and significance of management; managerial roles and skills; evolution of management thought; management as science, art and profession; functions and functional areas.",
+        "topics": ["Nature and significance of management", "Managerial roles and skills", "Evolution of management thought", "Classical approaches", "Behavioural approaches", "Quantitative approach", "Modern approaches", "Management as science or art", "Management as a profession", "Administration vs management", "Functions of management"] },
+      { "number": 2, "title": "Planning and Decision Making", "description": "Planning: nature, types, levels, steps; objectives, MBO, MBE; policy and strategy; forecasting; decision making process, types, rational and behavioural aspects.",
+        "topics": ["Nature and importance of planning", "Types and levels of plans", "Steps in planning", "Management by Objectives (MBO)", "Management by Exception (MBE)", "Policy and strategy", "Forecasting", "Types of decisions", "Decision making process", "Rational and behavioural decision making"] },
+      { "number": 3, "title": "Organizing, Directing and Controlling", "description": "Principles of organisation; structure and design; line, staff and functional authority; departmentation; span of control; delegation; centralisation vs decentralisation; directing; controlling techniques.",
+        "topics": ["Principles of organisation", "Organisational structure and design", "Line, staff and functional authority", "Departmentation", "Span of control", "Delegation of authority", "Centralisation vs decentralisation", "Directing", "Controlling and its techniques"] },
+      { "number": 4, "title": "Contemporary Perspectives of Indian Management Thought", "description": "Gurukul concepts; Indian wisdom; unique Indian business scenarios; community-based business (Chettiars, Marwaris, Angadias); family business; Indian success stories (Dabbawalas, Amul, Atmanirbhar Bharat, PLI).",
+        "topics": ["Gurukul concepts: shadowing, mentoring, coaching", "Roots of Indian wisdom", "Unique Indian business scenarios", "Community-based business management", "Indian family business", "Indian business success stories"] }
+    ]
+  },
+  {
+    "kind": "subject", "code": "2922061102", "name": "Statistics for Business Decisions", "slug": "bms-statistics-for-business-decisions",
+    "category": "DSC", "semester": 1, "scheme": "UGCF-2022",
+    "syllabus_url": "https://academicaffairs.du.ac.in/syllabus/ug/Bachelor%20of%20Management%20Studies/DSC/SEM%201.pdf",
+    "programmes": [{ "slug": "bms", "semester": 1 }],
+    "units": [
+      { "number": 1, "title": "Data and its Descriptive Analysis", "description": "Types of data and scales; central tendency; dispersion; moments, skewness, kurtosis; histograms, stem-and-leaf, box plots; big data.",
+        "topics": ["Types of data and scales of measurement", "Mean, median, mode", "Measures of dispersion", "Standard deviation and coefficient of variation", "Moments, skewness and kurtosis", "Box plots and five-number summary", "Stem and leaf plots and histograms", "Big data"] },
+      { "number": 2, "title": "Correlation and Regression Analysis", "description": "Correlation vs causation; scatter diagram; Karl Pearson and Spearman rank correlation; simple linear regression, assumptions, R-square, MSE.",
+        "topics": ["Scatter diagram", "Karl Pearson's correlation coefficient", "Spearman's rank correlation", "Simple linear regression", "Regression assumptions and violations", "R-square and MSE", "Regression vs correlation"] },
+      { "number": 3, "title": "Random Variable Analysis", "description": "Probability, conditional probability, Bayes' theorem; random variables; binomial, Poisson, exponential and normal distributions; z-score; Chebyshev and empirical rule; central limit theorem.",
+        "topics": ["Probability and conditional probability", "Bayes' theorem", "Discrete and continuous random variables", "Binomial distribution", "Poisson distribution", "Exponential distribution", "Normal distribution and z-score", "Chebyshev's theorem and empirical rule", "Central limit theorem"] },
+      { "number": 4, "title": "Introduction to Estimation and Hypothesis Testing", "description": "Point and interval estimation of mean; confidence intervals; level of significance; Type I and II errors; z-test and t-test for mean.",
+        "topics": ["Point and interval estimation", "Confidence intervals", "Type I and Type II errors", "Level of significance", "z-test for mean", "t-test for mean"] }
+    ]
+  },
+  {
+    "kind": "subject", "code": "2922061103", "name": "Financial Accounting and Analysis", "slug": "bms-financial-accounting-and-analysis",
+    "category": "DSC", "semester": 1, "scheme": "UGCF-2022",
+    "syllabus_url": "https://academicaffairs.du.ac.in/syllabus/ug/Bachelor%20of%20Management%20Studies/DSC/SEM%201.pdf",
+    "programmes": [{ "slug": "bms", "semester": 1 }],
+    "units": [
+      { "number": 1, "title": "Introduction to Financial Accounting: Basic Concepts and Conventions", "description": "Accounting concepts and conventions; accounting equation; capital vs revenue; rules of debit and credit; journal, ledger, trial balance.",
+        "topics": ["Accounting concepts and conventions", "Accounting equation", "Capital vs revenue expenditure and receipts", "Rules of debit and credit", "Journal entries", "Ledger posting", "Trial balance"] },
+      { "number": 2, "title": "Preparation of Financial Statements", "description": "Trading, P&L and balance sheet of a sole proprietor; Schedule III format; IND-AS financial statements; corporate annual report.",
+        "topics": ["Trading and Profit & Loss account", "Balance sheet of sole proprietor", "Schedule III, Companies Act 2013", "Statement of comprehensive income", "Corporate annual report"] },
+      { "number": 3, "title": "Global Accounting Standards/IFRS", "description": "Need for global standards; adoption vs convergence; Ind-AS/IFRS features; Ind-AS 1, 7 and 109.",
+        "topics": ["Adoption vs convergence of IFRS", "Benefits of IFRS convergence", "Fair value accounting", "Ind-AS 1", "Ind-AS 7 Cash flow statement", "Ind-AS 109 Financial instruments"] },
+      { "number": 4, "title": "Analysing Financial Statements", "description": "Objectives and techniques of analysis; ratio, cash flow, working capital and trend analysis; Altman Z-score; beyond-the-balance-sheet indicators; earnings management.",
+        "topics": ["Ratio analysis", "Cash flow analysis", "Working capital analysis", "Trend analysis", "Altman Z-score", "Beyond the balance sheet indicators", "Earnings management"] }
+    ]
+  },
+  {
+    "kind": "subject", "code": "2924000001", "name": "Management Wisdom from India", "slug": "bms-management-wisdom-from-india",
+    "category": "GE", "semester": 1, "scheme": "UGCF-2022",
+    "syllabus_url": "https://academicaffairs.du.ac.in/syllabus/ug/Bachelor%20of%20Management%20Studies/GE/GE1.pdf",
+    "programmes": [{ "slug": "bms", "semester": 1 }],
+    "units": [
+      { "number": 1, "title": "Indian Wisdom", "description": "Abhyudaya and nisreyasa; nivritti and pravritti; loka sangraham; samanvaya; tarkashastra; anekantavada; gurukul concepts; welfare-oriented economy.",
+        "topics": ["Materialism and spiritualism", "Nivritti and pravritti", "Loka sangraham", "Tarkashastra", "Anekantavada and diversity management", "Gurukul concepts", "Indian wisdom for modern problems"] },
+      { "number": 2, "title": "Management Paradigms from Ancient Texts", "description": "Karma, integrity, leadership, work ethic; Bhagavad Gita; Ramayana and Mahabharata; Guru Granth Sahib; Thirukural; Kautilya's Arthashastra; Manusmriti.",
+        "topics": ["Bhagavad Gita", "Ramayana and Mahabharata", "Guru Granth Sahib", "Thirukural", "Kautilya's Arthashastra", "Manusmriti", "Karma and work ethic"] },
+      { "number": 3, "title": "Indian Management Practices", "description": "Unique Indian business scenarios; community-based business (Chettiars, Marwaris, Angadias); family business; Indian success stories.",
+        "topics": ["Unique Indian business scenarios", "Community-based business management", "Indian family business", "Dabbawalas", "Amul", "Atmanirbhar Bharat and PLI"] },
+      { "number": 4, "title": "Future for Indian Management Thoughts", "description": "OSHA model, Theory K, Corporate Rishi model; four Ds and four Es; Indian perspectives on sustainability, creativity and ethics.",
+        "topics": ["OSHA model", "Theory K", "Corporate Rishi model", "Four Ds and four Es", "Indian perspectives on sustainability and ethics"] }
+    ]
+  },
+  {
+    "kind": "subject", "code": "2924000002", "name": "Fundamentals of Organisational Behaviour", "slug": "bms-fundamentals-of-organisational-behaviour",
+    "category": "GE", "semester": 1, "scheme": "UGCF-2022",
+    "syllabus_url": "https://academicaffairs.du.ac.in/syllabus/ug/Bachelor%20of%20Management%20Studies/GE/GE2.pdf",
+    "programmes": [{ "slug": "bms", "semester": 1 }],
+    "units": [
+      { "number": 1, "title": "Fundamental Concepts in OB", "description": "Importance of OB; perception and perceptual errors; personality; learning and reinforcement.",
+        "topics": ["Importance of OB", "Perception and perceptual errors", "Personality", "Learning theories", "Reinforcement"] },
+      { "number": 2, "title": "Motivation and Interpersonal Relations", "description": "Maslow, Herzberg, expectancy theory; managing interpersonal relations; transactional analysis; Johari window.",
+        "topics": ["Maslow's hierarchy", "Herzberg's two-factor theory", "Expectancy theory", "Transactional analysis", "Johari window"] },
+      { "number": 3, "title": "Group Processes and Leadership at Work", "description": "Trait, behavioural (Ohio, Michigan, managerial grid) and contingency leadership; group development and cohesiveness.",
+        "topics": ["Trait theory of leadership", "Ohio and Michigan studies", "Managerial grid", "Situational and contingency leadership", "Stages of group development", "Group cohesiveness"] },
+      { "number": 4, "title": "Organizational Dynamics of Politics, Conflict and Change", "description": "Power and its sources; conflict sources, types, stages, management; organisational change and resistance.",
+        "topics": ["Organisational power and politics", "Conflict and its management", "Organisational change", "Resistance to change"] }
+    ]
+  }
+]
