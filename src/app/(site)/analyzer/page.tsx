@@ -72,9 +72,13 @@ export default async function Analyzer({ searchParams }: { searchParams: Promise
     ])
     : [{ data: [] }, { data: [] }, { data: [] }];
   const all = (qRes.data ?? []) as Question[];
-  const papers = sortPapers(((pRes.data ?? []) as ExamPaper[]).filter((p) => all.some((q) => q.exam_paper_id === p.id)));
+  const scheme = one(sp.scheme) === "cbcs" || one(sp.scheme) === "all" ? one(sp.scheme) : "nep";
+  const schemeOk = (p?: ExamPaper) => scheme === "all" || (scheme === "nep" ? (p?.scheme ?? "UGCF-2022") === "UGCF-2022" : !!p && p.scheme !== "UGCF-2022");
+  const allPapers = ((pRes.data ?? []) as ExamPaper[]).filter((p) => all.some((q) => q.exam_paper_id === p.id));
+  const hasCbcs = allPapers.some((p) => p.scheme !== "UGCF-2022");
+  const papers = sortPapers(allPapers.filter((p) => schemeOk(p)));
   const units = (uRes.data ?? []) as Unit[];
-  const paperById = new Map(papers.map((p) => [p.id, p]));
+  const paperById = new Map(allPapers.map((p) => [p.id, p]));
   const unitById = new Map(units.map((u) => [u.id, u]));
 
   // ---------- Filters ----------
@@ -87,6 +91,7 @@ export default async function Analyzer({ searchParams }: { searchParams: Promise
     practiced: (q) => has(q, "practiced"), unpracticed: (q) => !has(q, "practiced"), doubt: (q) => has(q, "doubt"),
   };
   const tests: Record<string, (q: Question) => boolean> = {
+    scheme: (q) => schemeOk(q.exam_paper_id ? paperById.get(q.exam_paper_id) : undefined),
     paper: (q) => !fPaper.length || (!!q.exam_paper_id && fPaper.includes(q.exam_paper_id)),
     unit: (q) => !fUnit.length || (!!q.unit_id && fUnit.includes(String(unitById.get(q.unit_id)?.number))),
     marks: (q) => !fMarks.length || fMarks.includes(String(q.marks)),
@@ -218,6 +223,11 @@ export default async function Analyzer({ searchParams }: { searchParams: Promise
         {/* Papers (Afterboards' "Exams" card) */}
         <div className="card p-5">
           <p className="border-b border-line pb-3 text-[17px] font-bold">Papers</p>
+          <div className="mt-3 seg w-full">
+            {[["nep", "NEP"], ["cbcs", "CBCS (old)"], ["all", "Both"]].map(([v, l]) => (
+              <Link key={v} scroll={false} href={href(sp, { scheme: v === "nep" ? null : v, paper: null })} className={cn("flex-1 text-center", scheme === v && "on", v !== "nep" && !hasCbcs && "pointer-events-none opacity-40")}>{l}</Link>
+            ))}
+          </div>
           <div className="mt-3 rounded-lg bg-paper p-3">
             <Link scroll={false} href={href(sp, { paper: null })}
               className="flex items-center gap-2.5 border-b border-line pb-2.5 text-sm">
@@ -377,7 +387,7 @@ export default async function Analyzer({ searchParams }: { searchParams: Promise
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-1.5">
                         {paper && <span className="rounded-pill bg-fuchsia-50 px-2.5 py-1 text-xs font-semibold text-fuchsia-700">{paperLabel(paper)}{paper.scheme !== "UGCF-2022" ? " · old syllabus" : ""}</span>}
-                        <span className="rounded-pill bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue">{unit ? `Unit ${unit.number} > ${unit.title}` : "Unit not tagged"}</span>
+                        <span className="rounded-pill bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue">{unit ? `Unit ${unit.number} > ${unit.title}` : x.off_syllabus ? "Not in current syllabus" : "Unit not tagged"}</span>
                         {x.marks != null && <span className="rounded-pill bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">{x.marks} marks</span>}
                         <span className="rounded-pill bg-hover px-2.5 py-1 text-xs font-semibold text-ink-soft">{typeLabel(x.question_type)}</span>
                       </div>

@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/shell/PageHeader";
 import { createClient } from "@/lib/supabase/server";
 import { getSession } from "@/lib/auth";
 import { getMarks, getSolutions } from "@/lib/data";
+import { pdfUrl } from "@/lib/supabase/env";
 import type { Course, ExamPaper, Question, Unit } from "@/lib/types";
 import { paperLabel } from "@/lib/utils";
 
@@ -40,7 +41,7 @@ export default async function PaperPage({ params }: { params: Promise<{ id: stri
     <div className="mx-auto max-w-3xl">
       <PageHeader back={`/s/${p.courses.slug}`} title={`${paperLabel(p)} paper`}
         sub={p.courses.name}
-        actions={questions.length > 0 && <Link href={`/analyzer?subject=${p.courses.slug}&paper=${p.id}&view=practice`} className="btn-primary btn-sm">Practise this paper →</Link>} />
+        actions={<>{p.pdf_path && <a href={pdfUrl(p.pdf_path)} target="_blank" rel="noreferrer" className="btn-ghost btn-sm">Download PDF</a>}{questions.length > 0 && <Link href={`/analyzer?subject=${p.courses.slug}&paper=${p.id}&view=practice`} className="btn-primary btn-sm">Practise this paper →</Link>}</>} />
 
       <div className="card p-5">
         <dl className="grid grid-cols-2 gap-4 sm:grid-cols-5">

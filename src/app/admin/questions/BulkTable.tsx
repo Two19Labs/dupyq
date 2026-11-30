@@ -8,7 +8,7 @@ import { STATUSES, type Unit } from "@/lib/types";
 
 export type Row = {
   id: string; number: string | null; body: string; subject: string; paper: string;
-  unit: string; marks: number | null; type: string; status: string; reports: number;
+  unit: string; marks: number | null; type: string; status: string; reports: number; note?: string | null;
 };
 
 const statusStyle: Record<string, string> = {
@@ -66,7 +66,7 @@ export function BulkTable({ rows, units }: { rows: Row[]; units: Unit[] }) {
                 <td><input type="checkbox" checked={sel.has(r.id)} className="accent-[#0f3ffe]" aria-label="Select"
                   onChange={() => { const n = new Set(sel); if (n.has(r.id)) n.delete(r.id); else n.add(r.id); setSel(n); }} /></td>
                 <td className="font-mono text-xs">{r.number}{r.reports > 0 && <span title={`${r.reports} open report(s)`} className="ml-1.5 rounded-pill bg-red-600 px-1.5 py-0.5 text-[10px] font-semibold text-white">{r.reports}⚑</span>}</td>
-                <td className="max-w-[420px]"><Link href={`/admin/questions/${r.id}`} className="line-clamp-2 hover:text-blue">{r.body}</Link></td>
+                <td className="max-w-[420px]"><Link href={`/admin/questions/${r.id}`} className="line-clamp-2 hover:text-blue">{r.body}</Link>{r.note && <p className="mt-1 text-xs text-amber-700">⚑ {r.note}</p>}</td>
                 <td className="text-xs"><p>{r.subject}</p><p className="text-ink-soft">{r.paper}</p></td>
                 <td className={r.unit === "None" ? "text-xs text-amber-600" : "text-xs"}>{r.unit}</td>
                 <td className="text-xs">{r.marks ?? ""}</td>

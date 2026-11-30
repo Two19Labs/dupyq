@@ -8,20 +8,32 @@ import { createClient } from "@/lib/supabase/server";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "CMS" };
 
-const NAV = [
-  { href: "/admin", label: "Overview" },
-  { href: "/admin/questions", label: "Questions" },
-  { href: "/admin/reports", label: "Reports" },
-  { href: "/admin/papers", label: "Exam papers" },
-  { href: "/admin/subjects", label: "Subjects & units" },
-  { href: "/admin/colleges", label: "Colleges & courses" },
+type NavItem = { href: string; label: string; badge?: "review" | "reports" };
+const GROUPS: { title: string; items: NavItem[] }[] = [
+  { title: "", items: [{ href: "/admin", label: "Overview" }] },
+  { title: "Content", items: [
+    { href: "/admin/questions", label: "Questions" },
+    { href: "/admin/questions?status=review", label: "Review queue", badge: "review" },
+    { href: "/admin/import", label: "Import" },
+  ] },
+  { title: "Catalogue", items: [
+    { href: "/admin/papers", label: "Exam papers" },
+    { href: "/admin/subjects", label: "Subjects & units" },
+    { href: "/admin/colleges", label: "Colleges & degrees" },
+  ] },
+  { title: "Students", items: [{ href: "/admin/reports", label: "Reports", badge: "reports" }] },
 ];
+const NAV = GROUPS.flatMap((g) => g.items);
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   if (!supabaseConfigured) return <SetupNotice />;
   const { profile } = await requireStaff();
   const sb = await createClient();
-  const { count: openReports } = await sb.from("question_reports").select("id", { count: "exact", head: true }).eq("status", "open");
+  const [{ count: openReports }, { count: inReview }] = await Promise.all([
+    sb.from("question_reports").select("id", { count: "exact", head: true }).eq("status", "open"),
+    sb.from("questions").select("id", { count: "exact", head: true }).eq("status", "review"),
+  ]);
+  const badges: Record<string, number> = { reports: openReports ?? 0, review: inReview ?? 0 };
   return (
     <div className="flex min-h-screen">
       <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-line bg-paper p-4 md:flex">
@@ -29,14 +41,22 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <Wordmark href="/admin" />
           <span className="pill-blue">CMS</span>
         </div>
-        <nav className="mt-8 space-y-1">
-          {NAV.map((n) => (
-            <Link key={n.href} href={n.href} className="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-ink-soft hover:bg-hover hover:text-ink">
-              {n.label}
-              {n.href === "/admin/reports" && !!openReports && (
-                <span className="rounded-pill bg-red-600 px-2 py-0.5 font-mono text-[10px] font-semibold text-white">{openReports}</span>
-              )}
-            </Link>
+        <nav className="mt-6 space-y-4">
+          {GROUPS.map((g) => (
+            <div key={g.title || "top"}>
+              {g.title && <p className="mb-1 px-3 text-[11px] font-bold uppercase tracking-wider text-ink-faint">{g.title}</p>}
+              <div className="space-y-0.5">
+                {g.items.map((n) => {
+                  const b = n.badge ? badges[n.badge] : 0;
+                  return (
+                    <Link key={n.href} href={n.href} className="flex items-center justify-between rounded-lg px-3 py-1.5 text-sm font-medium text-ink-soft hover:bg-hover hover:text-ink">
+                      {n.label}
+                      {b > 0 && <span className={n.badge === "reports" ? "pill-red" : "pill-amber"}>{b}</span>}
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
           ))}
         </nav>
         <Link href="/admin/questions/new" className="btn-blue mt-6">+ Add question</Link>

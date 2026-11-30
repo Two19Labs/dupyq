@@ -7,6 +7,7 @@ import { PageHeader } from "@/components/shell/PageHeader";
 import { createClient } from "@/lib/supabase/server";
 import { getSession } from "@/lib/auth";
 import { getCourse, getMarks, getSolutions, getSubjectBundle } from "@/lib/data";
+import { pdfUrl } from "@/lib/supabase/env";
 import type { Mark, Question } from "@/lib/types";
 import { cn, paperLabel, paperSortKey, sortPapers } from "@/lib/utils";
 
@@ -120,6 +121,7 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
+                  {p.pdf_path && <a href={pdfUrl(p.pdf_path)} target="_blank" rel="noreferrer" className="btn-ghost btn-sm">Download PDF</a>}
                   {n ? (<>
                     <Link href={`/paper/${p.id}`} className="btn-ghost btn-sm">Full paper</Link>
                     <Link href={`${analyzer}&paper=${p.id}`} className="btn-soft btn-sm">{n} questions →</Link>

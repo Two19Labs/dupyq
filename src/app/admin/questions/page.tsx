@@ -41,9 +41,9 @@ export default async function QuestionsAdmin({ searchParams }: { searchParams: P
     const u = q.unit_id ? unitById.get(q.unit_id) : undefined;
     return {
       id: q.id, number: q.question_number, body: q.body,
-      subject: courseById.get(q.course_id)?.name ?? "", paper: p ? paperLabel(p) : "No paper",
-      unit: u ? `Unit ${u.number}` : "None", marks: q.marks, type: typeLabel(q.question_type), status: q.status,
-      reports: reportCount.get(q.id) ?? 0,
+      subject: courseById.get(q.course_id)?.name ?? "", paper: p ? paperLabel(p) + (p.scheme !== "UGCF-2022" ? ` (${p.scheme})` : "") : "No paper",
+      unit: u ? `Unit ${u.number}` : q.off_syllabus ? "Off syllabus" : "None", marks: q.marks, type: typeLabel(q.question_type), status: q.status,
+      reports: reportCount.get(q.id) ?? 0, note: q.review_note ?? null,
     };
   });
 

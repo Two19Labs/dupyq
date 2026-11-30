@@ -22,6 +22,7 @@ export interface Question {
   question_number: string | null; sort_order: number; body: string; marks: number | null;
   question_type: QuestionType | null; choice_note: string | null; status: QuestionStatus;
   ai_confidence: number | null; created_at: string; updated_at: string;
+  review_note?: string | null; off_syllabus?: boolean;
 }
 export interface Profile {
   id: string; full_name: string | null; role: Role;

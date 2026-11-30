@@ -183,8 +183,12 @@ export async function saveQuestion(input: QuestionInput, then: "stay" | "next" |
   const sb = await db();
   if (!input.body.trim()) return { ok: false as const, error: "Question text is required" };
   if (!input.course_id) return { ok: false as const, error: "Subject is required" };
-  if (input.status === "published" && !input.unit_id) return { ok: false as const, error: "Tag a unit before publishing" };
-  const { id, topic_ids, ...row } = input;
+  if (input.status === "published" && !input.unit_id) {
+    const { data: cur } = input.id ? await sb.from("questions").select("off_syllabus").eq("id", input.id).single() : { data: null };
+    if (!cur?.off_syllabus) return { ok: false as const, error: "Tag a unit before publishing" };
+  }
+  const { id, topic_ids, ...fields } = input;
+  const row = { ...fields, ...(input.status === "published" ? { review_note: null } : {}) };
   let qid = id;
   if (id) {
     const { error } = await sb.from("questions").update(row).eq("id", id);
@@ -241,13 +245,13 @@ export async function resolveAllAndPublish(f: FormData) {
   const sb = await db();
   const uid = await staffId();
   const qid = s(f, "question_id")!;
-  const { data: q } = await sb.from("questions").select("unit_id").eq("id", qid).single();
-  if (!q?.unit_id) fail("Tag a unit before publishing");
+  const { data: q } = await sb.from("questions").select("unit_id, off_syllabus").eq("id", qid).single();
+  if (!q?.unit_id && !q?.off_syllabus) fail("Tag a unit before publishing");
   const { error: e1 } = await sb.from("question_reports").update({
     status: "resolved", resolution_note: s(f, "note"), resolved_by: uid, resolved_at: new Date().toISOString(),
   }).eq("question_id", qid).eq("status", "open");
   if (e1) fail(e1.message);
-  const { error: e2 } = await sb.from("questions").update({ status: "published" }).eq("id", qid);
+  const { error: e2 } = await sb.from("questions").update({ status: "published", review_note: null }).eq("id", qid);
   if (e2) fail(e2.message);
   refreshAll();
 }
@@ -260,10 +264,10 @@ export async function bulkQuestions(ids: string[], action: "delete" | "status" |
   if (action === "status") {
     if (!STATUSES.includes(value as QuestionStatus)) return { ok: false as const, error: "Bad status" };
     if (value === "published") {
-      const { data } = await sb.from("questions").select("id").in("id", ids).is("unit_id", null);
+      const { data } = await sb.from("questions").select("id").in("id", ids).is("unit_id", null).eq("off_syllabus", false);
       if (data?.length) return { ok: false as const, error: `${data.length} selected question(s) have no unit. Tag them first.` };
     }
-    ({ error } = await sb.from("questions").update({ status: value }).in("id", ids));
+    ({ error } = await sb.from("questions").update({ status: value, ...(value === "published" ? { review_note: null } : {}) }).in("id", ids));
   }
   if (action === "unit") ({ error } = await sb.from("questions").update({ unit_id: value || null }).in("id", ids));
   if (error) return { ok: false as const, error: error.message };
