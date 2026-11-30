@@ -17,7 +17,60 @@
 ## Current State
 - The workspace is initialized and synced with `https://github.com/Two19Labs/dupyq.git` on branch `main`.
 - `AGENTS.md` is configured at the repository root so all AI agents automatically enforce the `context.md` read/update protocol.
-- `context.md` and `AGENTS.md` are tracked in Git and pushed to `origin/main`.
+- **Connected to Supabase (2026-11-30):** project "DU PYQs", ref `tsdurksdehkipgnsucwz` (ap-southeast-1, Two19Labs org).
+  - Schema, grants and seed were applied through the dashboard SQL Editor (no `supabase link`; the DB password is not used by agents).
+  - `.env.local` holds the URL + publishable key.
+  - Auth: Site URL `http://localhost:3000`, redirect `http://localhost:3000/**`.
+  - **Gotcha:** this project does not auto-grant table privileges to anon/authenticated, which is why migration `20261130120100_grants.sql` exists. Any new table needs grants as well as RLS.
+- **Foundation built (2026-11-30).** `npx tsc` and `next build` pass. Without env keys every page shows a "Supabase isn't connected" notice.
+- `BMS PYQs (dupyq)/` holds 12 downloaded PDFs; it's gitignored, along with `content/raw-pdfs/`.
+
+## Codebase map
+- Stack: Next.js 15 (App Router, TS), Tailwind 3 (Two19 tokens in `tailwind.config.ts` + CSS vars in `src/app/globals.css`), `@supabase/ssr`, react-markdown + remark-math + rehype-katex.
+- `supabase/migrations/20261130120000_init.sql`: full schema + RLS + `is_staff()` + new-user profile trigger. `supabase/seed.sql`: SSCBS + SRCC, 5 programmes, 3 BMS subjects, 12 papers, FOM Nov-Dec 2025 fully tagged (15 questions, official units).
+- **Vocabulary:** DB `programmes` = UI "Course" (BMS, B.Com); DB `courses` = UI "Subject". Keep that mapping.
+- Student routes: `/` (colleges), `/[college]` (courses), `/[college]/[programme]?sem=N` (semester tabs 1–8, "soon" when empty), `/s/[slug]` (subject: units, years, heatmap), `/s/[slug]/practice` (explorer; URL filters unit/paper/type/marks/mine), `/paper/[id]`, `/login`, `/auth/callback`, `/auth/signout` (POST), `/dashboard`.
+- Login is optional: studying is free; marks (practiced/doubt/bookmark), saved filters and the dashboard need an account. `src/app/actions.ts`.
+- CMS `/admin/*`: guarded by middleware (login) + `requireStaff()` (role editor/admin) + RLS. Overview, Questions (bank, filters, bulk status/unit/delete), Exam papers, Subjects & units (units + topics CRUD, programme links), Colleges & courses. Actions in `src/app/admin/actions.ts`. Publishing requires a unit.
+- Make a user admin: `update public.profiles set role='admin' where id = (select id from auth.users where email = '<email>');`
+
+---
+
+## Product Decisions (as of 2026-11-30)
+- **Name:** Paperwise. **URL:** `paperwise.two19labs.in` (subdomain of the user's company domain; Vercel CNAME at launch). Footer: "by Two19 Labs". Do NOT brand it "DU PYQ(s)": dupyq.online is a competitor using that name.
+- **What it is:** a free, question-level DU past-paper platform, Afterboards-style (afterboards.in/past-year-questions). An internal CMS (`/admin`) where staff upload, tag, edit and publish every question, plus a public student site that filters questions by course / unit / topic / year / marks / type.
+- **Free forever.** Payments and monetisation were explicitly dropped (no Razorpay, passes or paywall). Positioning: give away what dupyq.online sells (most-repeated questions, unit-wise view).
+- **Launch scope:** SSCBS only. Programmes in order: BMS, then B.Sc. (Hons) CS, then BBA (FIA). Include only the GE/AEC/SEC/VAC courses SSCBS offers. Other colleges show "coming soon" with a request form.
+- **Taxonomy:** College → Programme → Course → Unit → Topic; ExamPaper belongs to a Course; Question belongs to an ExamPaper. Course is the key tag (same across colleges; many-to-many with programmes). **Units per course vary (3–6), not fixed at 4.** UGCF-2022 is primary; old CBCS papers are flagged "old syllabus".
+- **Login:** optional for students (bookmarks, done tracking, My courses); required for staff. Supabase Auth (Google + email).
+
+## Architecture (planned)
+- One Next.js app (TypeScript, Tailwind, shadcn/ui) on Vercel; `/admin` route group = CMS, guarded by staff role.
+- Supabase: Postgres + Auth + Storage (question images; official or student-contributed PDFs only) + RLS (public reads published questions only; staff write; students own their bookmarks).
+- Tables: colleges, profiles(role, college, programme, semester), programmes, college_programmes, courses, programme_courses, units, topics, exam_papers(source), questions(status: draft/review/published/archived, ai_confidence), question_topics, import_jobs, bookmarks, contributions, college_requests.
+- Later: in-CMS bulk import via the Claude API (output lands as drafts only).
+
+## Build Order
+1. Foundation: scaffold, design tokens, Supabase link, schema + RLS + storage, types. **(next)**
+2. Auth + `/admin` guard.
+3. CMS: syllabus manager, exam papers, question editor (markdown/LaTeX/code/images), question bank + bulk edit, review queue.
+4. Content: collect PDFs from dupyq.online, inventory.csv, UGCF syllabi, per-paper JSON extraction, `npm run import` with status `review`.
+5. Student site: landing, programme/course pages, unit×year heatmap, Explorer (URL-synced filters, keyboard/swipe), full-paper view, bookmarks.
+6. Launch: SEO pages, Privacy/Terms/Contact, forms, Vercel + domain.
+7. In-CMS AI import; more colleges.
+
+## Content Sourcing (dupyq.online)
+- dupyq.com redirects to dupyq.online. Papers live on Google Drive. Method: browse `/papers?course=<Programme>&sem=<n>`, pick a subject, click each year chip (some years have sub-chips), and read the "Download" link → Drive file ID. Download via `https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t`.
+- Counts on dupyq: BMS 243, B.Sc. (Hons) CS 474, BBA (FIA) 91.
+- **Rules:** only run bulk collection after Phase 1 AND after the user confirms dupyq's terms are OK. Pause between downloads. Use their files only for extraction; don't host their PDFs; "view original" links should point to official sources (DU Exam Branch qb.exam.du.ac.in, college library pages).
+- Label gotchas: vague sessions ("2023-25"), near-duplicates (the two IBA files share serial no. 1654), old CBCS codes (e.g. Macroeconomics 61011304 vs UGCF 2922062302).
+
+## Design Direction (Two19 Labs brand)
+- Sources: two19labs.in (live), the website repo clone at `C:\Users\adity\Downloads\two19labs.in` (`Two19Labs/Two19-Labs-Website`, tokens in `tailwind.config.js`), and onestop.two19labs.in (a Two19 product app; the best reference for app UI).
+- Tokens: paper `#f4f4f1`, card `#ffffff`, ink `#0a0a0c`, ink-soft `#5a5a64`, line `#dcdcd6`, blue accent `#2540ff`. Radii: pill 100px, band 28px.
+- Fonts: **Archivo** (live site uses 900 uppercase for display; OneStop uses 700 sentence case for app headings), **Instrument Serif** italic for small accent lines, **JetBrains Mono** for `//` tags, metadata and code. The local repo clone still lists Space Grotesk, so it is outdated; trust the live site.
+- Motifs: blue square full stop after wordmarks/headlines ("Two19 Labs."), blue-ramp pixel-art illustrations, dot-grid/halftone texture, mono `// TAG` labels, dark pill primary button with blue fill on hover.
+- OneStop app patterns to reuse: left sidebar nav, greeting header with stat counters, cards with hairline borders and tinted chips, solid blue primary buttons, footer "From the House of Two19 Labs".
 
 ---
 
@@ -31,3 +84,28 @@
   - Committed and pushed `context.md` and `AGENTS.md` to `origin/main`.
 - **Next steps / Open items:**
   - Begin adding project files / codebase structure as directed by the user.
+
+### 2026-11-30 — Product planning, competitor research, branding (Claude Code)
+- **What was done:**
+  - Researched Afterboards' PYQ analyser and wrote a PRD as a Claude Doc: https://claude.ai/artifact/PoPjFMNUTzXiUssREkcmi7. It is outdated: it predates the free model, the SSCBS scope and the Paperwise name.
+  - Iterated the plan in chat: added a CMS, Supabase and auth; added then removed paid access; narrowed the launch to SSCBS; named it Paperwise.
+  - Downloaded 12 BMS PDFs from dupyq.online into `BMS PYQs (dupyq)/` at the user's request: Sem 3 Intro to Business Analytics (2), Macroeconomics (7), Sem 1 Fundamentals of Management (3).
+  - Reviewed the Two19 Labs brand (website, repo, OneStop) for the design direction above.
+  - Did NOT read or update context.md during most of this session (protocol miss); backfilled here.
+- **Next steps / Open items:**
+  - User creates a Supabase project (Mumbai), runs `supabase link`, and puts keys in `.env.local` themselves.
+  - Phase 1 foundation.
+  - Open decisions: BMS-only soft launch or all three programmes; confirm dupyq terms before bulk collection.
+  - Update the PRD doc to match the current plan if the user wants it.
+
+### 2026-11-30 — Foundation build (Claude Code)
+- **What was done:** scaffolded the Next.js app and wrote the Supabase schema/RLS/seed, the student site, the login/tracking features (user re-enabled login: free filtering, account for tracking) and the full CMS. Verified with `tsc` and `next build`, and smoke-tested the dev server without keys.
+- **Scope change from user:** SSCBS (BMS, BBA FIA, B.Sc CS) + SRCC (B.Com (H), BA (H) Economics); semesters 1, 3, 5, 7 first; other semesters show "Coming soon".
+- **Next steps:**
+  - User sets up Supabase: URL + anon key in `.env.local`, `npx supabase login`, `npx supabase link`, `npx supabase db push --include-seed`, auth redirect URLs, then signs up and is made admin.
+  - Then: the content pipeline (dupyq collection for the 5 programmes, odd semesters) once dupyq terms are confirmed.
+- **Gotchas:**
+  - No Docker on this machine, so there's no local Supabase.
+  - npm pulled TypeScript 7 by default; it's pinned to 5.
+  - Python isn't installed.
+  - Bash heredocs containing JSX with apostrophes broke once; prefer the Write tool for TSX.

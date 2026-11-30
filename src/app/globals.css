@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --paper: 244 244 241;   /* #f4f4f1 */
+    --card: 255 255 255;
+    --ink: 10 10 12;        /* #0a0a0c */
+    --ink-soft: 90 90 100;  /* #5a5a64 */
+    --line: 220 220 214;    /* #dcdcd6 */
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: 12 12 14;
+      --card: 22 22 26;
+      --ink: 240 240 236;
+      --ink-soft: 160 160 168;
+      --line: 44 44 50;
+      color-scheme: dark;
+    }
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    overflow-x: clip;
+  }
+  ::selection { background: #2540ff; color: #fff; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6; }
+
+  /* "// LABEL" mono tag, Two19 style */
+  .tag { @apply flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-blue; }
+  .tag::before { content: "//"; opacity: 0.6; }
+
+  .display { @apply font-black uppercase leading-[0.95] tracking-tight2; }
+
+  .card { @apply rounded-2xl border border-line bg-card; }
+
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-pill px-5 py-2.5 text-sm font-semibold transition-colors disabled:opacity-50; }
+  .btn-primary { @apply btn bg-ink text-paper hover:bg-blue hover:text-white; }
+  .btn-blue { @apply btn bg-blue text-white hover:bg-blue-600; }
+  .btn-ghost { @apply btn border border-line text-ink hover:border-ink; }
+  .btn-danger { @apply btn border border-red-300 text-red-600 hover:bg-red-600 hover:text-white; }
+  .btn-sm { @apply px-3.5 py-1.5 text-xs; }
+
+  .chip { @apply inline-flex items-center gap-1.5 rounded-pill border border-line bg-card px-3 py-1 text-xs font-medium text-ink-soft transition-colors hover:border-ink hover:text-ink; }
+  .chip-on { @apply border-blue bg-blue text-white hover:border-blue hover:text-white; }
+
+  .meta { @apply font-mono text-[11px] uppercase tracking-wider text-ink-soft; }
+
+  .input { @apply w-full rounded-xl border border-line bg-card px-3 py-2 text-sm text-ink outline-none placeholder:text-ink-soft focus:border-blue; }
+  .label { @apply mb-1 block text-xs font-semibold text-ink-soft; }
+
+  .table-x { @apply w-full text-left text-sm; }
+  .table-x th { @apply border-b border-line px-3 py-2 font-mono text-[11px] font-medium uppercase tracking-wider text-ink-soft; }
+  .table-x td { @apply border-b border-line px-3 py-2 align-top; }
+}
+
+/* Halftone dot texture for hero bands */
+.dots {
+  background-image: radial-gradient(rgb(var(--ink) / 0.09) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
