@@ -18,6 +18,7 @@ Status is live in the DB (published / review). dupyq lists duplicate scans of th
 | BMS | 3 | Dynamics of Start Ups | 5 | 3 (#4708, #12615, #5749; 41/0) | 2 files (#4697) were Economics of Start Ups (2924000011) |
 | BMS | 3 | Retail Management | 4 | 3 (#1821, #5535, #9858; 38/0) | 2024 = duplicate of #1821 |
 | BMS | 3 | Marketing of Services | 2 | 2 (#1822, #9859; 20/5) | Long textbook cases (Dr. Beckett, Jet Airways) condensed in review |
+| BMS | 3 | E-Commerce | 2 | 2 (#1823, #9860; 26/0) | |
 
 Everything else in inventory/dupyq.tsv: not started. Order: BMS 3 → 5 → 7, then BBA FIA, B.Com (H), BA Eco (H).
 
@@ -25,5 +26,5 @@ Everything else in inventory/dupyq.tsv: not started. Order: BMS 3 → 5 → 7, t
 - 46 PDFs downloaded (`content/raw-pdfs/bms/sem3`).
 - Official syllabi saved for all 16 BMS Sem 3 subjects (`content/syllabi/bms/` + `content/subjects/bms/sem3.json`), including the 3 Global Business Management DSEs (`GBM DSE1-3`).
 - Seeded empty placeholder papers for Intro to Business Analytics and Macroeconomics deleted.
-- Done: all 3 DSCs (IBA 14/0, Macro 64/0, OB 22/3) + all 4 GEs (FNFE 12/0, Wealth Mgmt 29/0, FMM 63/0, Dynamics of Start Ups 41/0) + Retail Management (38/0), Marketing of Services (20/5).
-- In progress: E-Commerce (2 papers transcribed, importing next), Project Appraisal (3 papers transcribed), Insurance, Financial Planning, Global Marketing, Geopolitics, Int'l Trade & Documentation.
+- Done: all 3 DSCs + all 4 GEs + all 3 Marketing DSEs (Retail 38/0, Marketing of Services 20/5, E-Commerce 26/0).
+- In progress: Finance DSEs (Project Appraisal 3 papers transcribed, Insurance, Financial Planning), then Global Business Management DSEs (Global Marketing, Geopolitics, Int'l Trade & Documentation).
