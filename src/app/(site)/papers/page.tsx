@@ -70,7 +70,7 @@ export default async function Papers({ searchParams }: { searchParams: Promise<S
   subjects.sort((a, b) => (a.semester ?? 9) - (b.semester ?? 9) || a.name.localeCompare(b.name));
   const years = [...new Set(((paperRows ?? []) as ExamPaper[]).map((p) => p.year))].sort((a, b) => b - a);
   const totalPapers = subjects.reduce((n, s) => n + s.papers.length, 0);
-  const withPdf = subjects.reduce((n, s) => n + s.papers.filter((p) => p.pdf_path).length, 0);
+  const withPdf = subjects.reduce((n, s) => n + s.papers.filter((p) => p.pdf_path || qCount.get(p.id)).length, 0);
 
   const Chip = ({ k, v, label }: { k: string; v: string | null; label: string }) => (
     <Link scroll={false} href={link(sp, { [k]: v, ...(k === "college" ? { programme: null } : {}) })}
@@ -147,7 +147,8 @@ export default async function Papers({ searchParams }: { searchParams: Promise<S
                       {n > 0 && <Link href={`/paper/${p.id}`} className="btn-ghost btn-sm">Questions</Link>}
                       {p.pdf_path
                         ? <a href={pdfUrl(p.pdf_path)} target="_blank" rel="noreferrer" className="btn-primary btn-sm">Download PDF</a>
-                        : <span className="pill-grey">PDF coming soon</span>}
+                        : n > 0 ? <a href={`/print/paper/${p.id}?auto=1`} target="_blank" rel="noreferrer" className="btn-primary btn-sm">Download PDF</a>
+                        : <span className="pill-grey">Being transcribed</span>}
                     </div>
                   </div>
                 );

@@ -121,7 +121,7 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
-                  {p.pdf_path && <a href={pdfUrl(p.pdf_path)} target="_blank" rel="noreferrer" className="btn-ghost btn-sm">Download PDF</a>}
+                  {(p.pdf_path || n > 0) && <a href={p.pdf_path ? pdfUrl(p.pdf_path) : `/print/paper/${p.id}?auto=1`} target="_blank" rel="noreferrer" className="btn-ghost btn-sm">Download PDF</a>}
                   {n ? (<>
                     <Link href={`/paper/${p.id}`} className="btn-ghost btn-sm">Full paper</Link>
                     <Link href={`${analyzer}&paper=${p.id}`} className="btn-soft btn-sm">{n} questions →</Link>
