@@ -1,11 +1,13 @@
 # Transcription progress
 
-| Degree | Sem | Subject | Papers (dupyq) | Done |
-|---|---|---|---|---|
-| BMS | 1 | Financial Accounting and Analysis | 4 | 2 (2025 #5383, 2024 #2121) |
-| BMS | 1 | Fundamentals of Management | 3 | 1 (seeded Nov-Dec 2025) |
-| BMS | 1 | Statistics for Business Decisions | 8 | 0 |
-| BMS | 1 | Fundamentals of Organisational Behaviour | 7 | 0 |
-| BMS | 1 | Management Wisdom from India | 5 | 0 |
+Status is live in the DB (published / review). dupyq lists duplicate scans of the same paper (same serial no.); those are skipped.
 
-Everything else in inventory/dupyq.tsv: not started.
+| Degree | Sem | Subject | dupyq files | Unique papers done | Notes |
+|---|---|---|---|---|---|
+| BMS | 1 | Financial Accounting and Analysis | 4 | 3 (#5383, #2121, #3060) | 2024 scan = duplicate of #2121 |
+| BMS | 1 | Fundamentals of Management | 3 | 3 (#5064 seed, #2067, #3004) | |
+| BMS | 1 | Fundamentals of Organisational Behaviour | 7 | 7 (#3530, #1244, #2394, #5343, #5076, #4691, #12881) | long textbook cases stored as summaries (filter blocks verbatim) |
+| BMS | 1 | Management Wisdom from India | 5 | 5 (#4690, #13409, #9243, #12297, #6513) | |
+| BMS | 1 | Statistics for Business Decisions | 8 | 0 | next |
+
+Everything else in inventory/dupyq.tsv: not started. Order: BMS 3 → 5 → 7, then BBA FIA, B.Com (H), BA Eco (H).
