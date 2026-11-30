@@ -11,9 +11,9 @@ export async function SiteHeader() {
         <nav className="flex items-center gap-2 text-sm">
           {isStaff(profile) && <Link href="/admin" className="btn-ghost btn-sm">CMS</Link>}
           {user ? (
-            <Link href="/dashboard" className="btn-primary btn-sm">My progress</Link>
+            <><Link href="/account" className="btn-ghost btn-sm">Account</Link><Link href="/dashboard" className="btn-primary btn-sm">My progress</Link></>
           ) : (
-            <Link href="/login" className="btn-primary btn-sm">Log in to track</Link>
+            <><Link href="/login" className="btn-ghost btn-sm">Log in</Link><Link href="/signup" className="btn-primary btn-sm">Sign up free</Link></>
           )}
         </nav>
       </div>

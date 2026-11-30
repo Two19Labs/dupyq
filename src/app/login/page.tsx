@@ -1,26 +1,15 @@
-import { SiteHeader } from "@/components/SiteHeader";
-import { SetupNotice } from "@/components/SetupNotice";
-import { supabaseConfigured } from "@/lib/supabase/env";
+import { AuthShell } from "@/components/auth/AuthShell";
 import { LoginForm } from "./LoginForm";
 
 export const metadata = { title: "Log in" };
 export const dynamic = "force-dynamic";
 
-export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
-  if (!supabaseConfigured) return (<><SiteHeader /><SetupNotice /></>);
-  const { next } = await searchParams;
-  const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard";
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string }> }) {
+  const { next, error } = await searchParams;
+  const safe = next && next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard";
   return (
-    <>
-      <SiteHeader />
-      <main className="container-x flex justify-center py-16">
-        <div className="card w-full max-w-sm p-8">
-          <p className="tag">Track your prep</p>
-          <h1 className="mt-3 text-2xl font-bold tracking-tight2">Studying is free. Tracking needs an account.</h1>
-          <p className="mt-2 text-sm text-ink-soft">Mark questions practiced, flag doubts, bookmark, and save your filters.</p>
-          <div className="mt-6"><LoginForm next={safeNext} /></div>
-        </div>
-      </main>
-    </>
+    <AuthShell tag="Track your prep" title="Log in to Paperwise" sub="Studying is free. Logging in lets you track practiced questions, doubts and bookmarks.">
+      <LoginForm next={safe} initialError={error ? "That link didn't work or has expired. Log in or request a new code." : undefined} />
+    </AuthShell>
   );
 }
