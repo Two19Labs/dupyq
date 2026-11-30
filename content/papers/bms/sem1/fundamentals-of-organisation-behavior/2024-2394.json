@@ -1,0 +1,28 @@
+{
+  "kind": "paper", "subject": "2924000002", "year": 2024, "session": "Nov-Dec", "scheme": "UGCF-2022",
+  "paper_code": "2924001002", "serial_no": "2394", "max_marks": 90, "duration_minutes": 180,
+  "instructions": "Attempt all the questions.",
+  "questions": [
+    { "number": "1", "marks": 18, "type": "long", "unit": 1, "topics": ["Learning theories"], "confidence": 0.97,
+      "body": "State the meaning of learning. Explain classical and operant conditioning theories in detail and their practical implication." },
+    { "number": "2", "marks": 18, "type": "long", "unit": 3, "topics": ["Stages of group development", "Group cohesiveness"], "confidence": 0.97,
+      "body": "Define the different types of groups, and their stages of development and discuss various factors which contribute to group cohesion." },
+    { "number": "3(a)", "marks": 9, "type": "long", "unit": 3, "topics": ["Trait theory of leadership"], "confidence": 0.97,
+      "body": "What are the strengths and limitations of Traits theory of leadership?" },
+    { "number": "3(b)", "marks": 9, "type": "long", "unit": 3, "topics": ["Ohio and Michigan studies"], "confidence": 0.97,
+      "body": "Compare Ohio and Michigan state theories of leadership." },
+    { "number": "4", "marks": 18, "type": "case", "unit": 2, "topics": ["Maslow's hierarchy", "Herzberg's two-factor theory"], "confidence": 0.85,
+      "review_note": "Case text condensed (published textbook case); see the original paper for the full case.",
+      "body": "**Case (summary):** A large professional-services company had very high turnover and low morale among the low-paid, largely immigrant staff who clean airplanes for two airlines. A manager chose to get involved in employees' personal problems: English tutoring, citizenship classes, subsidised babysitting, a small computer lab, paid days off for perfect attendance or returning lost wallets, and monthly crew rewards. Turnover fell sharply, crews returned hundreds of lost wallets, and revenue in the area grew substantially.\n\nQuestions (6×3):\n(i) According to you, which motivational theories are most suited to the workers in this case?\n(ii) If you have been given the role of manager of these employees, how would you motivate them?\n(iii) What are some possible barriers to the effectiveness of your motivation ideas? What could you do to overcome them?" },
+    { "number": "5(a)", "marks": 6, "type": "short_note", "unit": 4, "topics": ["Conflict and its management"], "confidence": 0.97, "choice_note": "Write short notes on any three of (a)–(e).",
+      "body": "Write a short note on: Types of Conflicts." },
+    { "number": "5(b)", "marks": 6, "type": "short_note", "unit": 1, "topics": ["Personality"], "confidence": 0.97, "choice_note": "Write short notes on any three of (a)–(e).",
+      "body": "Write a short note on: Determinants of Personality." },
+    { "number": "5(c)", "marks": 6, "type": "short_note", "unit": 1, "topics": ["Perception and perceptual errors"], "confidence": 0.97, "choice_note": "Write short notes on any three of (a)–(e).",
+      "body": "Write a short note on: Perceptual Process." },
+    { "number": "5(d)", "marks": 6, "type": "short_note", "unit": 2, "topics": ["Johari window"], "confidence": 0.97, "choice_note": "Write short notes on any three of (a)–(e).",
+      "body": "Write a short note on: Johari Window." },
+    { "number": "5(e)", "marks": 6, "type": "short_note", "unit": 3, "topics": ["Managerial grid"], "confidence": 0.97, "choice_note": "Write short notes on any three of (a)–(e).",
+      "body": "Write a short note on: Managerial Grid." }
+  ]
+}

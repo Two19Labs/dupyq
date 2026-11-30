@@ -1,0 +1,32 @@
+{
+  "kind": "paper", "subject": "2924000002", "year": 2025, "session": "May-June", "scheme": "UGCF-2022",
+  "paper_code": "2924000002", "serial_no": "5076", "max_marks": 90, "duration_minutes": 180,
+  "instructions": "Question No. 1 is mandatory. Attempt any 4 questions from Question No. 2 to Question No. 6. (Common GE paper, UPC 2924000002 / 2924000016.)",
+  "questions": [
+    { "number": "1(a)", "marks": 9, "type": "case", "unit": 3, "topics": ["Trait theory of leadership", "Managerial grid", "Situational and contingency leadership"], "confidence": 0.85,
+      "review_note": "Case text condensed; see the original paper for the full case.",
+      "body": "**Case (summary):** GW Technologies, a mid-sized green-energy software firm, is planning a project needing collaboration across Development, Marketing and Client Relations. The CEO observes four leaders: **Sarah Patel** (charismatic, confident, disciplined, emotionally intelligent, a \"natural leader\"); **Mark Liu** (supportive and approachable, yet sets clear structured targets, which sometimes creates tension); **Priya Desai** (high concern for both people and production, collaborative, but slower to decide under pressure); and **David Chen** (adapts style to team readiness: delegating with experienced members, directing with new ones, which can confuse people).\n\nIdentify the leadership style of each manager. In your opinion, which of these leaders would be effective in managing a project that requires creativity and innovation?" },
+    { "number": "1(b)", "marks": 9, "type": "case", "unit": 3, "topics": ["Trait theory of leadership", "Situational and contingency leadership"], "confidence": 0.85,
+      "review_note": "Case text condensed; see the original paper for the full case.",
+      "body": "(Refer to the GW Technologies case in Q1(a).) Analyze the strengths and limitations of these leadership styles on the leader's success." },
+    { "number": "2(a)", "marks": 9, "type": "long", "unit": 2, "topics": ["Herzberg's two-factor theory", "Maslow's hierarchy"], "confidence": 0.97, "choice_note": "Attempt any 4 of Q2–Q6.",
+      "body": "Explain Herzberg's two-factor theory of motivation. Also, compare it with Maslow's need hierarchy theory." },
+    { "number": "2(b)", "marks": 9, "type": "long", "unit": 2, "topics": ["Johari window"], "confidence": 0.97, "choice_note": "Attempt any 4 of Q2–Q6.",
+      "body": "Explain the different ways to increase the size of the open area by using the Johari Window model." },
+    { "number": "3(a)", "marks": 9, "type": "long", "unit": 4, "topics": ["Conflict and its management"], "confidence": 0.97, "choice_note": "Attempt any 4 of Q2–Q6.",
+      "body": "Explain various stages of conflict. Why is it important to stimulate conflict in organisations? Discuss the ways of stimulating it." },
+    { "number": "3(b)", "marks": 9, "type": "long", "unit": 1, "topics": ["Perception and perceptual errors"], "confidence": 0.97, "choice_note": "Attempt any 4 of Q2–Q6.",
+      "body": "How can managers minimize the effects of perceptual errors to improve accuracy in judgement?" },
+    { "number": "4(a)", "marks": 9, "type": "long", "unit": 1, "topics": ["Importance of OB"], "confidence": 0.9, "choice_note": "Attempt any 4 of Q2–Q6.",
+      "body": "How can understanding Organizational Behaviour (OB) help a manager improve team dynamics and address issues related to workforce diversity?" },
+    { "number": "4(b)", "marks": 9, "type": "long", "unit": 1, "topics": ["Personality"], "confidence": 0.95, "choice_note": "Attempt any 4 of Q2–Q6.",
+      "body": "How do different factors influence an employee's personality and behaviour on the job? How should managers consider these factors in team management?" },
+    { "number": "5(a)", "marks": 9, "type": "long", "unit": 1, "topics": ["Learning theories"], "confidence": 0.97, "choice_note": "Attempt any 4 of Q2–Q6.",
+      "body": "Critically analyze the strengths and limitations of classical and operant learning theories." },
+    { "number": "5(b)", "marks": 9, "type": "long", "unit": 4, "topics": ["Organisational power and politics"], "confidence": 0.97, "choice_note": "Attempt any 4 of Q2–Q6.",
+      "body": "What are the different sources of power? Discuss the tactics to gain power in organizations." },
+    { "number": "6", "marks": 18, "type": "short_note", "unit": 2, "topics": ["Expectancy theory"], "confidence": 0.8, "choice_note": "Attempt any 4 of Q2–Q6.",
+      "review_note": "Short-note options span Units 1, 2 and 4; tagged to Unit 2.",
+      "body": "Write short notes on any **two** of the following (9×2):\n(a) Reinforcement theory\n(b) Vroom expectancy theory\n(c) Organisational change" }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "paper", "subject": "2924000002", "year": 2025, "session": "May-June", "scheme": "UGCF-2022",
+  "paper_code": "2924000002", "serial_no": "4691", "max_marks": 90, "duration_minutes": 180,
+  "instructions": "Question No. 1 is mandatory. Attempt any 4 questions from Question No. 2 to Question No. 6. (Common GE paper, UPC 2924000002 / 2924000016.)",
+  "questions": [
+    { "number": "1(a)", "marks": 9, "type": "case", "unit": 3, "topics": ["Situational and contingency leadership", "Trait theory of leadership"], "confidence": 0.95,
+      "body": "Nova Logistics Ltd., a leading supply chain management company, is planning a major operational overhaul to modernize its logistics with AI-driven systems. As part of this transformation, the leadership behaviours of key managers, grounded in different leadership theories, are under careful review.\n\n- **Mr. Ethan Brooks (Director of Operations):** believes that the success of a leadership style depends on the situation. In high-pressure environments like warehouse management, he adopts a task-oriented approach, giving clear directives and demanding high performance. In flexible projects, such as redesigning transport routes, he shifts to a relationship-oriented style, empowering employees to suggest improvements.\n- **Ms. Olivia Martin (Head of Corporate Strategy):** often described as a \"born leader\" possessing exceptional charisma, courage, and decision-making ability under uncertainty. Senior management credits much of Nova Logistics' early expansion success to her bold, visionary leadership.\n- **Mr. Lucas Bennett (Regional Manager – North Zone):** continuously adapts his leadership style based on the maturity and competence of his teams: delegating for experienced staff, coaching or directing for less experienced employees.\n\nAs Nova Logistics prepares for large-scale restructuring, the board debates which leadership style will ensure the smoothest transition, balancing speed, employee morale, and long-term strategic success.\n\nIdentify the leadership theory followed by each manager. Who should lead the restructuring project and why?" },
+    { "number": "1(b)", "marks": 9, "type": "case", "unit": 3, "topics": ["Situational and contingency leadership", "Trait theory of leadership"], "confidence": 0.93,
+      "body": "(Refer to the Nova Logistics case in Q1(a).) State the strengths and weaknesses of each leadership theory in handling organisational change." },
+    { "number": "2(a)", "marks": 9, "type": "long", "unit": 2, "topics": ["Expectancy theory"], "confidence": 0.97, "choice_note": "Attempt any 4 of Q2–Q6.",
+      "body": "Discuss the concept of Motivation. Explain the Expectancy theory of motivation." },
+    { "number": "2(b)", "marks": 9, "type": "long", "unit": 2, "topics": ["Transactional analysis"], "confidence": 0.97, "choice_note": "Attempt any 4 of Q2–Q6.",
+      "body": "What are the Ego States in Transactional Analysis, and how do they impact communication?" },
+    { "number": "3(a)", "marks": 9, "type": "long", "unit": 3, "topics": ["Group cohesiveness"], "confidence": 0.88, "choice_note": "Attempt any 4 of Q2–Q6.",
+      "body": "How does Group Think impact decision-making in an organisation?" },
+    { "number": "3(b)", "marks": 9, "type": "long", "unit": 4, "topics": ["Conflict and its management"], "confidence": 0.97, "choice_note": "Attempt any 4 of Q2–Q6.",
+      "body": "What do you mean by Conflict? How can it be managed effectively within Teams?" },
+    { "number": "4(a)", "marks": 9, "type": "long", "unit": 1, "topics": ["Importance of OB"], "confidence": 0.93, "choice_note": "Attempt any 4 of Q2–Q6.",
+      "body": "Define Organizational Behavior. How does OB differ from Organizational Theory?" },
+    { "number": "4(b)", "marks": 9, "type": "long", "unit": 1, "topics": ["Reinforcement"], "confidence": 0.97, "choice_note": "Attempt any 4 of Q2–Q6.",
+      "body": "What is reinforcement theory of learning? How does scheduling of reinforcement help improve learning?" },
+    { "number": "5(a)", "marks": 9, "type": "long", "unit": 1, "topics": ["Personality"], "confidence": 0.97, "choice_note": "Attempt any 4 of Q2–Q6.",
+      "body": "Discuss the concept of personality. How do Personality Traits influence job performance and job satisfaction?" },
+    { "number": "5(b)", "marks": 9, "type": "long", "unit": 1, "topics": ["Perception and perceptual errors"], "confidence": 0.97, "choice_note": "Attempt any 4 of Q2–Q6.",
+      "body": "What are the stages of the Perceptual Process, and how do they affect the interpretation of stimuli?" },
+    { "number": "6", "marks": 18, "type": "short_note", "unit": 1, "topics": ["Perception and perceptual errors"], "confidence": 0.8, "choice_note": "Attempt any 4 of Q2–Q6.",
+      "review_note": "Short-note options span Units 1, 3 and 4 (power, group cohesiveness, halo effect); tagged to Unit 1.",
+      "body": "Write short notes on any **two** of the following (9×2):\n(a) Organizational Power\n(b) Group Cohesiveness\n(c) Halo effect" }
+  ]
+}

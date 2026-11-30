@@ -1,0 +1,30 @@
+{
+  "kind": "paper", "subject": "2924000002", "year": 2023, "session": "Nov-Dec", "scheme": "UGCF-2022",
+  "paper_code": "2924001002", "serial_no": "1244", "max_marks": 90, "duration_minutes": 180,
+  "instructions": "Attempt five questions. Question number 2 is compulsory.",
+  "questions": [
+    { "number": "1", "marks": 18, "type": "long", "unit": 1, "topics": ["Perception and perceptual errors"], "confidence": 0.97,
+      "body": "Define Perception. What are the factors that influence perceptions? Describe errors in perceptions that individuals frequently make in judging others." },
+    { "number": "2", "marks": 18, "type": "case", "unit": 3, "topics": ["Managerial grid"], "confidence": 0.85,
+      "review_note": "Case text condensed; see the original paper for the full case.",
+      "body": "**Case (summary):** Arti inherited the family business when her father, Rajesh Batra, passed away. Rajesh treated employees like family, consulted them and listened to their ideas. Arti changed course: she raised production quotas by 20%, told supervisors to eliminate idle time, shut the company softball field, phased out profit-sharing, planned to cut pay increases, and stopped asking anyone for advice. Output rose only marginally, scrap rates soared, turnover and training costs went up. Her next idea is to cut the pay of anyone who fails to raise productivity by 10%.\n\nAnswer (6×3):\n(i) How successful do you think Arti Batra's new plan will be?\n(ii) Explain Rajesh and Arti's managerial style on the Managerial Grid.\n(iii) If you were Arti's consultant, what would you advise her to do?" },
+    { "number": "3(a)", "marks": 9, "type": "long", "unit": 2, "topics": ["Maslow's hierarchy", "Herzberg's two-factor theory"], "confidence": 0.97,
+      "body": "Briefly explain Maslow's theory of motivation. Relate it to Herzberg's two-factor model theory of motivation." },
+    { "number": "3(b)", "marks": 9, "type": "long", "unit": 2, "topics": ["Johari window", "Transactional analysis"], "confidence": 0.95,
+      "body": "Explain how mutual understanding can be increased among co-workers by using the Johari Window model. Explain how transactional analysis can be used in resolving conflicts." },
+    { "number": "4", "marks": 18, "type": "long", "unit": 2, "topics": ["Expectancy theory"], "confidence": 0.97,
+      "body": "Discuss expectancy theory. Explain the variables in expectancy theory with an example." },
+    { "number": "5", "marks": 18, "type": "long", "unit": 4, "topics": ["Conflict and its management"], "confidence": 0.97,
+      "body": "Explain the steps involved in the conflict process. Distinguish between functional conflict and dysfunctional conflict." },
+    { "number": "6(i)", "marks": 6, "type": "short_note", "unit": 4, "topics": ["Resistance to change"], "confidence": 0.97, "choice_note": "Write short notes on any three of (i)–(v).",
+      "body": "Write a short note on: Managing resistance to change." },
+    { "number": "6(ii)", "marks": 6, "type": "short_note", "unit": 3, "topics": ["Stages of group development"], "confidence": 0.97, "choice_note": "Write short notes on any three of (i)–(v).",
+      "body": "Write a short note on: Stages of group development." },
+    { "number": "6(iii)", "marks": 6, "type": "short_note", "unit": 4, "topics": ["Organisational power and politics"], "confidence": 0.97, "choice_note": "Write short notes on any three of (i)–(v).",
+      "body": "Write a short note on: Sources of Power." },
+    { "number": "6(iv)", "marks": 6, "type": "short_note", "unit": 1, "topics": ["Reinforcement"], "confidence": 0.97, "choice_note": "Write short notes on any three of (i)–(v).",
+      "body": "Write a short note on: Negative and positive reinforcement." },
+    { "number": "6(v)", "marks": 6, "type": "short_note", "unit": 1, "topics": ["Learning theories"], "confidence": 0.97, "choice_note": "Write short notes on any three of (i)–(v).",
+      "body": "Write a short note on: Difference between Operant and Classical Conditioning." }
+  ]
+}

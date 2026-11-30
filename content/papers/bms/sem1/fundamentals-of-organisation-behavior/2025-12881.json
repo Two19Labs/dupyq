@@ -1,0 +1,31 @@
+{
+  "kind": "paper", "subject": "2924000002", "year": 2025, "session": "Nov-Dec", "scheme": "UGCF-2022",
+  "paper_code": "2924001002", "serial_no": "12881", "max_marks": 90, "duration_minutes": 180,
+  "instructions": "Attempt five questions. Question number 2 is compulsory.",
+  "questions": [
+    { "number": "1", "marks": 18, "type": "long", "unit": 1, "topics": ["Perception and perceptual errors"], "confidence": 0.97,
+      "body": "Explain Perceptual Process. What are the different types of Perceptual errors?" },
+    { "number": "2(i)", "marks": 6, "type": "case", "unit": 1, "topics": ["Perception and perceptual errors", "Personality"], "confidence": 0.88,
+      "body": "In a training institution, there is a problem between the faculty group (responsible for training) and the administrative group (responsible for resources, arrangements and maintaining accounts). The faculty group feels that the administrative group delays responses, is insensitive to priorities and needs of the trainees. The administrative group alleged that the faculty was not planning well, is too demanding and insensitive to the problems of the administrative group. This conflict resulted in various problems affecting the quality of work.\n\nWhat can be the reasons for the differences in perceptions leading to conflict? What type of locus of control is reflected in their behavior?" },
+    { "number": "2(ii)", "marks": 6, "type": "case", "unit": 4, "topics": ["Conflict and its management"], "confidence": 0.95,
+      "body": "(Refer to the training institution case in Q2(i).) How can this conflict be resolved? Discuss with respect to conflict management." },
+    { "number": "2(iii)", "marks": 6, "type": "case", "unit": 2, "topics": ["Transactional analysis"], "confidence": 0.95,
+      "body": "(Refer to the training institution case in Q2(i).) How can transactional analysis help in resolving the conflict?" },
+    { "number": "3", "marks": 18, "type": "case", "unit": 4, "topics": ["Resistance to change"], "confidence": 0.97,
+      "body": "A manufacturing unit of readymade garments plans to introduce new machines and methods of production. The workers in the factory are fearful and resist the change. What can be the reasons for the resistance to change? Explain the different ways of managing resistance to change." },
+    { "number": "4", "marks": 18, "type": "long", "unit": 3, "topics": ["Managerial grid", "Ohio and Michigan studies"], "confidence": 0.97,
+      "body": "Can there be one best style of leadership? Justify your answer, explaining the managerial grid theory. Relate Ohio studies with Michigan studies of leadership style." },
+    { "number": "5", "marks": 18, "type": "long", "unit": 2, "topics": ["Expectancy theory"], "confidence": 0.95,
+      "body": "Explain expectancy theory of motivation with example. What is the role of non-financial incentives in motivation? Explain with reference to a relevant motivation theory." },
+    { "number": "6(I)", "marks": 6, "type": "short_note", "unit": 1, "topics": ["Reinforcement"], "confidence": 0.97, "choice_note": "Write short notes on any three of I–V.",
+      "body": "Write a short note on: Reinforcement for behavior modification." },
+    { "number": "6(II)", "marks": 6, "type": "short_note", "unit": 3, "topics": ["Stages of group development"], "confidence": 0.97, "choice_note": "Write short notes on any three of I–V.",
+      "body": "Write a short note on: Stages of group development." },
+    { "number": "6(III)", "marks": 6, "type": "short_note", "unit": 4, "topics": ["Organisational power and politics"], "confidence": 0.97, "choice_note": "Write short notes on any three of I–V.",
+      "body": "Write a short note on: Sources of power." },
+    { "number": "6(IV)", "marks": 6, "type": "short_note", "unit": 2, "topics": ["Johari window"], "confidence": 0.97, "choice_note": "Write short notes on any three of I–V.",
+      "body": "Write a short note on: Johari Window." },
+    { "number": "6(V)", "marks": 6, "type": "short_note", "unit": 4, "topics": ["Conflict and its management"], "confidence": 0.97, "choice_note": "Write short notes on any three of I–V.",
+      "body": "Write a short note on: Difference between functional and dysfunctional conflict." }
+  ]
+}

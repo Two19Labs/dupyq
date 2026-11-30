@@ -1,0 +1,26 @@
+{
+  "kind": "paper", "subject": "2924000002", "year": 2025, "session": "May-June", "scheme": "UGCF-2022",
+  "paper_code": "2924000002", "serial_no": "5343", "max_marks": 90, "duration_minutes": 180,
+  "instructions": "Question No. 1 is mandatory. Attempt any 4 questions from Question No. 2 to Question No. 6. (Common GE paper, UPC 2924000002 / 2924000016.)",
+  "questions": [
+    { "number": "1(a)", "marks": 9, "type": "case", "unit": 3, "topics": ["Situational and contingency leadership"], "confidence": 0.85,
+      "review_note": "Case text condensed; see the original paper for the full case.",
+      "body": "**Case (summary):** Laura is Associate Director at a non-profit agency, heading a department that evaluates skill-building programmes for children and families. The agency has had high staff turnover and is cautious in hiring. Laura travels often and supervises two recently appointed managers: Kelly (research background, organised, driven, sees issues in black and white) and Linda (evaluation expert, supportive problem solver who sometimes takes on too much). Staff are overworked, Laura's \"glass half-empty\" style leaves them dejected, and she has not shared budgets with her managers, citing missing information from finance. The managers feel unable to advocate for their staff.\n\nHow can Laura most effectively use both management and leadership skills in her role as associate director? What combination of the two do you think would work best in this setting?" },
+    { "number": "1(b)", "marks": 9, "type": "case", "unit": 3, "topics": ["Situational and contingency leadership"], "confidence": 0.85,
+      "review_note": "Case text condensed; see the original paper for the full case.",
+      "body": "(Refer to the case of Laura in Q1(a).) What advice would you give Laura on improving her leadership skills and to the managers on improving their management skills?" },
+    { "number": "2", "marks": 18, "type": "long", "unit": 1, "topics": ["Learning theories"], "confidence": 0.97, "choice_note": "Attempt any 4 of Q2–Q6.",
+      "body": "Compare and contrast Classical and Operant Conditioning with suitable organisational examples." },
+    { "number": "3", "marks": 18, "type": "long", "unit": 1, "topics": ["Perception and perceptual errors"], "confidence": 0.97, "choice_note": "Attempt any 4 of Q2–Q6.",
+      "body": "What is perception in the context of Organisational Behaviour? What are the common perceptual errors or distortions in OB? How do errors in perception influence managerial decisions?" },
+    { "number": "4", "marks": 18, "type": "long", "unit": 2, "topics": ["Maslow's hierarchy", "Herzberg's two-factor theory"], "confidence": 0.97, "choice_note": "Attempt any 4 of Q2–Q6.",
+      "body": "Critically evaluate Maslow's and Herzberg's theories of motivation, drawing comparisons and contrasts through relevant workplace examples." },
+    { "number": "5(a)", "marks": 9, "type": "case", "unit": 4, "topics": ["Resistance to change"], "confidence": 0.97, "choice_note": "Attempt any 4 of Q2–Q6.",
+      "body": "Your organization is undergoing digital transformation, but many employees resist the change. How would you apply change management strategies to overcome this resistance?" },
+    { "number": "5(b)", "marks": 9, "type": "long", "unit": 3, "topics": ["Trait theory of leadership"], "confidence": 0.97, "choice_note": "Attempt any 4 of Q2–Q6.",
+      "body": "Discuss the relevance of Trait Theory in understanding leadership, including both its contributions and criticisms." },
+    { "number": "6", "marks": 18, "type": "short_note", "unit": 2, "topics": ["Transactional analysis"], "confidence": 0.8, "choice_note": "Attempt any 4 of Q2–Q6.",
+      "review_note": "Short-note options span Units 1, 2 and 4; tagged to Unit 2.",
+      "body": "Write short notes on any **two** of the following (9×2):\n(a) Concept of Reinforcement\n(b) Transactional Analysis\n(c) Types of Conflicts" }
+  ]
+}
