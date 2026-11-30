@@ -2,6 +2,68 @@ import "server-only";
 import { createClient } from "./supabase/server";
 import type { College, Course, ExamPaper, Mark, Programme, Question, Unit } from "./types";
 
+export type CatalogSubject = { course: Course; semester: number | null; questions: number; papers: number; units: number };
+export type CatalogProgramme = { programme: Programme; subjects: CatalogSubject[]; semesters: number[]; questions: number };
+export type CatalogCollege = { college: College; programmes: CatalogProgramme[]; questions: number; papers: number };
+
+/** The whole browse tree with counts. Small (a handful of colleges), so one round of queries. */
+export async function getCatalog() {
+  const sb = await createClient();
+  const [colleges, cp, pc, programmes, courses, qs, papers, units] = await Promise.all([
+    sb.from("colleges").select("*").order("is_live", { ascending: false }).order("short_name"),
+    sb.from("college_programmes").select("college_id, programme_id"),
+    sb.from("programme_courses").select("programme_id, course_id, semester"),
+    sb.from("programmes").select("*"),
+    sb.from("courses").select("*"),
+    sb.from("questions").select("course_id").eq("status", "published"),
+    sb.from("exam_papers").select("course_id"),
+    sb.from("units").select("course_id"),
+  ]);
+  const tally = (rows: { course_id: string }[] | null) => {
+    const m = new Map<string, number>();
+    for (const r of rows ?? []) m.set(r.course_id, (m.get(r.course_id) ?? 0) + 1);
+    return m;
+  };
+  const qBy = tally(qs.data as { course_id: string }[]);
+  const pBy = tally(papers.data as { course_id: string }[]);
+  const uBy = tally(units.data as { course_id: string }[]);
+  const courseById = new Map(((courses.data ?? []) as Course[]).map((c) => [c.id, c]));
+  const progById = new Map(((programmes.data ?? []) as Programme[]).map((p) => [p.id, p]));
+  const links = (pc.data ?? []) as { programme_id: string; course_id: string; semester: number | null }[];
+
+  const buildProgramme = (programme: Programme): CatalogProgramme => {
+    const subjects = links
+      .filter((l) => l.programme_id === programme.id && courseById.has(l.course_id))
+      .map((l) => {
+        const course = courseById.get(l.course_id)!;
+        return { course, semester: l.semester ?? course.semester, questions: qBy.get(course.id) ?? 0, papers: pBy.get(course.id) ?? 0, units: uBy.get(course.id) ?? 0 };
+      })
+      .sort((a, b) => (a.semester ?? 9) - (b.semester ?? 9) || a.course.name.localeCompare(b.course.name));
+    const semesters = [...new Set(subjects.map((s) => s.semester).filter((n): n is number => n != null))].sort((a, b) => a - b);
+    return { programme, subjects, semesters, questions: subjects.reduce((n, s) => n + s.questions, 0) };
+  };
+
+  const tree: CatalogCollege[] = ((colleges.data ?? []) as College[]).map((college) => {
+    const progs = ((cp.data ?? []) as { college_id: string; programme_id: string }[])
+      .filter((r) => r.college_id === college.id && progById.has(r.programme_id))
+      .map((r) => buildProgramme(progById.get(r.programme_id)!))
+      .sort((a, b) => b.questions - a.questions || (a.programme.short_name ?? a.programme.name).localeCompare(b.programme.short_name ?? b.programme.name));
+    const courseIds = new Set(progs.flatMap((p) => p.subjects.map((s) => s.course.id)));
+    return {
+      college, programmes: progs,
+      questions: [...courseIds].reduce((n, id) => n + (qBy.get(id) ?? 0), 0),
+      papers: [...courseIds].reduce((n, id) => n + (pBy.get(id) ?? 0), 0),
+    };
+  });
+  tree.sort((a, b) => Number(b.college.is_live) - Number(a.college.is_live) || b.questions - a.questions);
+  const totals = {
+    questions: (qs.data ?? []).length,
+    papers: (papers.data ?? []).length,
+    subjects: [...courseById.values()].filter((c) => (qBy.get(c.id) ?? 0) > 0).length,
+  };
+  return { tree, totals };
+}
+
 export async function getColleges() {
   const sb = await createClient();
   const { data } = await sb.from("colleges").select("*").order("is_live", { ascending: false }).order("short_name");

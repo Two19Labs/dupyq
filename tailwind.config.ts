@@ -1,38 +1,35 @@
 import type { Config } from "tailwindcss";
 import typography from "@tailwindcss/typography";
 
-// Two19 Labs brand tokens (see two19labs.in / Two19-Labs-Website tailwind.config.js)
+// Paperwise tokens, matched to onestop.two19labs.in (light, minimal).
 const config: Config = {
-  darkMode: "media",
+  darkMode: "class", // light only for now; nothing toggles the class
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        paper: "rgb(var(--paper) / <alpha-value>)",
-        card: "rgb(var(--card) / <alpha-value>)",
-        ink: {
-          DEFAULT: "rgb(var(--ink) / <alpha-value>)",
-          soft: "rgb(var(--ink-soft) / <alpha-value>)",
-        },
-        line: "rgb(var(--line) / <alpha-value>)",
+        paper: "#f6f6f4",          // app background
+        card: "#ffffff",
+        ink: { DEFAULT: "#1a1a19", soft: "#55534d", faint: "#8a877f" },
+        line: "#e7e6e2",
+        hover: "#efeeeb",
         blue: {
-          DEFAULT: "#2540ff",
-          50: "#eef0ff",
-          100: "#dfe3ff",
-          200: "#c2c9ff",
-          300: "#9aa6ff",
-          400: "#6b7bff",
-          500: "#2540ff",
-          600: "#1a30d9",
+          DEFAULT: "#0f3ffe",
+          50: "#eef2ff",
+          100: "#dfe6ff",
+          200: "#bfcdff",
+          300: "#93a9ff",
+          400: "#5d7cff",
+          500: "#0f3ffe",
+          600: "#0b33d6",
         },
       },
       fontFamily: {
-        sans: ["var(--font-archivo)", "system-ui", "sans-serif"],
-        serif: ["var(--font-serif)", "Georgia", "serif"],
+        sans: ["var(--font-archivo)", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
-      letterSpacing: { tightest: "-0.04em", tight2: "-0.03em" },
-      borderRadius: { pill: "100px", band: "28px" },
+      letterSpacing: { tight2: "-0.02em" },
+      borderRadius: { pill: "100px" },
     },
   },
   plugins: [typography],

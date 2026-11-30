@@ -147,7 +147,7 @@ export function QuestionForm({ question, topicIds = [], courses, papers, units, 
               .filter(Boolean).join(" · ")}
           </p>
           {v.body ? <Markdown className="mt-4">{v.body}</Markdown> : <p className="mt-4 text-ink-soft">Start typing the question…</p>}
-          {v.choice_note && <p className="mt-3 font-serif italic text-ink-soft">{v.choice_note}</p>}
+          {v.choice_note && <p className="mt-3 italic text-ink-soft">{v.choice_note}</p>}
         </div>
       </div>
     </div>

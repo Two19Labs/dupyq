@@ -1,7 +1,6 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { SiteHeader } from "@/components/SiteHeader";
-import { SiteFooter } from "@/components/SiteFooter";
+import { PageHeader } from "@/components/shell/PageHeader";
 import { getSession } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { SEMESTERS, type College, type Programme } from "@/lib/types";
@@ -39,14 +38,10 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
   const hasPassword = user.app_metadata?.providers?.includes?.("email");
 
   return (
-    <>
-      <SiteHeader />
-      <main className="container-x max-w-2xl py-10">
-        <p className="tag">Account</p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight2">Your account</h1>
-        <p className="mt-1 text-sm text-ink-soft">{user.email}{google && " · signed in with Google"}</p>
+    <div className="mx-auto max-w-2xl">
+        <PageHeader title="Account" sub={<>{user.email}{google && " · signed in with Google"}</>} />
 
-        <section className="card mt-8 p-6">
+        <section className="card p-6">
           <h2 className="font-bold">Profile</h2>
           <form action={saveProfile} className="mt-4 grid gap-3 sm:grid-cols-2">
             <div className="sm:col-span-2"><label className="label" htmlFor="full_name">Name</label>
@@ -55,7 +50,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
               <select id="college_id" name="college_id" defaultValue={profile?.college_id ?? ""} className="input">
                 <option value="">—</option>{colleges.map((x) => <option key={x.id} value={x.id}>{x.short_name ?? x.name}</option>)}
               </select></div>
-            <div><label className="label" htmlFor="programme_id">Course</label>
+            <div><label className="label" htmlFor="programme_id">Degree</label>
               <select id="programme_id" name="programme_id" defaultValue={profile?.programme_id ?? ""} className="input">
                 <option value="">—</option>{programmes.map((x) => <option key={x.id} value={x.id}>{x.short_name ?? x.name}</option>)}
               </select></div>
@@ -78,8 +73,6 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
         <form action="/auth/signout" method="post" className="mt-6">
           <button className="btn-ghost btn-sm">Log out</button>
         </form>
-      </main>
-      <SiteFooter />
-    </>
+    </div>
   );
 }

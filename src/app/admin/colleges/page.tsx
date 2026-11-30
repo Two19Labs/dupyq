@@ -33,7 +33,7 @@ export default async function CollegesAdmin() {
                       <input name="short_name" defaultValue={col.short_name ?? ""} className="input" />
                       <input name="name" defaultValue={col.name} className="input" />
                       <input name="slug" defaultValue={col.slug} className="input font-mono text-xs" />
-                      <input type="checkbox" name="is_live" defaultChecked={col.is_live} className="h-4 w-4 accent-[#2540ff]" />
+                      <input type="checkbox" name="is_live" defaultChecked={col.is_live} className="h-4 w-4 accent-[#0f3ffe]" />
                       <button className="btn-ghost btn-sm">Save</button>
                     </form>
                   </td>
@@ -45,7 +45,7 @@ export default async function CollegesAdmin() {
                     <input name="short_name" placeholder="SRCC" className="input" />
                     <input name="name" placeholder="Full college name" className="input" required />
                     <input name="slug" placeholder="auto" className="input font-mono text-xs" />
-                    <input type="checkbox" name="is_live" className="h-4 w-4 accent-[#2540ff]" />
+                    <input type="checkbox" name="is_live" className="h-4 w-4 accent-[#0f3ffe]" />
                     <button className="btn-primary btn-sm">Add</button>
                   </form>
                 </td>

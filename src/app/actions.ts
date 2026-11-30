@@ -57,7 +57,7 @@ export async function saveFilter(formData: FormData) {
   const query = String(formData.get("query") ?? "");
   const name = String(formData.get("name") ?? "").trim() || "My filter";
   await sb.from("saved_filters").insert({ user_id: user.id, course_id: courseId, name, query });
-  revalidatePath(`/s/${slug}/practice`);
+  revalidatePath("/analyzer");
   revalidatePath("/dashboard");
 }
 
@@ -67,5 +67,5 @@ export async function deleteFilter(formData: FormData) {
   await sb.from("saved_filters").delete().eq("id", String(formData.get("id"))).eq("user_id", user.id);
   revalidatePath("/dashboard");
   const slug = formData.get("slug");
-  if (slug) revalidatePath(`/s/${slug}/practice`);
+  if (slug) revalidatePath("/analyzer");
 }

@@ -22,7 +22,7 @@ export async function ReportsPanel({ questionId, status }: { questionId: string;
   const open = reports.filter((r) => r.status === "open");
 
   return (
-    <section className={`mb-6 rounded-2xl border p-5 ${open.length ? "border-red-300 bg-red-50/60 dark:border-red-500/40 dark:bg-red-500/5" : "border-line"}`}>
+    <section className={`mb-6 rounded-2xl border p-5 ${open.length ? "border-red-300 bg-red-50/60" : "border-line"}`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="tag text-red-600">Student reports</p>

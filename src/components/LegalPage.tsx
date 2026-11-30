@@ -1,17 +1,10 @@
-import { SiteHeader } from "./SiteHeader";
-import { SiteFooter } from "./SiteFooter";
+import { PageHeader } from "./shell/PageHeader";
 
-export function LegalPage({ tag, title, updated, children }: { tag: string; title: string; updated: string; children: React.ReactNode }) {
+export function LegalPage({ title, updated, children }: { tag?: string; title: string; updated: string; children: React.ReactNode }) {
   return (
-    <>
-      <SiteHeader />
-      <main className="container-x max-w-3xl py-12">
-        <p className="tag">{tag}</p>
-        <h1 className="mt-3 text-4xl font-bold tracking-tight2">{title}</h1>
-        <p className="meta mt-2">Last updated {updated}</p>
-        <div className="prose prose-neutral mt-8 max-w-none dark:prose-invert prose-a:text-blue">{children}</div>
-      </main>
-      <SiteFooter />
-    </>
+    <div className="mx-auto max-w-3xl">
+      <PageHeader back="/" title={title} sub={`Last updated ${updated}`} />
+      <div className="card prose prose-neutral max-w-none p-6 prose-h2:text-lg prose-h2:font-extrabold prose-a:text-blue sm:p-8">{children}</div>
+    </div>
   );
 }

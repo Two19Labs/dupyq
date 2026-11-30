@@ -19,7 +19,7 @@ export function MarkButtons({ questionId, initial, loggedIn }: { questionId: str
 
   if (!loggedIn) {
     return (
-      <Link href="/login" className="meta hover:text-blue">
+      <Link href="/login" className="text-xs font-semibold text-blue hover:underline">
         Log in to mark practiced, doubt or bookmark →
       </Link>
     );
@@ -44,7 +44,7 @@ export function MarkButtons({ questionId, initial, loggedIn }: { questionId: str
     <div className="flex flex-wrap items-center gap-2">
       {LABELS.map(({ mark, label, on }) => (
         <button key={mark} type="button" data-mark={mark} onClick={() => flip(mark)} disabled={pending}
-          className={cn("chip", marks.has(mark) && (mark === "doubt" ? "border-amber-500 bg-amber-500 text-white hover:text-white" : "chip-on"))}>
+          className={cn("chip", marks.has(mark) && (mark === "doubt" ? "border-amber-300 bg-amber-50 text-amber-700 hover:border-amber-400 hover:text-amber-700" : "chip-on"))}>
           {marks.has(mark) ? on : label}
         </button>
       ))}

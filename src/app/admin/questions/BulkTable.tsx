@@ -56,14 +56,14 @@ export function BulkTable({ rows, units }: { rows: Row[]; units: Unit[] }) {
         <table className="table-x">
           <thead>
             <tr>
-              <th className="w-8"><input type="checkbox" checked={all} onChange={() => setSel(all ? new Set() : new Set(rows.map((r) => r.id)))} className="accent-[#2540ff]" aria-label="Select all" /></th>
+              <th className="w-8"><input type="checkbox" checked={all} onChange={() => setSel(all ? new Set() : new Set(rows.map((r) => r.id)))} className="accent-[#0f3ffe]" aria-label="Select all" /></th>
               <th>Q</th><th>Question</th><th>Subject · Paper</th><th>Unit</th><th>Marks</th><th>Status</th>
             </tr>
           </thead>
           <tbody>
             {rows.map((r) => (
-              <tr key={r.id} className={sel.has(r.id) ? "bg-blue-50 dark:bg-blue/10" : ""}>
-                <td><input type="checkbox" checked={sel.has(r.id)} className="accent-[#2540ff]" aria-label="Select"
+              <tr key={r.id} className={sel.has(r.id) ? "bg-blue-50" : ""}>
+                <td><input type="checkbox" checked={sel.has(r.id)} className="accent-[#0f3ffe]" aria-label="Select"
                   onChange={() => { const n = new Set(sel); if (n.has(r.id)) n.delete(r.id); else n.add(r.id); setSel(n); }} /></td>
                 <td className="font-mono text-xs">{r.number}{r.reports > 0 && <span title={`${r.reports} open report(s)`} className="ml-1.5 rounded-pill bg-red-600 px-1.5 py-0.5 text-[10px] font-semibold text-white">{r.reports}⚑</span>}</td>
                 <td className="max-w-[420px]"><Link href={`/admin/questions/${r.id}`} className="line-clamp-2 hover:text-blue">{r.body}</Link></td>

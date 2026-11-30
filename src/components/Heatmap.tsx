@@ -2,9 +2,9 @@ import Link from "next/link";
 import type { ExamPaper, Unit } from "@/lib/types";
 import { paperLabel } from "@/lib/utils";
 
-const ramp = ["bg-line/40", "bg-blue-100", "bg-blue-200", "bg-blue-300", "bg-blue-400", "bg-blue-500"];
+const ramp = ["bg-hover", "bg-blue-100", "bg-blue-200", "bg-blue-300", "bg-blue-400", "bg-blue-500"];
 
-/** Unit x paper grid in the Two19 blue pixel ramp. */
+/** Unit x paper grid in a blue ramp. `base` already carries a query string. */
 export function Heatmap({ units, papers, counts, base }: {
   units: Unit[]; papers: ExamPaper[]; counts: Map<string, number>; base: string;
 }) {
@@ -17,7 +17,7 @@ export function Heatmap({ units, papers, counts, base }: {
           <tr>
             <th />
             {papers.map((p) => (
-              <th key={p.id} className="meta whitespace-nowrap px-1 pb-1 text-center font-normal">{paperLabel(p)}</th>
+              <th key={p.id} className="whitespace-nowrap px-1 pb-1 text-center text-[11px] font-semibold text-ink-soft">{paperLabel(p)}</th>
             ))}
           </tr>
         </thead>
@@ -31,9 +31,9 @@ export function Heatmap({ units, papers, counts, base }: {
                 return (
                   <td key={p.id} className="p-0">
                     <Link
-                      href={`${base}?unit=${u.number}&paper=${p.id}`}
+                      href={`${base}${base.includes("?") ? "&" : "?"}unit=${u.number}&paper=${p.id}`}
                       title={`Unit ${u.number}, ${paperLabel(p)}: ${n} question${n === 1 ? "" : "s"}`}
-                      className={`flex h-9 w-14 items-center justify-center rounded-md font-mono ${ramp[level]} ${level >= 4 ? "text-white" : "text-ink"}`}
+                      className={`flex h-9 w-14 items-center justify-center rounded-md text-xs font-bold ${ramp[level]} ${level >= 4 ? "text-white" : "text-ink"}`}
                     >
                       {n || ""}
                     </Link>

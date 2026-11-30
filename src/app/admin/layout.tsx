@@ -24,14 +24,14 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const { count: openReports } = await sb.from("question_reports").select("id", { count: "exact", head: true }).eq("status", "open");
   return (
     <div className="flex min-h-screen">
-      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-line bg-card p-4 md:flex">
+      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-line bg-paper p-4 md:flex">
         <div className="flex items-center gap-2 px-2">
           <Wordmark href="/admin" />
-          <span className="rounded-pill bg-ink px-2 py-0.5 font-mono text-[10px] uppercase text-paper">CMS</span>
+          <span className="pill-blue">CMS</span>
         </div>
         <nav className="mt-8 space-y-1">
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href} className="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-ink-soft hover:bg-paper hover:text-ink">
+            <Link key={n.href} href={n.href} className="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-ink-soft hover:bg-hover hover:text-ink">
               {n.label}
               {n.href === "/admin/reports" && !!openReports && (
                 <span className="rounded-pill bg-red-600 px-2 py-0.5 font-mono text-[10px] font-semibold text-white">{openReports}</span>

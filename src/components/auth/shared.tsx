@@ -51,7 +51,7 @@ export function CodeField({ value, onChange }: { value: string; onChange: (v: st
 export function Message({ msg }: { msg: { kind: "error" | "info"; text: string } | null }) {
   if (!msg) return null;
   return (
-    <p className={msg.kind === "error" ? "rounded-xl bg-red-50 p-3 text-sm text-red-700 dark:bg-red-500/10 dark:text-red-300" : "rounded-xl bg-blue-50 p-3 text-sm text-blue dark:bg-blue/15"}>
+    <p className={msg.kind === "error" ? "rounded-xl bg-red-50 p-3 text-sm text-red-700" : "rounded-xl bg-blue-50 p-3 text-sm text-blue"}>
       {msg.text}
     </p>
   );

@@ -43,19 +43,19 @@ export function ReportButton({ questionId, hasSolution = false }: { questionId: 
     });
   }
 
-  if (done && !open) return <span className="meta text-ink-soft">Reported ✓</span>;
+  if (done && !open) return <span className="text-xs text-ink-soft">Reported ✓</span>;
 
   return (
     <div className="relative" ref={box}>
       <button type="button" onClick={() => setOpen((o) => !o)} data-report-toggle
-        className="meta inline-flex items-center gap-1 hover:text-red-600" aria-expanded={open}>
+        className="inline-flex items-center gap-1 text-xs text-ink-soft hover:text-red-600" aria-expanded={open}>
         <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
           <circle cx="8" cy="8" r="6.5" /><path d="M8 4.5v4M8 10.8v.2" strokeLinecap="round" />
         </svg>
         Report
       </button>
       {open && (
-        <div className="absolute right-0 top-7 z-20 w-[min(88vw,340px)] rounded-2xl border border-line bg-card p-5 shadow-xl shadow-ink/5">
+        <div className="absolute right-0 top-7 z-20 w-[min(88vw,340px)] rounded-xl border border-line bg-card p-5 shadow-lg">
           {done ? (
             <div className="py-4 text-center">
               <p className="font-semibold">Thanks, we&apos;ll check this.</p>
@@ -67,8 +67,8 @@ export function ReportButton({ questionId, hasSolution = false }: { questionId: 
               <div className="space-y-1.5">
                 {reasons.map((r) => (
                   <label key={r.value} className={cn("flex cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2 text-sm",
-                    reason === r.value ? "border-blue bg-blue-50 dark:bg-blue/15" : "border-line hover:border-ink")}>
-                    <input type="radio" name="reason" value={r.value} checked={reason === r.value} onChange={() => setReason(r.value)} className="accent-[#2540ff]" />
+                    reason === r.value ? "border-blue bg-blue-50" : "border-line hover:border-ink")}>
+                    <input type="radio" name="reason" value={r.value} checked={reason === r.value} onChange={() => setReason(r.value)} className="accent-[#0f3ffe]" />
                     {r.label}
                   </label>
                 ))}
