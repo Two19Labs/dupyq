@@ -98,6 +98,30 @@
   - Open decisions: BMS-only soft launch or all three programmes; confirm dupyq terms before bulk collection.
   - Update the PRD doc to match the current plan if the user wants it.
 
+### 2026-11-30 — Auth, reports, practice redesign, deploy setup (Claude Code)
+- **Done:**
+  - **Commits** (on `main`): 77d299c foundation, b1843bc auth, e85e19f reports + practice redesign.
+  - **Auth:** sign-up / login / forgot / reset / account with 6-digit email codes (verifyOtp; links also work via `/auth/callback?token_hash=`), and Google via `signInWithOAuth`.
+  - **Public config:** the Supabase URL and publishable key are hardcoded defaults in `src/lib/supabase/env.ts`, so Vercel needs no env vars.
+  - **Reports:** `question_reports` table. Anonymous insert is allowed; a trigger snapshots the question text and throttles at 25/hour per question.
+    - Student: Report button on every card.
+    - CMS: `/admin/reports` inbox, ReportsPanel in the question editor (take down / resolve all & publish / resolve or dismiss one), sidebar badge, bank filter.
+  - **Solutions:** table plus SolutionSlot (published only; "coming soon" otherwise).
+  - **Practice page:** redesigned in an Afterboards-like layout. Focus view uses `?q=N`, list view uses `?view=list`; KeyNav handles A/D/P/B/S.
+  - **Supabase auth settings:**
+    - Site URL `https://paperwise.two19labs.in`; redirects for localhost, production, `*-two19-labs-projects.vercel.app` and `paperwise-pearl.vercel.app`.
+    - OTP 6 digits, 30 min; minimum password 8; secure password change ON.
+    - Custom SMTP form filled (smtp-relay.brevo.com:587, sender connect@two19labs.in, user b25459001@smtp-brevo.com) **but NOT saved**: the user must paste the Brevo SMTP key and save.
+  - **Vercel:** project `paperwise` (team two19-labs-projects) created from Two19Labs/dupyq; domain `paperwise.two19labs.in` added. **The first deploy is blocked by Vercel's email verification code** (the user's).
+  - **Test data:** one test report exists on FOM Nov-Dec 2025 Q1(b) ("TEST report from Claude…"). Dismiss it in the CMS.
+- **Blocked on user:**
+  - The Vercel verification code.
+  - GoDaddy CNAME `paperwise` → `cde3eb513ebe9283.vercel-dns-017.com` (the extension can't open GoDaddy).
+  - The Brevo SMTP key in Supabase.
+  - The Google OAuth client (the extension can't open Google Cloud Console), then the client ID and secret in Supabase.
+  - Signing up and making the account admin.
+- **After SMTP is saved:** paste the `supabase/templates/*.html` templates (subjects in `supabase/templates/README.md`) and raise the email rate limit (Brevo allows 300/day, shared across Two19 projects).
+
 ### 2026-11-30 — Foundation build (Claude Code)
 - **What was done:** scaffolded the Next.js app and wrote the Supabase schema/RLS/seed, the student site, the login/tracking features (user re-enabled login: free filtering, account for tracking) and the full CMS. Verified with `tsc` and `next build`, and smoke-tested the dev server without keys.
 - **Scope change from user:** SSCBS (BMS, BBA FIA, B.Sc CS) + SRCC (B.Com (H), BA (H) Economics); semesters 1, 3, 5, 7 first; other semesters show "Coming soon".
