@@ -22,7 +22,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
 
         <div className="mt-auto space-y-2.5">
           <Link href="/about" className="block rounded-[10px] border border-line bg-card px-3 py-2 text-sm text-ink hover:border-ink-faint">
-            What is Paperwise?
+            What is PaperWise?
           </Link>
           <p className="px-1 text-xs text-ink-soft">
             <Link href="/about" className="hover:text-ink">About</Link> · <a href="mailto:connect@two19labs.in" className="hover:text-ink">Contact &amp; support</a>

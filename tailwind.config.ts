@@ -1,7 +1,7 @@
 import type { Config } from "tailwindcss";
 import typography from "@tailwindcss/typography";
 
-// Paperwise tokens, matched to onestop.two19labs.in (light, minimal).
+// PaperWise tokens, matched to onestop.two19labs.in (light, minimal).
 const config: Config = {
   darkMode: "class", // light only for now; nothing toggles the class
   content: ["./src/**/*.{ts,tsx}"],

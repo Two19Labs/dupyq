@@ -1,4 +1,4 @@
--- Paperwise seed: SSCBS, its three programmes, three BMS courses, 12 exam papers,
+-- PaperWise seed: SSCBS, its three programmes, three BMS courses, 12 exam papers,
 -- and one fully tagged paper (Fundamentals of Management, Nov-Dec 2025).
 -- Units for FOM are from the official DU UGCF BMS Sem 1 syllabus (DSC-1).
 -- Units for IBA and Macroeconomics are not entered yet: add them in /admin.

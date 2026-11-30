@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { PageHeader } from "@/components/shell/PageHeader";
 
-export const metadata = { title: "What is Paperwise?" };
+export const metadata = { title: "What is PaperWise?" };
 
 const STEPS = [
   ["Find your papers", "Search your college, pick your degree and semester, and every subject's past papers are there, split into single questions."],
@@ -12,10 +12,10 @@ const STEPS = [
 export default function About() {
   return (
     <div className="mx-auto max-w-3xl">
-      <PageHeader back="/" title="What is Paperwise?" sub="Every Delhi University previous year question, unit-wise. Free, for everyone." />
+      <PageHeader back="/" title="What is PaperWise?" sub="Every Delhi University previous year question, unit-wise. Free, for everyone." />
       <div className="card p-6 sm:p-8">
         <p className="text-[15px] leading-7">
-          Past papers usually come as scanned PDFs you scroll through hoping to spot a pattern. Paperwise breaks each paper into
+          Past papers usually come as scanned PDFs you scroll through hoping to spot a pattern. PaperWise breaks each paper into
           its questions and tags every one with its subject, unit, year and marks, so you can see what actually gets asked and
           study exactly that.
         </p>
@@ -29,7 +29,7 @@ export default function About() {
           ))}
         </div>
         <p className="mt-6 text-sm text-ink-soft">
-          Paperwise is free, with no ads or paid tiers. We&apos;re starting with SSCBS and SRCC and adding colleges semester by semester.
+          PaperWise is free, with no ads or paid tiers. We&apos;re starting with SSCBS and SRCC and adding colleges semester by semester.
           Found a mistake in a question? Hit <b>Report</b> on it and our team will fix it. Anything else:{" "}
           <a href="mailto:connect@two19labs.in" className="font-semibold text-blue">connect@two19labs.in</a>.
         </p>

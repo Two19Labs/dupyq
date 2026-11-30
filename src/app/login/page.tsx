@@ -8,7 +8,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const { next, error } = await searchParams;
   const safe = next && next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard";
   return (
-    <AuthShell tag="Track your prep" title="Log in to Paperwise" sub="Studying is free. Logging in lets you track practiced questions, doubts and bookmarks.">
+    <AuthShell tag="Track your prep" title="Log in to PaperWise" sub="Studying is free. Logging in lets you track practiced questions, doubts and bookmarks.">
       <LoginForm next={safe} initialError={error ? "That link didn't work or has expired. Log in or request a new code." : undefined} />
     </AuthShell>
   );

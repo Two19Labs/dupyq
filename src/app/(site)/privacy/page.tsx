@@ -6,7 +6,7 @@ export default function Privacy() {
   return (
     <LegalPage tag="Legal" title="Privacy policy" updated="30 November 2026">
       <p>
-        Paperwise (paperwise.two19labs.in) is a free study tool run by Two19 Labs. This page explains what we collect
+        PaperWise (paperwise.two19labs.in) is a free study tool run by Two19 Labs. This page explains what we collect
         and why. Short version: we collect only what we need to run your account, and we never sell your data.
       </p>
       <h2>What you can do without an account</h2>
@@ -26,7 +26,7 @@ export default function Privacy() {
       <h2>Who processes it</h2>
       <p>
         Your account and data are stored with Supabase. Emails are sent through Brevo. The site is hosted on Vercel.
-        These providers process data only to run Paperwise. We don&apos;t sell or share your data with anyone else.
+        These providers process data only to run PaperWise. We don&apos;t sell or share your data with anyone else.
       </p>
       <h2>Deleting your data</h2>
       <p>

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { Markdown } from "@/components/Markdown";
+import { Logo } from "@/components/Wordmark";
 import { createClient } from "@/lib/supabase/server";
 import type { Course, ExamPaper, Question } from "@/lib/types";
 import { paperLabel } from "@/lib/utils";
@@ -29,7 +30,7 @@ export default async function PrintPaper({ params, searchParams }: { params: Pro
     <div className="mx-auto max-w-[760px] bg-white px-8 py-10 text-[15px] leading-relaxed text-black print:px-0 print:py-0">
       {auto && <AutoPrint />}
       <div className="mb-6 flex items-center justify-between border-b border-black/20 pb-3 text-xs print:hidden">
-        <span>Paperwise · paperwise.two19labs.in</span>
+        <Logo href={null} size="sm" />
         <span className="font-semibold">Use your browser&apos;s Print → Save as PDF</span>
       </div>
       <header className="text-center">
@@ -67,8 +68,9 @@ export default async function PrintPaper({ params, searchParams }: { params: Pro
         })}
       </ol>
       {!questions.length && <p className="mt-10 text-center">This paper is still being transcribed.</p>}
-      <footer className="mt-10 border-t border-black/20 pt-2 text-center text-[11px]">
-        Transcribed by Paperwise (paperwise.two19labs.in). Questions are from University of Delhi examinations.
+      <footer className="mt-10 flex items-center justify-center gap-2 border-t border-black/20 pt-2 text-[11px]">
+        <Logo href={null} size="sm" />
+        <span>· Transcribed from University of Delhi examinations · paperwise.two19labs.in</span>
       </footer>
     </div>
   );

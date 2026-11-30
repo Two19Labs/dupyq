@@ -1,4 +1,4 @@
-# Handoff: transcribing DU past papers into Paperwise
+# Handoff: transcribing DU past papers into PaperWise
 
 Written for: any AI agent (e.g. Antigravity) continuing the content work. Read `context.md` and `content/PROGRESS.md` first.
 

@@ -8,7 +8,7 @@ export function CopyLink() {
   async function copy() {
     const url = window.location.href;
     try {
-      if (navigator.share && /Mobi/i.test(navigator.userAgent)) await navigator.share({ title: "Paperwise", url });
+      if (navigator.share && /Mobi/i.test(navigator.userAgent)) await navigator.share({ title: "PaperWise", url });
       else { await navigator.clipboard.writeText(url); setDone(true); setTimeout(() => setDone(false), 1800); }
     } catch { /* user cancelled */ }
   }

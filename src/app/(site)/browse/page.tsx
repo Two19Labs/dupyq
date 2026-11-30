@@ -9,7 +9,7 @@ export default async function Browse() {
   const { tree } = await getCatalog();
   return (
     <div className="mx-auto max-w-[1100px]">
-      <PageHeader title="Browse" sub="Every college and degree on Paperwise. Pick yours to see its subjects and papers." />
+      <PageHeader title="Browse" sub="Every college and degree on PaperWise. Pick yours to see its subjects and papers." />
       <div className="space-y-4">
         {tree.map(({ college, programmes, questions, papers }) => (
           <section key={college.id} className="card p-5">

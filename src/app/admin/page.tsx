@@ -27,7 +27,7 @@ export default async function AdminHome() {
   return (
     <>
       <p className="tag">Overview</p>
-      <h1 className="mt-2 text-3xl font-bold tracking-tight2">Paperwise CMS</h1>
+      <h1 className="mt-2 text-3xl font-bold tracking-tight2">PaperWise CMS</h1>
       <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {stats.map((s) => (
           <Link key={s.label} href={s.href} className="card p-4 hover:border-ink">

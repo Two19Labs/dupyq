@@ -4,8 +4,8 @@ Paste each file into Supabase → Authentication → Emails → Templates (needs
 
 | Template | File | Subject |
 |---|---|---|
-| Confirm sign up | confirm-signup.html | Your Paperwise code: {{ .Token }} |
-| Reset password | reset-password.html | Reset your Paperwise password: {{ .Token }} |
+| Confirm sign up | confirm-signup.html | Your PaperWise code: {{ .Token }} |
+| Reset password | reset-password.html | Reset your PaperWise password: {{ .Token }} |
 | Reauthentication | reauthentication.html | Confirm it's you: {{ .Token }} |
-| Magic link or OTP | magic-link.html | Your Paperwise login code: {{ .Token }} |
+| Magic link or OTP | magic-link.html | Your PaperWise login code: {{ .Token }} |
 | Change email address | change-email.html | Confirm your new email: {{ .Token }} |
