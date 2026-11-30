@@ -13,6 +13,7 @@ Status is live in the DB (published / review). dupyq lists duplicate scans of th
 | BMS | 3 | Macroeconomics | 7 | 6 (UGCF #5150, #1714; CBCS #8628, 2021-obe, 2020-obe, 2020-oc; 64/0) | 2025 second scan = duplicate of #5150 |
 | BMS | 3 | Organisational Behaviour | 2 | 2 (#1764, #5359; 22/3) | #5359 source PDF missing middle page(s) |
 | BMS | 3 | Finance for Non-Finance Executives | 1 | 1 (#3045, 12/0) | |
+| BMS | 3 | Wealth Management | 2 | 2 (#3534, #4707; 29/0) | |
 
 Everything else in inventory/dupyq.tsv: not started. Order: BMS 3 → 5 → 7, then BBA FIA, B.Com (H), BA Eco (H).
 
@@ -20,5 +21,5 @@ Everything else in inventory/dupyq.tsv: not started. Order: BMS 3 → 5 → 7, t
 - 46 PDFs downloaded (`content/raw-pdfs/bms/sem3`).
 - Official syllabi saved for all 16 BMS Sem 3 subjects (`content/syllabi/bms/` + `content/subjects/bms/sem3.json`), including the 3 Global Business Management DSEs (`GBM DSE1-3`).
 - Seeded empty placeholder papers for Intro to Business Analytics and Macroeconomics deleted.
-- Done: all 3 DSCs (IBA 14/0, Macro 64/0, OB 22/3), Finance for Non-Finance Executives (12/0).
-- In progress: Wealth Management (2 papers transcribed, importing next), Fundamentals of Marketing Management, Dynamics of Start Ups, then DSE subjects.
+- Done: all 3 DSCs (IBA 14/0, Macro 64/0, OB 22/3), Finance for Non-Finance Executives (12/0), Wealth Management (29/0).
+- In progress: Fundamentals of Marketing Management (4 unique papers transcribed, importing next), Dynamics of Start Ups, then DSE subjects.
