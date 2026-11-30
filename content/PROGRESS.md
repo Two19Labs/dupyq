@@ -10,6 +10,7 @@ Status is live in the DB (published / review). dupyq lists duplicate scans of th
 | BMS | 1 | Management Wisdom from India | 5 | 5 (#4690, #13409, #9243, #12297, #6513) | |
 | BMS | 1 | Statistics for Business Decisions | 8 | 6 (NEP #5176, #2098, #3034; CBCS 2020 Set A, 2020 Cherish set, 2021 Set B) | 2 files were duplicate scans |
 | BMS | 3 | Introduction to Business Analytics | 2 | 1 (#1654, 14/0) | 2024 scan = duplicate of #1654 |
+| BMS | 3 | Macroeconomics | 7 | 6 (UGCF #5150, #1714; CBCS #8628, 2021-obe, 2020-obe, 2020-oc; 64/0) | 2025 second scan = duplicate of #5150 |
 | BMS | 3 | Organisational Behaviour | 2 | 2 (#1764, #5359; 22/3) | #5359 source PDF missing middle page(s) |
 
 Everything else in inventory/dupyq.tsv: not started. Order: BMS 3 → 5 → 7, then BBA FIA, B.Com (H), BA Eco (H).
@@ -18,5 +19,5 @@ Everything else in inventory/dupyq.tsv: not started. Order: BMS 3 → 5 → 7, t
 - 46 PDFs downloaded (`content/raw-pdfs/bms/sem3`).
 - Official syllabi saved for all 16 BMS Sem 3 subjects (`content/syllabi/bms/` + `content/subjects/bms/sem3.json`), including the 3 Global Business Management DSEs (`GBM DSE1-3`).
 - Seeded empty placeholder papers for Intro to Business Analytics and Macroeconomics deleted.
-- Done: Introduction to Business Analytics (14/0), Organisational Behaviour (22/3).
-- In progress: Macroeconomics (6 unique papers transcribed, importing next), then GE & DSE subjects.
+- Done: all 3 DSCs — Introduction to Business Analytics (14/0), Macroeconomics (64/0), Organisational Behaviour (22/3).
+- In progress: GE subjects (Finance for Non-Finance Executives, Wealth Management, Fundamentals of Marketing Management, Dynamics of Start Ups), then DSE subjects.
