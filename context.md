@@ -187,6 +187,13 @@
 - **Budget state (Dec 2):** Supabase egress 4.14 / 5 GB (cycle to Dec 18) → will cross within ~a day at this rate. Vercel Active CPU ~3h19m / 4h.
 - **Plan given to user (awaiting go):** Phase 0 = Firewall AI Bots → Deny (needs user OK) + robots.ts/sitemap.ts + notFound in /[college]; Phase 1 = middleware matcher only /admin,/account,/dashboard, /s/*/practice as next.config redirect, vercel.json regions sin1, noindex/canonical on param URLs; Phase 2 = drop force-dynamic, client-side user chip, cached catalog via `catalog_counts()` RPC + unstable_cache, analyzer static shell + CDN-cached per-subject bundle route, trimmed selects; Phase 3 = revalidateTag from admin + "Refresh public cache" button.
 
+### 2026-12-02 — Phase 0 SHIPPED: GPTBot blocked (Claude Code)
+- **User decision:** block GPTBot (OpenAI training crawler) only; keep OAI-SearchBot / ChatGPT-User (ChatGPT search), Google, Bing. Do NOT flip Vercel's "AI Bots → Deny" toggle (it would also block ChatGPT search).
+- **Vercel Firewall custom rule "Block GPTBot"** (published): User Agent contains `GPTBot` → Deny. Verified live: GPTBot UA → 403, OAI-SearchBot and Chrome → 200. Blocked requests aren't billed.
+- **Commit 87407d6:** `src/app/robots.ts` (GPTBot Disallow /; all others disallow `/analyzer?`, `/papers?`, `/s/*/practice`, `/print/`, `/admin`, `/account`, `/dashboard`, `/auth/`, `/no-access`), `src/app/sitemap.ts` (cookie-less supabase-js client, revalidate 1 day, 87 canonical URLs), middleware returns 404 for any path with a file extension (bot probes) and its matcher now excludes robots.txt/sitemap.xml/manifest.webmanifest.
+- **Gotcha:** `notFound()` in `(site)` pages still returns HTTP **200** because `(site)/loading.tsx` streams the shell first. Fix properly in Phase 2 (static params / no streaming for unknown slugs).
+- **Next (awaiting go):** Phase 1 (middleware only on /admin,/account,/dashboard; /s/*/practice as next.config redirect; vercel.json regions sin1; noindex on param URLs), then Phase 2 caching. Check Firewall > Bot Management in a day to confirm bot traffic dropped, and Supabase egress stays under 5 GB before Dec 18.
+
 ### 2026-11-30 — BMS Sem 3 Content Run (Antigravity)
 - **Done (11 of 16 BMS Sem 3 subjects live on `paperwise.two19labs.in`):**
   - Created `content/subjects/bms/sem3.json` for all 16 BMS Sem 3 subjects (downloaded & extracted missing `GBM DSE1-3` syllabi from `academicaffairs.du.ac.in`).
