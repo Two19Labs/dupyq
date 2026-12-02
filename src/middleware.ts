@@ -3,6 +3,10 @@ import { createServerClient } from "@supabase/ssr";
 import { SUPABASE_ANON_KEY, SUPABASE_URL, supabaseConfigured } from "@/lib/supabase/env";
 
 export async function middleware(request: NextRequest) {
+  // Bot probes like /wp-login.php, /.env, /feed.xml would otherwise fall into the /[college]
+  // route and render a full page (which streams a 200). No real page path has a dot.
+  if (/\.[a-z0-9]+$/i.test(request.nextUrl.pathname)) return new NextResponse(null, { status: 404 });
+
   let response = NextResponse.next({ request });
   if (!supabaseConfigured) return response;
 
@@ -29,5 +33,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\.(?:svg|png|jpg|jpeg|gif|webp)$).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|manifest.webmanifest|.*\.(?:svg|png|jpg|jpeg|gif|webp)$).*)"],
 };
