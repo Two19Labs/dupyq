@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { PageHeader } from "@/components/shell/PageHeader";
-import { createClient } from "@/lib/supabase/server";
-import { getCatalog } from "@/lib/data";
+import { getCatalog, getPaperIndex } from "@/lib/data";
 import { pdfUrl } from "@/lib/supabase/env";
 import type { ExamPaper } from "@/lib/types";
 import { SEMESTERS } from "@/lib/types";
@@ -24,13 +23,8 @@ function link(sp: SP, ch: Record<string, string | null>) {
 export default async function Papers({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams;
   const { tree } = await getCatalog();
-  const sb = await createClient();
-  const [{ data: paperRows }, { data: qRows }] = await Promise.all([
-    sb.from("exam_papers").select("*"),
-    sb.from("questions").select("exam_paper_id").eq("status", "published"),
-  ]);
-  const qCount = new Map<string, number>();
-  for (const r of (qRows ?? []) as { exam_paper_id: string | null }[]) if (r.exam_paper_id) qCount.set(r.exam_paper_id, (qCount.get(r.exam_paper_id) ?? 0) + 1);
+  const { papers: paperRows, qCount: counts } = await getPaperIndex();
+  const qCount = new Map(Object.entries(counts));
 
   const live = tree.filter((c) => c.college.is_live);
   const scheme = sp.scheme === "cbcs" || sp.scheme === "all" ? sp.scheme : "nep";

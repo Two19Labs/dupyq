@@ -1,17 +1,14 @@
 import { notFound } from "next/navigation";
 import { Markdown } from "@/components/Markdown";
 import { Logo } from "@/components/Wordmark";
-import { createClient } from "@/lib/supabase/server";
-import type { Course, ExamPaper, Question } from "@/lib/types";
+import { getPaper } from "@/lib/data";
 import { paperLabel } from "@/lib/utils";
 import { AutoPrint } from "./AutoPrint";
 
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
-  const sb = await createClient();
-  const { data } = await sb.from("exam_papers").select("year, session, label, courses(name)").eq("id", (await params).id).maybeSingle();
-  const p = data as unknown as (Pick<ExamPaper, "year" | "session" | "label"> & { courses: { name: string } }) | null;
+  const p = (await getPaper((await params).id))?.paper;
   return p ? { title: `${p.courses.name} ${paperLabel(p)} question paper` } : {};
 }
 
@@ -19,12 +16,9 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 export default async function PrintPaper({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ auto?: string }> }) {
   const { id } = await params;
   const auto = (await searchParams).auto === "1";
-  const sb = await createClient();
-  const { data: paper } = await sb.from("exam_papers").select("*, courses(*)").eq("id", id).maybeSingle();
-  if (!paper) notFound();
-  const p = paper as ExamPaper & { courses: Course };
-  const { data } = await sb.from("questions").select("*").eq("exam_paper_id", id).eq("status", "published").order("sort_order");
-  const questions = (data ?? []) as Question[];
+  const data = await getPaper(id);
+  if (!data) notFound();
+  const { paper: p, questions } = data;
 
   return (
     <div className="mx-auto max-w-[760px] bg-white px-8 py-10 text-[15px] leading-relaxed text-black print:px-0 print:py-0">

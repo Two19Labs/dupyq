@@ -4,9 +4,8 @@ import { Heatmap } from "@/components/Heatmap";
 import { QuestionCard } from "@/components/QuestionCard";
 import { TrackRecent } from "@/components/home/Recent";
 import { PageHeader } from "@/components/shell/PageHeader";
-import { createClient } from "@/lib/supabase/server";
 import { getSession } from "@/lib/auth";
-import { getCourse, getMarks, getSolutions, getSubjectBundle } from "@/lib/data";
+import { getCourse, getCourseQuestions, getCourseSolutions, getMarks, getSubjectBundle } from "@/lib/data";
 import { pdfUrl } from "@/lib/supabase/env";
 import type { Mark, Question } from "@/lib/types";
 import { cn, paperLabel, paperSortKey, sortPapers } from "@/lib/utils";
@@ -59,17 +58,15 @@ export default async function SubjectPage({ params, searchParams }: { params: Pr
   let solutions = new Map<string, string>();
   const { user } = await getSession();
   if (tab === "questions") {
-    const sb = await createClient();
-    const { data } = await sb.from("questions").select("*").eq("course_id", course.id).eq("status", "published");
     const paperById = new Map(papers.map((p) => [p.id, p]));
-    full = ((data ?? []) as Question[]).sort((a, b) => {
+    full = [...(await getCourseQuestions(course.id))].sort((a, b) => {
       const pa = a.exam_paper_id ? paperSortKey(paperById.get(a.exam_paper_id)!) : 0;
       const pb = b.exam_paper_id ? paperSortKey(paperById.get(b.exam_paper_id)!) : 0;
       return pb - pa || a.sort_order - b.sort_order;
     });
     [marks, solutions] = await Promise.all([
       user ? getMarks(user.id, full.map((x) => x.id)) : Promise.resolve(new Map<string, Set<Mark>>()),
-      getSolutions(full.map((x) => x.id)),
+      getCourseSolutions(course.id).then((r) => new Map(Object.entries(r))),
     ]);
   }
   const paperById = new Map(papers.map((p) => [p.id, p]));

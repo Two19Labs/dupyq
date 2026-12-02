@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { requireStaff } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { checkFile, questionStatus, type ImportFile, type PaperFile, type SubjectFile } from "@/lib/importFormat";
@@ -14,6 +14,7 @@ export async function importFile(file: ImportFile, pdfPath: string | null): Prom
   if (errors.length) return { ok: false, error: errors.map((e) => e.text).join("; ") };
   try {
     const summary = file.kind === "subject" ? await importSubject(file) : await importPaper(file, pdfPath);
+    revalidateTag("public");
     revalidatePath("/", "layout");
     return { ok: true, summary };
   } catch (e) {

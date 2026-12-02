@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireStaff } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
@@ -25,8 +25,17 @@ function fail(message: string): never {
   throw new Error(message);
 }
 
+/** Public pages read cached data (lib/data.ts, tag "public"): clear it along with the rendered pages. */
 function refreshAll() {
+  revalidateTag("public");
   revalidatePath("/", "layout");
+}
+
+/** For content loaded through the Supabase SQL editor, which the site cannot see happen. */
+export async function refreshPublicCache() {
+  await requireStaff();
+  refreshAll();
+  redirect("/admin?refreshed=1");
 }
 
 // ---------------------------------------------------------------- colleges & courses (programmes)

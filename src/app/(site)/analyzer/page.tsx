@@ -1,7 +1,7 @@
 import { AnalyzerClient, type InitParams } from "@/components/analyzer/AnalyzerClient";
 import { getSession } from "@/lib/auth";
-import { getCatalog } from "@/lib/data";
-import { loadBundle, type CatCollege } from "@/lib/analyzer";
+import { getCatalog, getPublicBundle } from "@/lib/data";
+import { loadMine, type CatCollege } from "@/lib/analyzer";
 import { createClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
@@ -33,7 +33,10 @@ export default async function Analyzer({ searchParams }: { searchParams: Promise
   }));
 
   const subject = init.subject ? catalog.flatMap((c) => c.programmes.flatMap((p) => p.subjects)).find((s) => s.slug === init.subject) : undefined;
-  const initialBundle = subject ? await loadBundle(await createClient(), subject.id, user?.id ?? null) : null;
+  // Public subject data comes from the shared server cache; only a signed-in student's marks hit Supabase.
+  const initialBundle = subject
+    ? { ...(await getPublicBundle(subject.id)), ...(user ? await loadMine(await createClient(), subject.id, user.id) : {}) }
+    : null;
 
   return <AnalyzerClient catalog={catalog} init={init} initialBundle={initialBundle} userId={user?.id ?? null} />;
 }

@@ -2,31 +2,22 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { QuestionCard } from "@/components/QuestionCard";
 import { PageHeader } from "@/components/shell/PageHeader";
-import { createClient } from "@/lib/supabase/server";
 import { getSession } from "@/lib/auth";
-import { getMarks, getSolutions } from "@/lib/data";
+import { getCourseSolutions, getMarks, getPaper } from "@/lib/data";
 import { pdfUrl } from "@/lib/supabase/env";
-import type { Course, ExamPaper, Question, Unit } from "@/lib/types";
 import { paperLabel } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
 export default async function PaperPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const sb = await createClient();
-  const { data: paper } = await sb.from("exam_papers").select("*, courses(*)").eq("id", id).maybeSingle();
-  if (!paper) notFound();
-  const p = paper as ExamPaper & { courses: Course };
-
-  const [{ data: qs }, { data: units }, { user }] = await Promise.all([
-    sb.from("questions").select("*").eq("exam_paper_id", id).eq("status", "published").order("sort_order"),
-    sb.from("units").select("*").eq("course_id", p.course_id),
-    getSession(),
-  ]);
-  const questions = (qs ?? []) as Question[];
-  const unitById = new Map(((units ?? []) as Unit[]).map((u) => [u.id, u]));
+  const data = await getPaper(id);
+  if (!data) notFound();
+  const { paper: p, questions, units } = data;
+  const { user } = await getSession();
+  const unitById = new Map(units.map((u) => [u.id, u]));
   const marks = user ? await getMarks(user.id, questions.map((q) => q.id)) : new Map();
-  const solutions = await getSolutions(questions.map((q) => q.id));
+  const solutions = new Map(Object.entries(await getCourseSolutions(p.course_id)));
   const totalMarks = questions.reduce((n, q) => n + (q.marks ?? 0), 0);
 
   const facts = [

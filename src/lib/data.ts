@@ -1,14 +1,28 @@
 import "server-only";
+import { unstable_cache } from "next/cache";
 import { createClient } from "./supabase/server";
+import { publicClient } from "./supabase/public";
+import { loadBundle, type Bundle } from "./analyzer";
 import type { College, Course, ExamPaper, Mark, Programme, Question, Unit } from "./types";
+
+/**
+ * Public data is the same for every visitor, so it is read with the cookie-less client and cached
+ * on the server (tag "public", refreshed hourly). Crawlers hitting thousands of URLs then cost
+ * Supabase almost nothing. Admin edits call revalidateTag("public"); after SQL-editor imports,
+ * use "Refresh public cache" in /admin.
+ */
+export const PUBLIC_TAG = "public";
+function cached<A extends unknown[], R>(fn: (...args: A) => Promise<R>, key: string) {
+  return unstable_cache(fn, [key], { tags: [PUBLIC_TAG], revalidate: 3600 });
+}
 
 export type CatalogSubject = { course: Course; semester: number | null; questions: number; papers: number; units: number };
 export type CatalogProgramme = { programme: Programme; subjects: CatalogSubject[]; semesters: number[]; questions: number };
 export type CatalogCollege = { college: College; programmes: CatalogProgramme[]; questions: number; papers: number };
 
 /** The whole browse tree with counts. Small (a handful of colleges), so one round of queries. */
-export async function getCatalog() {
-  const sb = await createClient();
+export const getCatalog = cached(async () => {
+  const sb = publicClient();
   const [colleges, cp, pc, programmes, courses, qs, papers, units] = await Promise.all([
     sb.from("colleges").select("*").order("is_live", { ascending: false }).order("short_name"),
     sb.from("college_programmes").select("college_id, programme_id"),
@@ -62,67 +76,16 @@ export async function getCatalog() {
     subjects: [...courseById.values()].filter((c) => (qBy.get(c.id) ?? 0) > 0).length,
   };
   return { tree, totals };
-}
+}, "catalog");
 
-export async function getColleges() {
-  const sb = await createClient();
-  const { data } = await sb.from("colleges").select("*").order("is_live", { ascending: false }).order("short_name");
-  return (data ?? []) as College[];
-}
-
-export async function getCollege(slug: string) {
-  const sb = await createClient();
-  const { data } = await sb.from("colleges").select("*").eq("slug", slug).maybeSingle();
-  return data as College | null;
-}
-
-export async function getProgrammesForCollege(collegeId: string) {
-  const sb = await createClient();
-  const { data } = await sb.from("college_programmes").select("programmes(*)").eq("college_id", collegeId);
-  return ((data ?? []) as unknown as { programmes: Programme }[]).map((r) => r.programmes).filter(Boolean);
-}
-
-export async function getProgramme(slug: string) {
-  const sb = await createClient();
-  const { data } = await sb.from("programmes").select("*").eq("slug", slug).maybeSingle();
-  return data as Programme | null;
-}
-
-/** Subjects of a programme with their semester and published question counts. */
-export async function getProgrammeSubjects(programmeId: string) {
-  const sb = await createClient();
-  const { data } = await sb
-    .from("programme_courses")
-    .select("semester, courses(*)")
-    .eq("programme_id", programmeId);
-  const rows = ((data ?? []) as unknown as { semester: number | null; courses: Course }[]).filter((r) => r.courses);
-  const ids = rows.map((r) => r.courses.id);
-  const counts = await countPublished(ids);
-  return rows.map((r) => ({
-    course: r.courses,
-    semester: r.semester ?? r.courses.semester,
-    questions: counts.get(r.courses.id) ?? 0,
-  }));
-}
-
-export async function countPublished(courseIds: string[]) {
-  const map = new Map<string, number>();
-  if (!courseIds.length) return map;
-  const sb = await createClient();
-  const { data } = await sb.from("questions").select("course_id").eq("status", "published").in("course_id", courseIds);
-  for (const r of (data ?? []) as { course_id: string }[]) map.set(r.course_id, (map.get(r.course_id) ?? 0) + 1);
-  return map;
-}
-
-export async function getCourse(slug: string) {
-  const sb = await createClient();
-  const { data } = await sb.from("courses").select("*").eq("slug", slug).maybeSingle();
+export const getCourse = cached(async (slug: string) => {
+  const { data } = await publicClient().from("courses").select("*").eq("slug", slug).maybeSingle();
   return data as Course | null;
-}
+}, "course");
 
 /** Everything a subject page needs: units, papers, and published questions (light columns). */
-export async function getSubjectBundle(courseId: string) {
-  const sb = await createClient();
+export const getSubjectBundle = cached(async (courseId: string) => {
+  const sb = publicClient();
   const [units, papers, questions, programmes] = await Promise.all([
     sb.from("units").select("*").eq("course_id", courseId).order("number"),
     sb.from("exam_papers").select("*").eq("course_id", courseId),
@@ -135,18 +98,55 @@ export async function getSubjectBundle(courseId: string) {
     questions: (questions.data ?? []) as Pick<Question, "id" | "unit_id" | "exam_paper_id" | "question_type" | "marks">[],
     programmes: ((programmes.data ?? []) as unknown as { semester: number | null; programmes: Programme }[]).filter((r) => r.programmes),
   };
-}
+}, "subject-bundle");
 
-/** Published solutions by question id (empty until solutions are switched on). */
-export async function getSolutions(questionIds: string[]) {
-  const map = new Map<string, string>();
-  if (!questionIds.length) return map;
-  const sb = await createClient();
-  const { data } = await sb.from("solutions").select("question_id, body").eq("status", "published").in("question_id", questionIds);
-  for (const r of (data ?? []) as { question_id: string; body: string }[]) map.set(r.question_id, r.body);
-  return map;
-}
+/** Full published question rows of one subject. */
+export const getCourseQuestions = cached(async (courseId: string) => {
+  const { data } = await publicClient().from("questions").select("*").eq("course_id", courseId).eq("status", "published");
+  return (data ?? []) as Question[];
+}, "course-questions");
 
+/** Published solutions of one subject, by question id (empty until solutions are switched on). */
+export const getCourseSolutions = cached(async (courseId: string) => {
+  const { data } = await publicClient().from("solutions").select("question_id, body, questions!inner(course_id)")
+    .eq("status", "published").eq("questions.course_id", courseId);
+  const out: Record<string, string> = {};
+  for (const r of (data ?? []) as { question_id: string; body: string }[]) out[r.question_id] = r.body;
+  return out;
+}, "course-solutions");
+
+/** One paper with its subject, published questions (in order) and the subject's units. */
+export const getPaper = cached(async (id: string) => {
+  const sb = publicClient();
+  const { data: paper } = await sb.from("exam_papers").select("*, courses(*)").eq("id", id).maybeSingle();
+  if (!paper) return null;
+  const p = paper as ExamPaper & { courses: Course };
+  const [{ data: qs }, { data: units }] = await Promise.all([
+    sb.from("questions").select("*").eq("exam_paper_id", id).eq("status", "published").order("sort_order"),
+    sb.from("units").select("*").eq("course_id", p.course_id),
+  ]);
+  return { paper: p, questions: (qs ?? []) as Question[], units: (units ?? []) as Unit[] };
+}, "paper");
+
+/** Every exam paper plus published-question counts per paper (Paper repository). */
+export const getPaperIndex = cached(async () => {
+  const sb = publicClient();
+  const [{ data: papers }, { data: qRows }] = await Promise.all([
+    sb.from("exam_papers").select("*"),
+    sb.from("questions").select("exam_paper_id").eq("status", "published"),
+  ]);
+  const qCount: Record<string, number> = {};
+  for (const r of (qRows ?? []) as { exam_paper_id: string | null }[]) if (r.exam_paper_id) qCount[r.exam_paper_id] = (qCount[r.exam_paper_id] ?? 0) + 1;
+  return { papers: (papers ?? []) as ExamPaper[], qCount };
+}, "paper-index");
+
+/** The Analyzer's public subject data (questions, papers, units, topics, solutions). User marks are added separately. */
+export const getPublicBundle = cached(
+  async (courseId: string): Promise<Bundle> => loadBundle(publicClient(), courseId, null),
+  "analyzer-bundle",
+);
+
+/** The signed-in student's marks on these questions (never cached). */
 export async function getMarks(userId: string, questionIds: string[]) {
   const map = new Map<string, Set<Mark>>();
   if (!questionIds.length) return map;

@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
+import { refreshPublicCache } from "./actions";
 
-export default async function AdminHome() {
+export default async function AdminHome({ searchParams }: { searchParams: Promise<{ refreshed?: string }> }) {
+  const refreshed = (await searchParams).refreshed === "1";
   const sb = await createClient();
   const head = { count: "exact" as const, head: true };
   const [all, published, review, draft, untagged, papers, subjects, reports] = await Promise.all([
@@ -44,6 +46,19 @@ export default async function AdminHome() {
           <li>Add each question to the paper, tag its unit, marks and type.</li>
           <li>Move it to <b>Published</b> and it appears on the student site.</li>
         </ol>
+      </div>
+      <div className="card mt-4 flex flex-wrap items-center justify-between gap-4 p-6">
+        <div className="max-w-xl">
+          <p className="font-semibold">Public cache</p>
+          <p className="mt-1 text-sm text-ink-soft">
+            The student site serves cached data, refreshed every hour. Edits made here clear it automatically.
+            After importing through the Supabase SQL editor, refresh it so the new content shows at once.
+          </p>
+        </div>
+        <form action={refreshPublicCache} className="flex items-center gap-3">
+          {refreshed && <span className="pill-green">Refreshed</span>}
+          <button className="btn-primary btn-sm">Refresh public cache</button>
+        </form>
       </div>
     </>
   );
