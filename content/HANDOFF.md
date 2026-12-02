@@ -46,7 +46,11 @@ npm install                 # includes pdfjs-dist + @napi-rs/canvas for the PDF 
    Or paste the file contents into the editor by hand. The functions `public.import_subject(jsonb)` / `public.import_paper(jsonb)`
    (migration `20261130170000_import_functions.sql`) create-or-update, never duplicate, and can be re-run safely.
    Alternative for a logged-in admin: CMS → **Import** (`/admin/import`) accepts the same JSON files.
-9. **Verify** on the live site: `https://paperwise.two19labs.in/s/<subject-slug>` and `/papers?programme=<p>&sem=<N>`.
+9. **Refresh the public cache** after a SQL-editor import: CMS overview (`/admin`) → **Refresh public cache**.
+   The student site serves cached data for up to an hour and cannot see SQL-editor writes (CMS edits and
+   `/admin/import` clear it automatically). Then **verify** on the live site:
+   `https://paperwise.two19labs.in/s/<subject-slug>` and `/papers?programme=<p>&sem=<N>`.
+   Command-line `curl` checks get challenged by Vercel Bot Protection; verify in a real browser.
 10. **Update** `content/PROGRESS.md` and `context.md`, commit, push.
 
 ## File formats (source of truth: `src/lib/importFormat.ts`)
